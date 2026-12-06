@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Englisch-Kartei Camden Town</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0f7b85">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Englisch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
+
 /* VOICE: freundlich und klar, ein Lernzimmer statt einer Spielhalle
 IDEA: ein Karteikasten mit Fächern, wie aus dem Schreibwarenladen
 PICTURE: der Kasten mit seinen Fächern, dann die große Lernkarte selbst
-COLOUR+TYPE: Camden-Town-Petrol, Pick-up-Gelb aus dem Buch, Koralle als Akzent; Fredoka + Nunito
+COLOUR+TYPE: Camden-Town-Petrol, Pick-up-Gelb aus dem Buch, Koralle als Akzent; runde Systemschrift, offline ohne Nachladen
 LAYOUT: Kopf, Tagesmission groß, Spiele als Raster, Wortliste; unter 600px eine Spalte */
-:root{color-scheme:light dark;--bg:light-dark(#f4f8f8,#0b191b);--card:light-dark(#fff,#132a2d);--ink:light-dark(#0f2a2d,#e6f2f1);--mut:light-dark(#587274,#9ab5b5);--teal:#0f7b85;--tl:light-dark(#0b5f67,#6fcbd2);--yel:light-dark(#fdf1c6,#3b3519);--cor:#ec6a48;--ok:#2a9a58;--bad:#d4473a;--line:light-dark(#d5e2e2,#264244)}
+:root{--fh:ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#f4f8f8,#0b191b);--card:light-dark(#fff,#132a2d);--ink:light-dark(#0f2a2d,#e6f2f1);--mut:light-dark(#587274,#9ab5b5);--teal:#0f7b85;--tl:light-dark(#0b5f67,#6fcbd2);--yel:light-dark(#fdf1c6,#3b3519);--cor:#ec6a48;--ok:#2a9a58;--bad:#d4473a;--line:light-dark(#d5e2e2,#264244)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;font-weight:600;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;margin:0;font-weight:600;text-wrap:balance}
 button{font:inherit;cursor:pointer;color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
 .b{min-height:48px;border-radius:14px;border:0;padding:10px 20px;font-weight:800;font-size:17px}
@@ -24,47 +28,28 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bok{background:var(--ok);color:#fff}.bno{background:var(--cor);color:#fff}
 .b:focus-visible,input:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
+
 .top{background:var(--teal);color:#fff;padding:22px 0 64px}
 .top h1{font-size:clamp(30px,5vw,46px)}
 .top p{margin:6px 0 0;opacity:.9}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .stat{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 14px;font-weight:700}
-.stat b{font-family:Fredoka;font-size:22px;margin-right:4px}
-</style>
-<header class="top"><div class="wrap">
-<h1>Englisch-Kartei</h1>
-<p>Camden Town 1 · Word lists S. 207–218 · von hinten nach vorne</p>
-<div class="stats" id="stats"></div>
-</div></header>
+.stat b{font-family:var(--fh);font-size:22px;margin-right:4px}
 
-<style>
+
 .mis{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(0,40,45,.12);margin-top:-44px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
 .kasten{display:flex;align-items:flex-end;gap:6px;height:190px;padding:12px 12px 0;background:linear-gradient(#e7b25a,#c98d36);border-radius:16px 16px 6px 6px;box-shadow:inset 0 -14px 0 #a8712a}
 .fach{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding-bottom:18px}
 .stapel{width:100%;background:repeating-linear-gradient(#fff 0 6px,#e2eceb 6px 8px);border-radius:6px 6px 0 0;min-height:6px;transition:height .5s}
 .fach span{font-weight:800;font-size:13px;color:#4a2f0b;margin-top:4px}
-.fach i{font-style:normal;font-family:Fredoka;font-size:18px;color:#3b2508}
+.fach i{font-style:normal;font-family:var(--fh);font-size:18px;color:#3b2508}
 .mis h2{font-size:clamp(26px,3.4vw,36px)}
 .mis p{color:var(--mut);margin:8px 0 16px}
 .mis .b{width:100%;font-size:20px;min-height:58px}
 @media(max-width:600px){.mis{grid-template-columns:1fr}.kasten{height:150px}}
-</style>
-<main class="wrap">
-<section class="mis">
-<div class="kasten" id="kasten" aria-label="Karteikasten mit Fächern"></div>
-<div>
-<h2 id="mt">Tagesmission</h2>
-<p id="mp"></p>
-<button class="b b1" id="go">Mission starten</button>
-</div>
-</section>
 
-<style>
+
 .hw{background:var(--yel);border-radius:22px;padding:clamp(16px,3vw,26px);margin-top:22px}
 .hw h2{font-size:28px}.hw p{margin:6px 0 12px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:10px}
@@ -72,18 +57,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .sel{font:inherit;font-size:16px;min-height:48px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .hwl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.hwl span{background:var(--card);border-radius:8px;padding:3px 9px;font-size:14px;font-weight:700}
 @media(max-width:600px){.two{grid-template-columns:1fr}}
-</style>
-<section class="hw">
-<h2>Hausaufgabe</h2>
-<p class="hint">Welche Vokabeln sind aufgegeben? Wähle die erste und die letzte Vokabel. Diese Wörter kommen in der Tagesmission zuerst dran und lassen sich hier gezielt in der Reihenfolge des Buchs abfragen.</p>
-<div class="two"><label>Von<select class="sel" id="hwf"></select></label><label>Bis<select class="sel" id="hwt"></select></label></div>
-<div id="hwinfo"></div>
-<div class="row"><button class="chip" id="hwmix" aria-pressed="false">Reihenfolge mischen statt wie im Buch</button></div>
-<div class="acts"><button class="b b2" id="hwdel">Löschen</button><button class="b b1" id="hwgo">Hausaufgabe abfragen</button></div>
-</section>
 
 
-<style>
 .tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .task{background:var(--card);border-radius:20px;padding:18px;border:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .task h3{font-size:24px}.task .st{font-weight:800;color:var(--cor);margin:0}.task .st.ok{color:var(--ok)}.task p{margin:0}.task .b{margin-top:auto}
@@ -93,8 +68,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .card2 h3{font-size:19px;margin-bottom:10px}
 .medal{background:var(--teal);color:#fff;border-radius:20px;padding:20px;display:flex;gap:20px;align-items:center}
 .medal .hint{color:#d9f1f2}
-.tot{font-family:Fredoka;font-size:clamp(44px,8vw,64px);line-height:1}
-.badge{width:110px;height:110px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Fredoka;font-weight:600;font-size:19px;color:#2b1b00;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15),0 0 0 6px rgba(255,255,255,.25)}
+.tot{font-family:var(--fh);font-size:clamp(44px,8vw,64px);line-height:1}
+.badge{width:110px;height:110px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:600;font-size:19px;color:#2b1b00;box-shadow:inset 0 -8px 0 rgba(0,0,0,.15),0 0 0 6px rgba(255,255,255,.25)}
 .r0{background:#cfd8d8}.r1{background:#d9965b}.r2{background:#c9d3d8}.r3{background:#f2c84b}.r4{background:#9fe0dc}.r5{background:#b9a6ff}
 .prog{height:12px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin:10px 0 4px}.prog i{display:block;height:100%;background:#f2c84b}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
@@ -107,81 +82,34 @@ button{font:inherit;cursor:pointer;color:inherit}
 .mbars span{font-weight:800;font-size:11px}.mbars b{color:var(--mut);font-weight:700;margin-top:4px}
 .dotr{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:middle}
 .mini{width:100%;border-collapse:collapse;font-size:15px}.mini td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.mini td:last-child{text-align:right;white-space:nowrap}.rk td:last-child{text-align:left;white-space:normal}.rk td:nth-child(2){white-space:nowrap}.rk td:first-child{white-space:nowrap}.mini tr.got td{background:rgba(242,200,75,.2)}
-.award{background:var(--yel);border-radius:16px;padding:12px 16px;margin:12px 0}.award.win{background:#f2c84b;color:#2b1b00}.award b{font-family:Fredoka;font-size:30px}.award p{margin:4px 0}
+.award{background:var(--yel);border-radius:16px;padding:12px 16px;margin:12px 0}.award.win{background:#f2c84b;color:#2b1b00}.award b{font-family:var(--fh);font-size:30px}.award p{margin:4px 0}
 @media(max-width:600px){.medal{flex-direction:column;text-align:center}.mbars span{display:none}}
-</style>
-<section class="sec">
-<h2>Aufgaben mit Belohnungspunkten</h2>
-<p class="hint">Erst lernen (Hausaufgabe abfragen oder Tagesmission), dann die Tagesaufgabe als Abschluss. Gewertet wird nur der erste Durchgang.</p>
-<div class="tasks"><div class="task" id="tday"></div><div class="task" id="tweek"></div></div>
-</section>
-<section class="sec">
-<h2>Punkte und Belohnung</h2>
-<div id="pts"></div>
-</section>
-<style>
+
+
 .sec{margin-top:34px}.sec>h2{font-size:26px;margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .row>label{font-weight:800;margin-right:4px;flex-basis:100%}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .hint{font-size:14px;color:var(--mut)}
-</style>
-<section class="sec">
-<h2>Einstellungen</h2>
-<div class="row"><label>Aussprache</label><button class="chip" id="sndtest">Ton testen</button><span class="hint" id="sndinfo">Die Aussprache kommt von der Sprachausgabe deines Geräts. Kein Ton? 1. Stummschalter am iPhone aus und Lautstärke hoch. 2. Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Englisch: eine UK-Stimme laden. 3. Bleibt die Claude-App stumm, den Link in Safari öffnen.</span></div>
-<div class="row" id="throw"><label>Welche Themes?</label></div>
-<div class="row" id="nwrow"><label>Neue Wörter pro Tag</label></div>
-<div class="row" id="dirrow"><label>Richtung bei Karteikarten</label></div>
-<div class="row"><label>Reihenfolge</label><button class="chip" id="mix" aria-pressed="false">Grundwortschatz von vorne beimischen</button>
-<span class="hint">Aus: nur rückwärts. An: 3 von 10 neuen Wörtern kommen von vorne (Welcome).</span></div>
-</section>
 
-<style>
+
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
 .gm{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;min-height:104px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
 .gm:hover{transform:translateY(-2px);border-color:var(--teal)}
-.gm b{font-family:Fredoka;font-size:20px;font-weight:600;color:var(--tl)}
+.gm b{font-family:var(--fh);font-size:20px;font-weight:600;color:var(--tl)}
 .gm span{color:var(--mut);font-size:14px}
 .gm.hl{background:var(--yel);border-color:transparent}
-</style>
-<section class="sec">
-<h2>Spiele und Übungen</h2>
-<div class="gg" id="games"></div>
-</section>
 
-<section class="sec" id="probsec" hidden>
-<h2>Problemwörter</h2>
-<p class="hint">Diese Wörter gingen öfter schief. Sie kommen in den Spielen bevorzugt dran.</p>
-<div class="row" id="probs"></div>
-<button class="b b2" id="probgo">Problemwörter üben</button>
-</section>
 
-<style>
 .pbar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 36px;gap:10px;align-items:center;margin:6px 0;font-weight:700;font-size:15px}
 .pbar i{display:block;height:14px;border-radius:7px;min-width:4px}
 .pbar b{text-align:right}
 .pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
 .pcols>div{background:var(--card);border-radius:14px;padding:12px 14px}
 .pcols h3{font-size:17px;margin-bottom:6px}
-</style>
-<section class="sec" id="patsec" hidden>
-<h2>Fehler-Muster beim Schreiben</h2>
-<p class="hint">Gezählt wird jeder erste Fehlversuch. So erkennt ihr, ob eher Buchstaben fehlen, verwechselt oder vertauscht werden.</p>
-<div id="pat"></div>
-<div class="acts" style="max-width:340px"><button class="b b2" id="patreset">Statistik zurücksetzen</button></div>
-</section>
 
-<section class="sec">
-<h2>Neue Seite eintragen</h2>
-<p class="hint">Für Seiten, die noch nicht in der Kartei sind, z. B. S. 219. Eine Vokabel pro Zeile: <b>englisch ; deutsch ; Beispielsatz</b>. Im Beispielsatz das Lückenwort mit Sternchen markieren, z. B. I play the *piano*. Ein ° vor dem englischen Wort heißt: nur verstehen. Oder schick mir einfach Fotos, dann trage ich sie ein.</p>
-<div class="two"><label>Seite<input class="in" id="cpg" inputmode="numeric" placeholder="219"></label><label>Theme<select class="sel" id="cth"></select></label></div>
-<textarea class="in" id="ctx" rows="6" placeholder="englisch ; deutsch ; Beispielsatz mit *Lückenwort*"></textarea>
-<div class="acts" style="max-width:340px"><button class="b b1" id="cadd">Vokabeln hinzufügen</button></div>
-<div id="clist"></div>
-</section>
 
-<style>
 .wl-th{margin:26px 0 6px;font-size:22px;color:var(--tl)}
 .wl-pg{font-weight:800;color:var(--mut);font-size:13px;margin:14px 0 4px}
 .wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) 44px;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:start}
@@ -193,21 +121,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tip{background:var(--yel);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px}
 input.in{font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
 @media(max-width:600px){.wr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.wr .x{grid-column:1/3;grid-row:2}.say div{grid-template-columns:1fr}}
-</style>
-<section class="sec">
-<h2>Wortliste</h2>
-<p class="hint">Genau wie im Buch: Englisch · Deutsch · Beispielsatz oder Anmerkung. Wörter mit ° stehen im Buch mit Kringel und werden nur zum Verstehen geübt, nicht zum Schreiben. Wörter in Sätzen kannst du antippen.</p>
-<input class="in" id="q" placeholder="Wort suchen (Englisch oder Deutsch)" aria-label="Wort suchen">
-<div id="wl"></div>
-</section>
 
-<section class="sec" style="margin-bottom:60px">
-<h2>Für Eltern</h2>
-<p class="hint">Die Tagesmission arbeitet mit fünf Fächern: Neue Wörter werden erst erkannt (Karte umdrehen), dann ausgewählt (Quiz), dann selbst geschrieben und im Satz eingesetzt. Gewusst rückt ein Fach weiter (Wiederholung nach 1, 2, 4, 7, 14 Tagen), falsch geht zurück in Fach 1. Der Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Die Schulsachen-Wörter auf S. 215 und die Wochentage auf S. 217 stehen im Buch ohne deutsche Übersetzung; sie werden deshalb nur über Hören, Buchstabieren und die Reihenfolge geübt. Theme 3 ist erst bis „half past (seven)“ abfotografiert.</p>
-</section>
-</main>
 
-<style>
 #play{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10;padding:0 0 40px}
 .ph{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px);border-bottom:1px solid var(--line);z-index:2}
 .ph h2{font-size:20px;flex:1}
@@ -216,7 +131,7 @@ input.in{font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--li
 .lc{background:var(--card);border-radius:24px;box-shadow:0 10px 28px rgba(0,40,45,.12);padding:28px 20px;min-height:260px;text-align:center;position:relative;animation:pop .25s}
 @keyframes pop{from{transform:scale(.96);opacity:.4}}
 .lc hr{border:0;border-top:2px dashed var(--line);margin:18px 0}
-.big{font-family:Fredoka;font-size:clamp(26px,6vw,38px);font-weight:600;line-height:1.15;display:block}
+.big{font-family:var(--fh);font-size:clamp(26px,6vw,38px);font-weight:600;line-height:1.15;display:block}
 .big.en{color:var(--tl)}
 .tag{position:absolute;top:12px;left:14px;background:var(--yel);border-radius:8px;padding:2px 10px;font-weight:800;font-size:13px}
 .spk{border:0;background:var(--yel);border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center;vertical-align:middle;margin:8px 4px}
@@ -229,10 +144,10 @@ input.in{font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--li
 .fb{font-weight:800;margin-top:12px;min-height:26px}.fb.r{color:var(--ok)}.fb.f{color:var(--bad)}
 .dot{display:inline-block;width:90px;height:90px;border-radius:50%;border:3px solid var(--line)}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0}
-.slot{width:38px;height:46px;border-bottom:3px solid var(--teal);font-family:Fredoka;font-size:26px;display:grid;place-items:center}
+.slot{width:38px;height:46px;border-bottom:3px solid var(--teal);font-family:var(--fh);font-size:26px;display:grid;place-items:center}
 .slot.sp{border:0;width:14px}
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.tile{width:48px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--yel);font-family:Fredoka;font-size:24px}
+.tile{width:48px;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--yel);font-family:var(--fh);font-size:24px}
 .tile:disabled{opacity:.2}
 .mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mc{min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--teal);color:#fff;font-weight:800;font-size:16px;padding:8px}
@@ -243,7 +158,7 @@ input.in{font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--li
 .end ul{text-align:left;background:var(--card);border-radius:14px;padding:12px 12px 12px 30px}
 .diff{background:var(--bg);border-radius:14px;padding:12px;margin-top:12px;text-align:left}
 .diff>div{display:flex;gap:10px;align-items:baseline;margin:4px 0}.diff>div>span{width:70px;flex:none;font-weight:800;color:var(--mut);font-size:14px}
-.diff code{font:600 24px/1.5 Fredoka,Nunito,sans-serif;letter-spacing:2px;overflow-wrap:anywhere;color:var(--ink)}
+.diff code{font:600 24px/1.5 var(--fh);letter-spacing:2px;overflow-wrap:anywhere;color:var(--ink)}
 mark{border-radius:4px;padding:0 2px;color:#10292c}
 .d-sub{background:#f6b8b0}.d-fix{background:#aee3bf}.d-ins{background:#f6b8b0;text-decoration:line-through}.d-gap{background:#ffe07a}.d-mis{background:#ffe07a;text-decoration:underline}.d-swp{background:#ffc794}.d-case{background:#c5d9ff}
 .leg{font-size:13px;color:var(--mut);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px}.leg mark{font-size:12px;padding:1px 6px}
@@ -252,12 +167,177 @@ mark{border-radius:4px;padding:0 2px;color:#10292c}
 .res td,.res th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .res .y{color:var(--ok);font-weight:800}.res .n{color:var(--bad);font-weight:800}
 @media(max-width:600px){.opts{grid-template-columns:1fr}.res thead{display:none}.res tr{display:grid;grid-template-columns:34px minmax(0,1fr);padding:6px 0;border-bottom:1px solid var(--line)}.res td{border:0;padding:2px 6px}.res td:first-child{grid-row:span 3}}
+
+[hidden]{display:none!important}
+.warn{background:#ffe07a;color:#2b1b00;border-radius:12px;padding:8px 14px;font-weight:700;margin-top:12px}
+.foot{display:flex;flex-direction:column;gap:12px;margin-bottom:60px}
+#par{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:9;padding:0 0 60px}
+#par .sec{margin-top:26px}
+.ptop{position:sticky;top:0;z-index:2;background:var(--teal);color:#fff;display:flex;align-items:center;gap:12px;padding:12px max(4vw,14px)}
+.ptop h2{flex:1;font-size:22px}
+.box{background:var(--card);border-radius:20px;padding:clamp(14px,3vw,22px)}
+#modal{position:fixed;inset:0;background:rgba(0,20,22,.55);z-index:30;display:grid;place-items:center;padding:16px}
+.mbox{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;width:min(100%,480px);max-height:90vh;overflow:auto}
+.mbox h3{font-size:22px;margin-bottom:10px}.mbox label{display:grid;gap:4px;font-weight:800;margin-top:10px}
+.mbox textarea,.mbox input{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.pin{letter-spacing:10px;text-align:center;font-size:28px!important}
+.uns{display:inline-block;background:#ffe07a;color:#2b1b00;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:6px}
+.chk{display:inline-block;background:var(--ok);color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:6px}
+.rvr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.rvr .why2{font-size:13px;color:#8a5a00;background:var(--yel);border-radius:8px;padding:4px 8px;margin-top:4px}
+.rvr .btns{display:flex;flex-direction:column;gap:6px}
+.rvr .btns .chip{min-height:40px;padding:6px 12px}
+.ptiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ptile{border:2px solid var(--line);background:var(--yel);border-radius:12px;padding:10px 14px;font-weight:800;font-size:18px;min-height:48px}
+.ptile:disabled{opacity:.2}
+.pline{min-height:56px;border-bottom:3px solid var(--teal);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 0;font-size:19px;font-weight:700}
+.pline span{background:var(--bg);border-radius:8px;padding:4px 10px}
+.pline span.bad{background:#f6b8b0;color:#2b1b00}.pline span.good{background:#aee3bf;color:#2b1b00}
+.secres{display:grid;gap:6px;margin:12px 0;text-align:left}
+.secres div{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:8px;align-items:center}
+.secres i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.secres i b{display:block;height:100%;background:var(--ok)}
+.copyarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+
 </style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>Englisch-Kartei</h1>
+<p>Camden Town 1 · Word lists S. 207–218</p>
+<div class="stats" id="stats"></div>
+<p class="warn" id="datewarn" hidden></p>
+</div></header>
+
+<main class="wrap">
+<section class="mis">
+<div class="kasten" id="kasten" aria-label="Karteikasten mit Fächern"></div>
+<div>
+<h2 id="mt">Lernen: Tagesmission</h2>
+<p id="mp"></p>
+<button class="b b1" id="go">Mission starten</button>
+</div>
+</section>
+
+<section class="hw">
+<h2>Hausaufgabe</h2>
+<div id="hwkid"></div>
+<div class="acts" style="max-width:420px"><button class="b b1" id="hwgo">Hausaufgabe abfragen</button></div>
+</section>
+
+<section class="sec">
+<h2>Aufgaben mit Belohnungspunkten</h2>
+<p class="hint">Erst lernen (Tagesmission oder Hausaufgabe abfragen), dann die Tagesaufgabe als Abschluss. Gewertet wird nur der erste Durchgang.</p>
+<div class="tasks"><div class="task" id="tday"></div><div class="task" id="tweek"></div></div>
+</section>
+
+<section class="sec">
+<h2>Spiele und Übungen</h2>
+<div class="gg" id="games"></div>
+</section>
+
+<section class="sec">
+<h2>Klassenarbeit üben</h2>
+<p class="hint">Training ohne Punkte. Die Grammatik-Aufgaben nutzen nur Wörter und Regeln, die auf den Seiten 207–218 stehen; die Sätze dazu habe ich gebaut, die Seitenzahl steht jeweils dabei.</p>
+<div class="gg" id="tests"></div>
+</section>
+
+<section class="sec">
+<h2>Punkte und Belohnung</h2>
+<div id="pts"></div>
+</section>
+
+<section class="sec" id="probsec" hidden>
+<h2>Problemwörter</h2>
+<p class="hint">Diese Wörter gingen öfter schief. Sie kommen in den Spielen bevorzugt dran.</p>
+<div class="row" id="probs"></div>
+<button class="b b2" id="probgo">Problemwörter üben</button>
+</section>
+
+<section class="sec" id="patsec" hidden>
+<h2>Fehler-Muster beim Schreiben</h2>
+<p class="hint">Gezählt wird jeder erste Fehlversuch. So erkennt ihr, ob eher Buchstaben fehlen, verwechselt oder vertauscht werden.</p>
+<div id="pat"></div>
+</section>
+
+<section class="sec">
+<h2>Wortliste</h2>
+<p class="hint">Wie im Buch: Englisch · Deutsch · Beispielsatz oder Anmerkung. Wörter mit ° werden nur zum Verstehen geübt. Wörter in Sätzen kannst du antippen.</p>
+<input class="in" id="q" placeholder="Wort suchen (Englisch oder Deutsch)" aria-label="Wort suchen">
+<div id="wl"></div>
+</section>
+
+<section class="sec foot">
+<div class="row"><button class="chip" id="sndtest">Ton testen</button><span class="hint" id="sndinfo">Kein Ton? Lautlos-Modus aus, Lautstärke hoch. Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Englisch: eine UK-Stimme laden.</span></div>
+<button class="b b2" id="paropen">Elternbereich</button>
+</section>
+</main>
+
+<div id="par" hidden>
+<div class="ptop"><h2>Elternbereich</h2><button class="b b2" id="parclose" style="color:var(--ink)">Schließen</button></div>
+<div class="wrap">
+
+<section class="sec box">
+<h2>Hausaufgabe festlegen</h2>
+<p class="hint">Erste und letzte Vokabel wählen. Für Punkte in der Tagesaufgabe muss die Hausaufgabe mindestens 5 Vokabeln umfassen.</p>
+<div class="two"><label>Von<select class="sel" id="hwf"></select></label><label>Bis<select class="sel" id="hwt"></select></label></div>
+<div id="hwinfo"></div>
+<div class="row"><button class="chip" id="hwmix" aria-pressed="false">Reihenfolge mischen statt wie im Buch</button></div>
+<button class="b b2" id="hwdel">Hausaufgabe löschen</button>
+</section>
+
+<section class="sec box">
+<h2>Einstellungen</h2>
+<div class="row" id="throw"><label>Welche Themes?</label></div>
+<div class="row" id="nwrow"><label>Neue Wörter pro Tag</label></div>
+<div class="row" id="dirrow"><label>Richtung bei Karteikarten</label></div>
+<div class="row"><label>Reihenfolge</label><button class="chip" id="mix" aria-pressed="false">Grundwortschatz von vorne beimischen</button>
+<span class="hint">Aus: nur rückwärts. An: 3 von 10 neuen Wörtern kommen von vorne (Welcome).</span></div>
+</section>
+
+<section class="sec box">
+<h2>Prüfansicht</h2>
+<p class="hint" id="rvsum"></p>
+<div class="row"><select class="sel" id="rvpg" style="max-width:220px" aria-label="Seite"></select><button class="chip" id="rvuns" aria-pressed="false">Nur unsichere Stellen</button></div>
+<div id="rv"></div>
+</section>
+
+<section class="sec box">
+<h2>Neue Seite eintragen</h2>
+<p class="hint">Eine Vokabel pro Zeile: <b>englisch ; deutsch ; Beispielsatz</b>. Lückenwort im Satz mit Sternchen markieren, z. B. I play the *piano*. Ein ° vor dem englischen Wort heißt: nur verstehen.</p>
+<div class="two"><label>Seite<input class="in" id="cpg" inputmode="numeric" placeholder="219"></label><label>Theme<select class="sel" id="cth"></select></label></div>
+<textarea class="in" id="ctx" rows="6" placeholder="englisch ; deutsch ; Beispielsatz mit *Lückenwort*"></textarea>
+<div class="acts" style="max-width:340px"><button class="b b1" id="cadd">Vokabeln hinzufügen</button></div>
+<div id="clist"></div>
+</section>
+
+<section class="sec box">
+<h2>Bericht und Sicherung</h2>
+<p class="hint">Der Monatsbericht fasst Punkte, fehlerfreie Tage, Problemwörter und Fehler-Muster zusammen. Die Sicherung ist ein Text mit dem kompletten Lernstand; einfach in Notizen oder einer Nachricht aufbewahren.</p>
+<div class="acts"><button class="b b1" id="rep">Monatsbericht senden</button><button class="b b2" id="bak">Sicherung kopieren</button></div>
+<label class="hint" style="display:block;margin-top:14px">Sicherung einspielen (ersetzt den aktuellen Stand):<textarea class="copyarea" id="impt" placeholder="Sicherungstext hier einfügen"></textarea></label>
+<button class="b b2" id="imp">Sicherung einspielen</button>
+</section>
+
+<section class="sec box">
+<h2>Sicherheit</h2>
+<div id="anom"></div>
+<div class="acts"><button class="b b2" id="pinchg">PIN ändern</button><button class="b b2" id="patreset">Fehler-Statistik zurücksetzen</button></div>
+<p class="hint">Punkte werden nur vergeben, wenn das Datum am Gerät plausibel ist. Springt das Datum zurück, sind Punkte gesperrt, bis der zuletzt genutzte Tag wieder erreicht ist. Jeder Datumssprung wird hier und im Monatsbericht vermerkt.</p>
+</section>
+
+<section class="sec box">
+<h2>So funktioniert die Kartei</h2>
+<p class="hint">Tagesmission: Neue Wörter werden erst erkannt (Karte umdrehen), dann ausgewählt (Quiz), dann geschrieben und im Satz eingesetzt. Gewusst rückt ein Fach weiter (Wiederholung nach 1, 2, 4, 7, 14 Tagen), falsch geht zurück in Fach 1. Ist eine Hausaufgabe eingetragen, kommen keine weiteren neuen Wörter dazu. Der Lernstand liegt nur auf diesem Gerät und nur unter dieser Adresse; auf dem iPhone hat das Symbol auf dem Home-Bildschirm einen eigenen Speicher, getrennt von Safari.</p>
+</section>
+</div>
+</div>
+
 <div id="play" hidden>
 <div class="ph"><h2 id="pt"></h2><span id="pc" class="hint"></span><button class="b b2" id="close" aria-label="Schließen">Fertig</button></div>
 <div class="bar"><i id="pb" style="width:0"></i></div>
 <div id="stage"></div>
 </div>
+<div id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -265,36 +345,64 @@ mark{border-radius:4px;padding:0 2px;color:#10292c}
 /* ===== Daten: exakt aus den Word lists S. 207–218 abgelesen ===== */
 const THEMES=[{id:'T3',n:'Theme 3: Hobbies and activities'},{id:'T2',n:'Theme 2: At school'},{id:'T1',n:'Theme 1: New in Camden'},{id:'W',n:'Welcome to Camden Town!'}];
 const C=[];let ord=0;
-function P(th,pg,list,k){list.forEach(r=>{const raw=r[0];const en=raw.replace(/^°/,'');C.push({id:th+'|'+pg+'|'+en+'|'+(k||'w'),th,pg,o:ord++,en,pas:raw[0]==='°',de:r[1]||'',ex:r[2]||'',no:r[3]||'',k:k||'w',x:r[4]||'',grp:r[5]||''})})}
+function P(th,pg,list,k){list.forEach(r=>{const raw=r[0];const en=raw.replace(/^°/,'');let id=th+'|'+pg+'|'+en+'|'+(k||'w');let n=2;while(C.some(x=>x.id===id))id=th+'|'+pg+'|'+en+'|'+(k||'w')+'#'+(n++);C.push({id,th,pg,o:ord++,en,pas:raw[0]==='°',de:r[1]||'',ex:r[2]||'',no:r[3]||'',k:k||'w',x:r[4]||'',grp:r[5]||''})})}
 
 /* Welcome to Camden Town! */
 P('W',207,[["Welcome to Camden Town!","Willkommen in Camden Town!"],["°What can you see?","Was siehst du?"],["can","können","can ↔ can't / cannot"],["to see","sehen","I can *see* a car."],["a, an","ein(e)","a car / an email"],["car","Auto"],["I","ich","","I wird immer großgeschrieben."],["°What can you hear?","Was hörst du?"],["Where is ...? / Where are ...?","Wo ist ...? / Wo sind ...?","Where's ...? = Where is ...?"],["°Find the children.","Findet die Kinder."],["the","der/die/das","","/ð/ klingt ungefähr wie ein gelispeltes „s“ in „Hase“."],["°in the road","auf der Straße"],["°in a car","in einem Auto"],["°in his room","in seinem Zimmer"],["°in front of a shop","vor einem Geschäft"],["to play","spielen","I can *play* basketball."],["°I spy with my little eye something red.","Ich sehe was, was du nicht siehst, und das ist rot."],["bus","Bus"],["yes","ja","yes ↔ no"],["°Spell your name.","Buchstabiere deinen Namen."],["°Play 'hangman'.","Spielt „Galgenmännchen“."]]);
 P('W',207,[["red","","","Pick-up: Colours","#e53935"],["orange","","","Pick-up: Colours","#fb8c00"],["yellow","","","Pick-up: Colours","#fdd835"],["green","","","Pick-up: Colours","#7cb342"],["blue","","","Pick-up: Colours","#1e88e5"],["purple","","","Pick-up: Colours","#6a1b9a"],["pink","","","Pick-up: Colours","#ec407a"],["brown","","","Pick-up: Colours","#795548"],["white","","","Pick-up: Colours","#ffffff"],["grey","","","Pick-up: Colours","#bdbdbd"],["black","","","Pick-up: Colours","#212121"]],'col');
-P('W',208,[["°on Albert Street","in der Albert Street"],["and","und"],["are","bist, sind, seid"],["to listen to","zuhören, (an)hören"],["to read","lesen","*Read* the text."],["Hi, my name is ... What's your name?","Hallo, ich heiße ... Wie heißt du?","","Pick-up: Sich begrüßen und kennen lernen"],["Hello, I'm ... (Hello, I am)","Hallo, ich heiße / ich bin ...","","Pick-up"],["Where are you from? – I'm from ...","Woher kommst du? – Ich komme aus ...","","Pick-up"],["This is my brother/sister.","Das ist mein Bruder/meine Schwester.","","Pick-up"],["How old are you? – I'm eleven years old.","Wie alt bist du? – Ich bin elf Jahre alt.","","Pick-up"],["We're twelve. (We are twelve.)","Wir sind zwölf.","","Pick-up"],["Elephants are my favourite animals.","Elefanten sind meine Lieblingstiere.","","Pick-up"],["I like ... / I don't like ...","Ich mag ... / Ich mag ... nicht.","","Pick-up"],["too","auch","I like elephants, *too*.","too steht am Satzende."],["twin","Zwilling; Zwillings-"],["boring","langweilig","","/ŋ/ wird wie das „ng“ in Klingel ausgesprochen."],["football","Fußball","I like *football*."],["°Learn \"your\" sentences.","Lerne „deine“ Sätze."],["°Talk to a partner like this.","Sprich so mit einem Partner/einer Partnerin."],["What about you?","Was ist mit dir?, Und du?"],["What's your favourite ...?","Was ist dein Lieblings...?","*What's your favourite* film?"],["what's (= what is)","was ist"],["that","das, der/die/das"],["cat","Katze"],["her","ihr(e)"],["you","du; dich; dir; Sie; Ihnen; ihr; euch"],["sweet","süß"],["clever","klug, gescheit, schlau"],["°Socks can do tricks.","Socks kann Kunststücke vorführen."],["dog","Hund","*Dogs* are my favourite animals."],["°much better","viel besser"],["skateboarding (no pl)","Skateboard fahren"],["great","groß, riesig, großartig, wunderbar"],["it's (= it is)","es ist"],["there is ... / there are ...","es gibt ...","","There bedeutet „da, dort“. Kurzform: there's (= there is)."],["There's a skateboarding club at my school.","Es gibt eine Skateboard-AG an meiner Schule."],["There is a computer in my room.","Es gibt einen Computer in meinem Zimmer."],["There are 14 girls in my class.","In meiner Klasse gibt es 14 Mädchen."],["There are two apples in my bag.","Es sind zwei Äpfel in meiner Tasche."]]);
+P('W',208,[["°on Albert Street","in der Albert Street"],["and","und"],["are","bist, sind, seid"],["to listen to","zuhören, (an)hören"],["to read","lesen","*Read* the text."],["Hi, my name is ... What's your name?","Hallo, ich heiße ... Wie heißt du?","","Pick-up: Sich begrüßen und kennen lernen"],["Hello, I'm ... (Hello, I am)","Hallo, ich heiße / ich bin ...","","Pick-up"],["Where are you from? – I'm from ...","Woher kommst du? – Ich komme aus ...","","Pick-up"],["This is my brother/sister.","Das ist mein Bruder/meine Schwester.","","Pick-up"],["How old are you? – I'm eleven years old.","Wie alt bist du? – Ich bin elf Jahre alt.","","Pick-up"],["We're twelve. (We are twelve.)","Wir sind zwölf.","","Pick-up"],["Elephants are my favourite animals.","Elefanten sind meine Lieblingstiere.","","Pick-up"],["I like ... / I don't like ...","Ich mag ... / Ich mag ... nicht.","","Pick-up"],["too","auch","I like elephants, *too*.","too steht am Satzende."],["twin","Zwilling; Zwillings-"],["boring","langweilig","","/ŋ/ wird wie das „ng“ in Klingel ausgesprochen."],["football","Fußball","I like *football*."],["°Learn \"your\" sentences.","Lerne „deine“ Sätze."],["°Talk to a partner like this.","Sprich so mit einem Partner/einer Partnerin."],["What about you?","Was ist mit dir?, Und du?"],["What's your favourite ...?","Was ist dein Lieblings...?","*What's your favourite* film?"],["what's (= what is)","was ist"],["that","das, der/die/das"],["cat","Katze"],["her","ihr(e)"],["you","du; dich; dir; Sie; Ihnen; ihr; euch"],["sweet","süß"],["clever","klug, gescheit, schlau"],["°Socks can do tricks.","Socks kann Kunststücke vorführen."],["dog","Hund","*Dogs* are my favourite animals."],["°much better","viel besser"],["skateboarding (no pl)","Skateboard fahren"],["great","groß, riesig, großartig, wunderbar"],["it's (= it is)","es ist"],["there is ... / there are ...","es gibt ...","There's a skateboarding club at my school.","There bedeutet „da, dort“. There is ... und there are ... bedeuten, dass etwas vorhanden ist/dass es etwas gibt. Kurzform: there's (= there is)."],["There's a skateboarding club at my school.","Es gibt eine Skateboard-AG an meiner Schule."],["There is a computer in my room.","Es gibt einen Computer in meinem Zimmer."],["There are 14 girls in my class.","In meiner Klasse gibt es 14 Mädchen."],["There are two apples in my bag.","Es sind zwei Äpfel in meiner Tasche."]]);
 P('W',209,[["school","Schule"],["°What's the name of your school?","Wie heißt deine/eure Schule?"],["for","für"],["girl","Mädchen"],["°We can go to school together.","Wir können zusammen zur Schule gehen."],["boy","Junge"],["with","mit"],["he's (= he is)","er ist"],["right","richtig"],["example","Beispiel"],["in-line skating (no pl)","Inlineskaten","","Beachte die Aussprache."],["house","Haus"],["in","in"],["Listen to Caroline and look at the pictures of three houses in Manchester.","Hör Caroline zu und sieh dir die Bilder von drei Häusern in Manchester an."],["big","groß","Elephants are *big* animals."],["small","klein","Hamsters are *small* animals."]]);
 
 /* Theme 1: New in Camden */
 P('T1',209,[["new","neu","new ↔ old"],["lamp","Lampe"],["door","Tür"],["book","Buch"],["room","Zimmer, Raum","","Rooms"],["kitchen","Küche","","Rooms"],["bedroom","Schlafzimmer","","Rooms"],["bathroom","Bad(ezimmer)","","Rooms"],["dining room","Esszimmer, Speisesaal","","Rooms"],["living room","Wohnzimmer","","Rooms"],["garden","Garten"],["window","Fenster"],["upstairs","(nach) oben","upstairs ↔ downstairs"],["downstairs","(nach) unten"],["dad (informal)","Papa, Vati"],["mum (informal)","Mama, Mutti"],["thing","Ding, Gegenstand, Sache"],["(mobile) phone","(Mobil)telefon, Handy","an old *phone*"],["shoe","Schuh","The *shoes* are brown."]]);
 P('T1',210,[["in","","","Wo befindet sich was? – Präpositionen","in"],["on","","","Präpositionen","on"],["under","","","Präpositionen","under"],["next to","","","Präpositionen","next"],["in front of","","","Präpositionen","front"],["behind","","","Präpositionen","behind"],["between","","","Präpositionen","between"]],'pre');
-P('T1',210,[["on","auf, an","There is a new name *on* the door."],["pencil case","Federmäppchen","What is in your *pencil case*?"],["school bag, schoolbag","Schultasche"],["desk","Schreibtisch","","In a room"],["chair","Stuhl","","In a room"],["bed","Bett","","In a room"],["shelf (pl shelves)","(Regal)brett, Bord","","In a room"],["wardrobe","(Kleider)schrank, Garderobe","","In a room"],["pencil","Bleistift"],["to write (down)","(auf)schreiben, (nieder)schreiben"],["about","über, von"],["to close","schließen, zumachen"],["°Read out your sentences to your partner.","Lest eure Sätze eurem Partner/eurer Partnerin vor."],["that's (= that is)","das ist","*That's* right."],["it","er; sie; es; ihm; ihr; ihn","","the pencil → it = er · the school → it = sie · the bed → it = es · on the desk → on it = auf ihm · in the school → in it = in ihr · about my room → about it = über ihn"],["she","sie"],["°Imagine you live in a new city.","Stell dir vor, du lebst in einer neuen Stadt."],["°Say how you feel.","Sag, wie du dich fühlst."],["to say","sagen"],["happy","glücklich, zufrieden, fröhlich","","You can feel ..."],["sad","traurig","","You can feel ..."],["excited","aufgeregt","","You can feel ..."],["worried","beunruhigt, besorgt","","You can feel ..."],["lonely","einsam","","You can feel ..."],["because","weil, da","Tom is sad *because* Zoe is late."],["friend","Freund/in","They are *friends*."],["not","nicht","Stephen is *not* happy."],["here","hier"],["many","viele"],["word","Wort","What's the English *word* for „Bleistift“? – „pencil“."],["Are you OK?","Alles in Ordnung?"],["well","nun (ja), tja"],["a bit","ein bisschen, ein wenig"],["grandma (informal)","Oma, Omi"],["grandpa (informal)","Opa, Opi"],["best","beste(r, s)"],["now","jetzt, nun","Please stop *now*!"]]);
+P('T1',210,[["on","auf, an","There is a new name *on* the door."],["pencil case","Federmäppchen","What is in your *pencil case*?"],["school bag, schoolbag","Schultasche"],["desk","Schreibtisch","","In a room"],["chair","Stuhl","","In a room"],["bed","Bett","","In a room"],["shelf (pl shelves)","(Regal)brett, Bord","","In a room"],["wardrobe","(Kleider)schrank, Garderobe","","In a room"],["pencil","Bleistift"],["to write (down)","(auf)schreiben, (nieder)schreiben"],["about","über, von"],["to close","schließen, zumachen"],["°Read out your sentences to your partner.","Lest eure Sätze eurem Partner/eurer Partnerin vor."],["that's (= that is)","das ist","*That's* right."],["it","er; sie; es; ihm; ihr; ihn","","the pencil → it = er · the school → it = sie · the bed → it = es · on the desk → on it = auf ihm · in the school → in it = in ihr · about my room → about it = über ihn"],["she","sie"],["°Imagine you live in a new city.","Stell dir vor, du lebst in einer neuen Stadt."],["°Say how you feel.","Sag, wie du dich fühlst."],["to say","sagen"],["happy","glücklich, zufrieden, fröhlich","","You can feel ..."],["sad","traurig","","You can feel ..."],["excited","aufgeregt","","You can feel ..."],["worried","beunruhigt, besorgt","","You can feel ..."],["lonely","einsam","","You can feel ..."],["because","weil, da","Tom is sad *because* Zoe is late."],["friend","Freund/in","They are *friends*."],["not","nicht","Stephen is *not* happy."],["here","hier"],["many","viele"],["word","Wort","What's the English *word* for “Bleistift”? – “pencil”."],["Are you OK?","Alles in Ordnung?"],["well","nun (ja), tja"],["a bit","ein bisschen, ein wenig"],["grandma (informal)","Oma, Omi"],["grandpa (informal)","Opa, Opi"],["best","beste(r, s)"],["now","jetzt, nun","Please stop *now*!"]]);
 P('T1',211,[["at home","zu Hause"],["very","sehr, außerordentlich","Liam is *very* happy."],["busy","beschäftigt; arbeitsreich"],["easy","leicht, einfach","3 + 1 = 4. – That's *easy*!"],["What about ...? (informal)","Was ist mit ...? / Wie wäre es mit ...?","*What about* a game of football?"],["but","aber","My brother is excited, *but* I'm not really happy."],["really","wirklich, tatsächlich, echt","My brother is excited, but I'm not *really* happy."],["home","Zuhause, Haus, Wohnung"],["about","über, von, hier: wegen"],["What's wrong with ...?","Was stimmt nicht mit ...?, Was fehlt ...?"],["fantastic (informal)","fantastisch","Camden is a *fantastic* place!"],["place","Ort, Platz, Stelle","","Frz. la place"],["to show","zeigen"],["let's (= let us)","Lass(t) uns","*Let's* play a game!"],["game","Spiel","Let's play a *game*!"],["photo (= photograph)","Foto"],["°Can I call you back in ten minutes?","Kann ich dich in zehn Minuten zurückrufen?"],["people (no pl)","Leute, Menschen","one person – two people"],["Mr (= Mister)","Herr (Anrede)","Mr Scott"],["Mrs","Frau (Anrede)","Mrs Scott"],["to be","sein","I am, you/we/they are, he/she/it is"],["page","Seite","Open your books at *page* 20."],["sentence","Satz"],["from","von, aus"],["nice","schön, angenehm, nett, freundlich"],["to love","lieben, sehr mögen"],["°What's up? (informal)","Was ist los?, Wie geht's?"],["°nothing","nichts"],["why","warum"],["to know","wissen, kennen","I *know* the German word for “dog”: “Hund”."],["me","mir, mich"],["to come (in)","(herein)kommen, hier: mitkommen","Let's go to the party! – Can I *come*, too?"],["canal","Kanal"],["shop","Geschäft, Laden"],["sign","Zeichen, (Straßen-/Verkehrs)schild"],["underground station","U-Bahn-Station"],["°After each dialogue, say where Caroline and George go and find the right photo.","Sag nach jedem Dialog, wohin Caroline und George gehen, und finde das passende Foto."],["to go","gehen, fahren"],["number","Nummer","1 and 2 are *numbers*."],["English","Englisch, englisch"],["to look","sehen, schauen"],["°Are you serious?","Meinst du das ernst?"]]);
-P('T1',212,[["°to be mad about sb/sth","nach jdm/etw verrückt sein"],["shopping (no pl)","Einkaufen","They like *shopping*."],["to hate","hassen, verabscheuen","to hate ↔ to like"],["amazing","erstaunlich, toll"],["little","klein(e, er, es)"],["Shut up! (informal)","Halt den Mund!"],["hungry","hungrig"],["ice cream","Eiscreme, Eis","This *ice cream* looks good!"],["to look","aussehen"],["good","gut"],["chocolate","Schokolade","","Achte auf die Aussprache."],["to get","erhalten, bekommen, holen","Let's *get* more chocolate!"],["still","(immer) noch, noch immer"],["I'm fine.","Mir geht es gut."],["answer","Antwort, Lösung","347 + 179? I don't know the *answer*."],["boat","Boot, Schiff"],["question","Frage","question ↔ answer"],["to","in, nach, zu, an, hier: auf"],["go to the park","in den Park gehen","","Kasten „to“"],["the bus to London","der Bus nach London","","Kasten „to“"],["go to school","zur Schule gehen","","Kasten „to“"],["an email to Emma","eine E-Mail an Emma","","Kasten „to“"],["find the answer to this question","finde die Antwort auf diese Frage","","Kasten „to“"],["or","oder"],["then","dann"],["to ask","fragen"],["sister","Schwester","sister ↔ brother"],["to answer","(be)antworten","Please *answer* the question."],["to use","(be)nutzen, verwenden","Jim can *use* a computer for his homework."],["feeling","Gefühl"],["exercise","Übung, Aufgabe","42 – 7 is a maths *exercise*."],["How are you?","Wie geht es dir/Ihnen/euch?","Hi, *how are you* today?"],["°to miss","vermissen"],["please","bitte","*Please* come to our party!"],["to send","(zu)schicken"],["Bye! (= Goodbye!) (informal)","Tschüss!","Hello! ↔ Bye!"],["at","auf, an, in, bei"],["picture","Bild"],["child (pl children)","Kind","","Achte auf den Plural: children."],["noise","Geräusch"],["mouse (pl mice)","Maus"],["to help","helfen"],["°We'd like some white chocolate.","Wir hätten gerne weiße Schokolade."],["son","Sohn","son ↔ daughter"],["daughter","Tochter"],["funny","lustig, witzig, komisch, merkwürdig","What a *funny* film!"],["newspaper","Zeitung(s-)"],["who","wer","Who is George? – Where is my pen?","Who bedeutet „wer“. Where bedeutet „wo“."]]);
+P('T1',212,[["°to be mad about sb/sth","nach jdm/etw verrückt sein"],["shopping (no pl)","Einkaufen","They like *shopping*."],["to hate","hassen, verabscheuen","to hate ↔ to like"],["amazing","erstaunlich, toll"],["little","klein(e, er, es)"],["Shut up! (informal)","Halt den Mund!"],["hungry","hungrig"],["ice cream","Eiscreme, Eis","This *ice cream* looks good!"],["to look","aussehen","This ice cream *looks* good!"],["good","gut"],["chocolate","Schokolade","","Achte auf die Aussprache."],["to get","erhalten, bekommen, holen","Let's *get* more chocolate!"],["still","(immer) noch, noch immer"],["I'm fine.","Mir geht es gut."],["answer","Antwort, Lösung","347 + 179? I don't know the *answer*."],["boat","Boot, Schiff"],["question","Frage","question ↔ answer"],["to","in, nach, zu, an, hier: auf"],["go to the park","in den Park gehen","","Kasten „to“"],["the bus to London","der Bus nach London","","Kasten „to“"],["go to school","zur Schule gehen","","Kasten „to“"],["an email to Emma","eine E-Mail an Emma","","Kasten „to“"],["find the answer to this question","finde die Antwort auf diese Frage","","Kasten „to“"],["or","oder"],["then","dann"],["to ask","fragen"],["sister","Schwester","sister ↔ brother"],["to answer","(be)antworten","Please *answer* the question."],["to use","(be)nutzen, verwenden","Jim can *use* a computer for his homework."],["feeling","Gefühl"],["exercise","Übung, Aufgabe","42 – 7 is a maths *exercise*."],["How are you?","Wie geht es dir/Ihnen/euch?","Hi, *how are you* today?"],["°to miss","vermissen"],["please","bitte","*Please* come to our party!"],["to send","(zu)schicken"],["Bye! (= Goodbye!) (informal)","Tschüss!","Hello! ↔ Bye!"],["at","auf, an, in, bei"],["picture","Bild"],["child (pl children)","Kind","","Achte auf den Plural: children."],["noise","Geräusch"],["mouse (pl mice)","Maus"],["to help","helfen"],["°We'd like some white chocolate.","Wir hätten gerne weiße Schokolade."],["son","Sohn","son ↔ daughter"],["daughter","Tochter"],["funny","lustig, witzig, komisch, merkwürdig","What a *funny* film!"],["newspaper","Zeitung(s-)"],["who","wer","Who is George? – Where is my pen?","Who bedeutet „wer“. Where bedeutet „wo“."]]);
 P('T1',213,[["to find","finden"],["to bring in","(her)einbringen, einführen"],["when","wenn"],["to speak","sprechen"],["where's (= where is)","wo ist","*Where's* the mouse?"],["again","wieder, noch einmal"],["to check","überprüfen, nachsehen"],["to work","arbeiten"],["classmate","Klassenkamerad/in, Mitschüler/in","a classmate = a boy or girl in your class"],["family","Familie","Mrs and Mr McBride, Caroline and George are a *family*."],["flat","(Etagen)wohnung, Mietwohnung"],["How many ...?","Wie viele ...?","*How many* girls and boys are at your school?"],["to look after","sich kümmern um"],["minute","Minute"],["°I need a cup of tea.","Ich brauche eine Tasse Tee."],["to live","leben, wohnen"],["parents (pl)","Eltern","","Family"],["father","Vater","","Family"],["mother","Mutter","","Family"],["brother","Bruder","","Family"],["grandparents (pl)","Großeltern","","Family"],["grandfather","Großvater","","Family"],["grandmother","Großmutter","","Family"],["aunt","Tante","","Family"],["uncle","Onkel","","Family"],["always","immer"],["day","Tag","1 *day* = 24 hours"],["°long","lang"],["must","müssen"],["°Indian","Inder/in, indisch"],["°India","Indien"],["°Hindi (no pl)","Hindi (Amtssprache in Indien)"],["together","zusammen"],["like","wie"],["his","sein(e)","","my, your, his/her/its, our, their = Possessivbegleiter (G7, S. 184)"],["to like","mögen","George and Jack *like* computer games."],["above","über"],["class","(Schul)klasse","There are 17 girls and 13 boys in my *class*."],["year","Jahr"]]);
 
 /* Theme 2: At school */
 P('T2',214,[["at school","in der Schule","","at school = in der Schule"],["first","erste(r, s)"],["problem","Schwierigkeit, Problem","","Achte auf die Betonung."],["late","(zu) spät","You're *late*!"],["wrong","falsch","right ↔ wrong"],["tie","Krawatte"],["scarf (pl scarves)","Schal"],["uniform","Uniform"],["only","nur","There is *only* one blue pencil in this pencil case."],["I'm sorry. / Sorry.","Entschuldigung. / Tut mir leid.","*Sorry* I'm late."],["to have","haben","George and Caroline *have* new friends."],["bus stop","Bushaltestelle"],["here","hier"],["of","von","This is a photo *of* Lisa."],["Choose the best title for the phone call.","Finde den passendsten Titel zu seinem Telefongespräch."],["rule","Regel"],["way","Weg, Art und Weise"],["classroom","Klassenzimmer"]]);
 P('T2',215,[["to watch","beobachten, zuschauen, anschauen","Let's *watch* a film!"],["canteen","Kantine, Mensa"],["club","Klub, Verein, hier: Arbeitsgemeinschaft","There's a film *club* at our school."],["different","anders, andere(r, s), verschieden"],["no","kein/e","There is *no* computer in this classroom."],["to look at","(sich) ansehen, anschauen","*Look at* the picture."]]);
 P('T2',215,[["pen"],["felt tip"],["exercise book"],["folder"],["pencil sharpener"],["rubber"],["scissors (pl)"],["glue"],["ruler"],["calculator"]].map(r=>[r[0],"","","Pick-up: School things (im Buch nur mit Bild)"]),'en');
-P('T2',215,[["rude","unhöflich"],["friendly","freundlich"],["strict","streng, strikt, genau"],["quiet","leise, ruhig","Shh! Be *quiet*."],["to start","anfangen"],["to open","öffnen, hier: aufschlagen","*Open* your books at page 39."],["°to knock","klopfen, stoßen"],["teacher","Lehrer/in"],["Sorry I'm late.","Entschuldigung, dass ich zu spät komme."],["°Tell us about yourself.","Erzähl uns etwas über dich."],["don't (= do not)","nicht tun, nicht machen","*Don't* talk in class!"],["to talk (about/to)","sprechen, reden (über/mit)","Don't *talk* in class!"],["in class","im Unterricht"],["°Please go on.","Mach(t) bitte weiter."],["°loser","Verlierer/in"],["to sit down","sich (hin)setzen"],["°to put on","anziehen"],["floor","Boden"],["more","(noch) mehr, weitere(r, s)"],["to find","finden"],["to clean","sauber machen, reinigen, putzen","*Clean* the board, please!"],["board","Brett, Tafel","The teacher writes on the *board*."],["to do","machen, tun"],["homework (no pl)","Hausaufgabe(n)","Don't do your *homework* in class."],["lesson","(Unterrichts)stunde","Our first *lesson* is English."],["time","Zeit, Uhrzeit","It's *time* for lunch."]]);
-P('T2',216,[["I'm not sure (about that).","Ich bin mir (dieser Sache) nicht sicher., Ich weiß nicht genau."],["idea","Idee, Einfall","That's a great *idea*!","Frz. une idée"],["next","nächste(r, s)","What's our *next* lesson?"],["°outside","(dr)außen; außerhalb; hier: nach draußen"],["quite","ziemlich, ganz"],["sure","sicher","17 + 19 = 35. – Are you *sure*?"],["to fall down","hin(unter)fallen, (ein)stürzen"],["Thanks! (informal) / Thank you.","Danke!","You can have my pen. – *Thank you*."],["to help","helfen","Can I *help*?"],["the same","der-/die-/dasselbe, der/die/das Gleiche"],["diary","Tagebuch, (Termin)kalender"],["music","Musik(unterricht)"],["°I'm sorry for earlier.","Es tut mir leid wegen vorhin."],["to have lunch","zu Mittag essen","It is one o'clock. Let's *have lunch*!"],["to meet","(sich) treffen","I *meet* my friends at school."],["after","nach"],["real","wirklich, echt"],["both","beide(s)"],["French","Französisch(-); französisch"],["to make","machen, erstellen","Can you *make* pizza?"],["to think","denken, glauben, meinen","I *think* that's great!"],["°stupid","dumm, blöd"],["I don't think so.","Das glaube ich nicht."],["pet","Haustier","George's *pet* Patch is a dog."],["IT room","Computerraum"],["art","Kunst(unterricht)"],["assembly hall","(Versammlungs)saal, Aula"],["library","Bibliothek, Bücherei"],["science","(Natur)wissenschaft"],["number","Zahl, Ziffer, Nummer","1, 4, 7, 10 are *numbers*."],["drama (no pl)","Schauspielerei, Drama, Theater(-)","","Subjects"],["English","Englisch","","Subjects"],["geography","Erdkunde, Geografie","","Subjects"],["history","Geschichte","","Subjects"],["maths (informal, only pl)","Mathe","","Subjects"],["Spanish","Spanisch","","Subjects"],["technology","Technologie, Technik","","Subjects"],["RE (= religious education)","Religionslehre","","Subjects"],["PE (= physical education)","Sport(unterricht)","","Subjects"],["face","Gesicht"],["seat","(Sitz)platz"],["lunchbox","Lunchbox, Brot(zeit)dose"],["to have got","haben","I've got a red T-shirt. He's got a green T-shirt."],["to call","(an)rufen, nennen"],["grumpy","mürrisch, schlecht gelaunt"],["first","zuerst, als Erstes"]]);
+P('T2',215,[["rude","unhöflich"],["friendly","freundlich"],["strict","streng, strikt, genau"],["quiet","leise, ruhig","Shh! Be *quiet*."],["to start","anfangen"],["to open","öffnen, hier: aufschlagen","*Open* your books at page 39."],["°to knock","klopfen, stoßen"],["teacher","Lehrer/in"],["Sorry I'm late.","Entschuldigung, dass ich zu spät komme."],["°Tell us about yourself.","Erzähl uns etwas über dich."],["don't (= do not)","nicht tun, nicht machen","*Don't* talk in class!"],["to talk (about/to)","sprechen, reden (über/mit)","Don't *talk* in class!"],["in class","im Unterricht","Don't talk *in class*!"],["°Please go on.","Mach(t) bitte weiter."],["°loser","Verlierer/in"],["to sit down","sich (hin)setzen"],["°to put on","anziehen"],["floor","Boden"],["more","(noch) mehr, weitere(r, s)"],["to find","finden"],["to clean","sauber machen, reinigen, putzen","*Clean* the board, please!"],["board","Brett, Tafel","The teacher writes on the *board*."],["to do","machen, tun"],["homework (no pl)","Hausaufgabe(n)","Don't do your *homework* in class."],["lesson","(Unterrichts)stunde","Our first *lesson* is English."],["time","Zeit, Uhrzeit","It's *time* for lunch."]]);
+P('T2',216,[["I'm not sure (about that).","Ich bin mir (dieser Sache) nicht sicher., Ich weiß nicht genau."],["idea","Idee, Einfall","That's a great *idea*!","Frz. une idée"],["next","nächste(r, s)","What's our *next* lesson?"],["°outside","(dr)außen; außerhalb; hier: nach draußen"],["quite","ziemlich, ganz"],["sure","sicher","17 + 19 = 35. – Are you *sure*?"],["to fall down","hin(unter)fallen, (ein)stürzen"],["Thanks! (informal) / Thank you.","Danke!","You can have my pen. – *Thank you*."],["to help","helfen","Can I *help*?"],["the same","der-/die-/dasselbe, der/die/das Gleiche"],["diary","Tagebuch, (Termin)kalender"],["music","Musik(unterricht)"],["°I'm sorry for earlier.","Es tut mir leid wegen vorhin."],["to have lunch","zu Mittag essen","It is one o'clock. Let's *have lunch*!"],["to meet","(sich) treffen","I *meet* my friends at school."],["after","nach"],["real","wirklich, echt"],["both","beide(s)"],["French","Französisch(-); französisch"],["to make","machen, erstellen","Can you *make* pizza?"],["to think","denken, glauben, meinen","I *think* that's great!"],["°stupid","dumm, blöd"],["I don't think so.","Das glaube ich nicht."],["pet","Haustier","George's *pet* Patch is a dog."],["IT room","Computerraum"],["art","Kunst(unterricht)"],["assembly hall","(Versammlungs)saal, Aula"],["library","Bibliothek, Bücherei"],["science","(Natur)wissenschaft"],["number","Zahl, Ziffer, Nummer","1, 4, 7, 10 are *numbers*."],["drama (no pl)","Schauspielerei, Drama, Theater(-)","","Subjects"],["English","Englisch","","Subjects"],["geography","Erdkunde, Geografie","","Subjects"],["history","Geschichte","","Subjects"],["maths (informal, only pl)","Mathe","","Subjects"],["Spanish","Spanisch","","Subjects"],["technology","Technologie, Technik","","Subjects"],["French","Französisch","","Subjects"],["music","Musik","","Subjects"],["RE (= religious education)","Religionslehre","","Subjects"],["PE (= physical education)","Sport(unterricht)","","Subjects"],["face","Gesicht"],["seat","(Sitz)platz"],["lunchbox","Lunchbox, Brot(zeit)dose"],["to have got","haben","I've got a red T-shirt. He's got a green T-shirt."],["to call","(an)rufen, nennen"],["grumpy","mürrisch, schlecht gelaunt"],["first","zuerst, als Erstes"]]);
 P('T2',217,[["timetable","Stundenplan"],["today","heute","It's Saturday *today*. No school!"],["before","vor"],["morning","Morgen, Vormittag","Good *morning*!"],["break","Pause"],["Sir","(Mein) Herr, hier: Herr Lehrer!"],["some","einige, etwas"],["in the afternoon","am Nachmittag","","in the afternoon = am Nachmittag"],["when","wann"],["what","welche(r, s)","*What* school subjects do you know?"],["puzzle","Rätsel, Fragespiel"],["to understand","verstehen","I don't *understand* the word 'weird'. – It's 'seltsam' in German."],["weird","merkwürdig, seltsam, komisch"],["crown","Krone"],["flag","Fahne, Flagge"],["to let","lassen"],["to try","versuchen, (aus)probieren","A puzzle? Let me *try*."]]);
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 P('T2',217,DAYS.map(d=>[d,"","","Pick-up: Days of the week (im Buch ohne Übersetzung)"]),'en');
-P('T2',217,[["to sit","sitzen"],["pupil","Schüler/in"],["menu","Speisekarte","What's on the *menu*?"],["meal","Mahlzeit, Essen"],["in German","auf Deutsch","","in German = auf Deutsch"],["salad","Salat"],["other","andere(r, s)"],["language","Sprache","","Frz. la langue"],["main course","Hauptgericht, Hauptgang"],["vegetarian","Vegetarier/in; vegetarisch","","Achte auf die Aussprache."],["dessert","Nachtisch"],["fresh","neu, ungebraucht, frisch"],["fruit (pl fruit or fruits)","Frucht, Obst","Apples and bananas are *fruit*.","Frz. le fruit"],["chicken","Huhn, Hähnchen, Hühnchen"],["rice (no pl)","Reis"],["cheese","Käse"],["tomato (pl tomatoes)","Tomate"],["apple","Apfel"],["sauce","Soße, Sauce"],["banana","Banane(n-)"],["lamb","Lamm(fleisch)"],["potato (pl potatoes)","Kartoffel"],["chips (pl)","Pommes frites","","chips bedeutet Pommes frites. Das deutsche Wort Chips heißt auf Englisch crisps."],["fish and chips (no pl)","frittierter Fisch mit Pommes frites"],["food","Essen, Nahrung, Futter","","Achte auf die Aussprache: /fu:d/"],["nice","schön, angenehm; nett, freundlich; hier: gut"]]);
+P('T2',217,[["to sit","sitzen"],["pupil","Schüler/in"],["menu","Speisekarte","What's on the *menu*?"],["meal","Mahlzeit, Essen"],["in German","auf Deutsch","","in German = auf Deutsch"],["salad","Salat"],["other","andere(r, s)"],["language","Sprache","","Frz. la langue"],["main course","Hauptgericht, Hauptgang"],["vegetarian","Vegetarier/in; vegetarisch","","Achte auf die Aussprache."],["dessert","Nachtisch"],["fresh","neu, ungebraucht, frisch"],["fruit (pl fruit or fruits)","Frucht, Obst","Apples and bananas are *fruit*.","Frz. le fruit"],["chicken","Huhn, Hähnchen, Hühnchen"],["rice (no pl)","Reis"],["cheese","Käse"],["tomato (pl tomatoes)","Tomate"],["apple","Apfel"],["sauce","Soße, Sauce"],["banana","Banane(n-)"],["lamb","Lamm(fleisch)"],["potato (pl potatoes)","Kartoffel"],["chips (pl)","Pommes frites","","chips bedeutet auf Deutsch Pommes frites. Das deutsche Wort Chips heißt auf Englisch crisps."],["fish and chips (no pl)","frittierter Fisch mit Pommes frites"],["food","Essen, Nahrung, Futter","","Achte auf die Aussprache: /fu:d/"],["nice","schön, angenehm; nett, freundlich, hier: gut"]]);
 P('T2',218,[["healthy","gesund","Pizza is not very *healthy*."],["short","kurz"],["these (= pl of this)","diese"]]);
 
 /* Theme 3: Hobbies and activities */
-P('T3',218,[["free time","Freizeit","What do you do in your *free time*?"],["piano","Klavier, Piano","I play the *piano*."],["activity","Aktivität, Tätigkeit"],["to tell","erzählen, sagen"],["What's the time?","Wie spät / Wie viel Uhr ist es?"],["clock","Uhr"],["half past (seven)","halb (acht)","half past seven","Bild im Buch: Uhr zeigt halb acht."]]);
+P('T3',218,[["free time","Freizeit","What do you do in your *free time*?"],["piano","Klavier, Piano","I play the *piano*."],["activity","Aktivität, Tätigkeit"],["to tell","erzählen, sagen"],["What's the time?","Wie spät / Wie viel Uhr ist es?"],["clock","Uhr"],["half past (seven)","halb (acht)","half past seven","Im Buch mit Bild einer Uhr."]]);
+
+/* Stellen, an denen ich beim Ablesen deuten musste */
+const UNSURE={
+'W|208|there is ... / there are ...|w':'Die deutsche Angabe „es gibt ...“ steht nicht in einer Vokabelzeile, sondern ist aus dem Erklärkasten abgeleitet („... bedeuten, dass etwas vorhanden ist/dass es etwas gibt“).',
+'W|207|can|w':'„can ↔ can’t / cannot“ steht auf Höhe der Zeile „to see“; ich habe es „can“ zugeordnet.',
+'W|208|football|w':'Beispielsatz stammt aus einer Sprechblase neben der Zeile, nicht aus der dritten Spalte.',
+'W|208|dog|w':'Beispielsatz stammt aus einer Sprechblase neben der Zeile.',
+'T1|209|(mobile) phone|w':'„an old phone“ steht zwischen den Zeilen „thing“ und „(mobile) phone“; Zuordnung über das fett gedruckte Wort.',
+'T1|209|shoe|w':'„The shoes are brown.“ steht eine Zeile über „shoe“; Zuordnung über das fett gedruckte Wort.',
+'T1|211|fantastic (informal)|w':'Satz aus einer Sprechblase; fett gedruckt ist „fantastic place“, ich frage „fantastic“ ab.',
+'T1|212|to look|w':'Im Foto wirken „ice cream“ und „looks“ fett; den Satz habe ich deshalb auch „to look (aussehen)“ zugeordnet.',
+'T2|215|to clean|w':'Auf dem Foto sind die Spalten auf S. 215 unten um eine Zeile verschoben; Sätze sind über das fett gedruckte Wort zugeordnet.',
+'T2|215|board|w':'Spalten auf dem Foto verschoben; Zuordnung über das fett gedruckte Wort „board“.',
+'T2|215|homework (no pl)|w':'Spalten auf dem Foto verschoben; Zuordnung über das fett gedruckte Wort „homework“.',
+'T2|215|lesson|w':'Spalten auf dem Foto verschoben; Zuordnung über das fett gedruckte Wort „lesson“.',
+'T2|215|time|w':'Spalten auf dem Foto verschoben; Zuordnung über das fett gedruckte Wort „time“.',
+'T2|215|in class|w':'Der Satz „Don’t talk in class!“ steht bei „to talk“; fett sind „talk in class“, deshalb auch hier.',
+'T2|217|what|w':'Satz steht auf Höhe der Zeile „puzzle“; Zuordnung über das fett gedruckte „What“.',
+'T2|217|language|w':'„Frz. la langue“ steht zwischen den Zeilen „other“ und „language“; Zuordnung inhaltlich.',
+'T2|217|in the afternoon|w':'Der Hinweis „in the afternoon = am Nachmittag“ steht auf Höhe der Zeile „when“.',
+'T2|216|French|w':'Im Kasten „Subjects“ steht „French – Französisch“, in der Liste darüber „Französisch(-); französisch“. Beide sind aufgenommen.',
+'T2|216|music|w':'Im Kasten „Subjects“ steht „music – Musik“, in der Liste darüber „Musik(unterricht)“. Beide sind aufgenommen.',
+'T3|218|half past (seven)|w':'Die Seiten nach 218 fehlen noch; Theme 3 ist unvollständig.'};
+C.forEach(c=>{const u=UNSURE[c.id]||UNSURE[c.id.replace(/#\d+$/,'')];if(u)c.u=u});
+C.filter(c=>c.k==='pre').forEach(c=>c.u='Im Buch ein Bild mit Würfel und Kugel; das Bild hier ist nachgezeichnet. Eine deutsche Übersetzung steht nicht auf der Seite.');
+C.filter(c=>c.k==='col').forEach(c=>c.u='Im Buch nur mit Farbklecks, ohne deutsches Wort; hier als Farbpunkt abgefragt.');
+C.filter(c=>c.k==='en').forEach(c=>c.u='Im Buch ohne deutsche Übersetzung; wird nur über Hören, Buchstabieren oder Reihenfolge geübt.');
+C.filter(c=>c.pas).forEach(c=>{if(!c.u)c.u='Mit ° markiert. Die Erklärung des Kringels ist nicht abfotografiert; ich übe solche Einträge nur zum Verstehen.'});
 
 /* Say it in English */
 const SAY=[
@@ -366,6 +474,7 @@ let S={c:{},xp:0,streak:0,last:-1,set:{th:['T3','T2','T1','W'],nw:10,mix:false,d
 try{const r=localStorage.getItem('ctKartei1');if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.set=Object.assign({th:['T3','T2','T1','W'],nw:10,mix:false,dir:'mix'},o.set||{})}}catch(e){}
 const save=()=>{try{localStorage.setItem('ctKartei1',JSON.stringify(S))}catch(e){}};
 (S.custom||[]).forEach(cu=>{P(cu.th,cu.pg,cu.rows);C.slice(-cu.rows.length).forEach(c=>c.cu=1)});
+Object.entries(S.edit||{}).forEach(([id,e])=>{const c=C.find(x=>x.id===id);if(c){c._o={en:c.en,de:c.de,ex:c.ex,no:c.no,pas:c.pas};Object.assign(c,e)}});
 const rec=c=>S.c[c.id]||{b:0,d:0,w:0};
 function grade(c,ok){const r=Object.assign({b:0,d:0,w:0},S.c[c.id]);if(ok){r.b=Math.min(5,r.b+1);r.w=Math.max(0,r.w-1)}else{r.b=1;r.w++}r.d=today+INT[r.b];S.c[c.id]=r}
 function bump(c){if(!c.id||!C.includes(c))return;const r=Object.assign({b:0,d:0,w:0},S.c[c.id]);r.w++;S.c[c.id]=r}
@@ -436,8 +545,8 @@ function closePlay(){$('#play').hidden=true;document.body.style.overflow='';if(c
 function prog(i,n){$('#pb').style.width=(n?i/n*100:0)+'%';$('#pc').textContent=n?`${Math.min(i+1,n)} / ${n}`:''}
 function finishDay(){if(S.last!==today){S.streak=S.last===today-1?S.streak+1:1;S.last=today}save()}
 
-const MODE={flip:'Karte',quiz:'Auswahl',type:'Schreiben',gap:'Lückensatz',hear:'Hören',salat:'Buchstaben',pair:'Paare',say:'Satz'};
-function lbl(it){const c=it.c;if(it.m==='pair')return[c.en.replace('?',c.de),c.lab];if(it.m==='say')return[c.en.join(' / '),c.de];return[(c.pas?'° ':'')+c.en,c.de||(c.k==='col'||c.k==='pre'?'(Bild)':'(im Buch ohne Übersetzung)')]}
+const MODE={flip:'Karte',quiz:'Auswahl',type:'Schreiben D→E',typeDe:'Schreiben E→D',gap:'Lückensatz',hear:'Hören',salat:'Buchstaben',pair:'Paare',say:'Satz',puz:'Satzbau',gram:'Grammatik'};
+function lbl(it){const c=it.c;if(it.m==='pair')return[c.en.replace('?',c.de),c.lab];if(it.m==='say')return[c.en.join(' / '),c.de];if(it.m==='gram')return[c.q.replace('___',c.a[0]),GT[c.t]+', S. '+c.pg];if(it.m==='puz')return[c.s,'Satzbau'];if(c.sit)return[c.ex.replace(/\*/g,''),c.sit];return[(c.pas?'° ':'')+c.en,c.de||(c.k==='col'||c.k==='pre'?'(Bild)':'(im Buch ohne Übersetzung)')]}
 function seq(title,items,opt){opt=opt||{};let i=0,ok=0,run=0;const wrong=[],seen=new Set(),again=new Set(),log=[];open(title);
 const next=()=>{if(i>=items.length)return end();const it=items[i];prog(i,items.length);
 const fin=(r,typed,meta)=>{if(r)ok++;if(opt.track&&C.includes(it.c)){S.asked=S.asked||{};S.asked[it.c.id]=today}if(r&&!(meta&&meta.h)){run++;if(run%5===0)toast(pick1(RUN)+' ('+run+' richtig am Stück)')}else run=0;if(!r&&!wrong.includes(it.c))wrong.push(it.c);
@@ -451,7 +560,7 @@ const head=perfect?pick1(PERF):q>=.8?pick1(GOOD):pick1(LOW);
 const rows=log.map((x,k)=>{const[a,b]=lbl(x.it);return{k:k+1,a,b,m:MODE[x.it.m]+(x.it.tag&&x.it.tag!=='Neu'?' ('+x.it.tag+')':''),r:x.r,t:x.typed,s:x.second}});
 const txt=title+'\n'+rows.map(r=>`${r.k}. ${r.a} – ${r.b} – ${r.m}: ${r.r?'richtig':'falsch'+(r.t?' („'+r.t+'“)':'')+(r.s?', beim 2. Mal gewusst':'')}`).join('\n');
 st.innerHTML=`<div class="lc end"><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><h2>${esc(head)}</h2><p>${okF} von ${n} beim ersten Versuch richtig${log.some(x=>x.r&&x.h)?' (davon '+log.filter(x=>x.r&&x.h).length+' mit Tipp)':''}</p>${aw?`<div class="award ${aw.gained?'win':''}">${aw.gained?`<b>+${aw.gained} Punkte</b>`:''}${aw.msgs.map(m=>`<p>${esc(m)}</p>`).join('')}</div>`:opt.mission||opt.score?'':'<p class="hint">Übungsrunde: hier gibt es keine Belohnungspunkte, nur Training.</p>'}
-<h3 style="text-align:left;margin-top:18px">Alle abgefragten Vokabeln</h3><table class="res"><thead><tr><th>Nr.</th><th>Vokabel</th><th>Deutsch</th><th>Abfrage</th><th>Ergebnis</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.k}</td><td><b>${esc(r.a)}</b></td><td>${esc(r.b)}</td><td>${esc(r.m)}</td><td>${r.r?'<span class="y">✓ richtig</span>':`<span class="n">✗ falsch</span>${r.t?`<br><span class="hint">geschrieben/gewählt: ${esc(r.t)}</span>`:''}${r.s?'<br><span class="hint">beim 2. Mal gewusst</span>':''}`}</td></tr>`).join('')}</tbody></table>
+${opt.sections?`<h3 style="text-align:left;margin-top:18px">Auswertung nach Teilen</h3><div class="secres">${[...new Set(log.map(x=>x.it.sec))].map(sc=>{const l=log.filter(x=>x.it.sec===sc),k=l.filter(x=>x.r).length;return `<div><span>${esc(sc)}: ${k} von ${l.length}</span><b>${Math.round(k/l.length*100)} %</b><i style="grid-column:1/3"><b style="width:${k/l.length*100}%"></b></i></div>`}).join('')}</div>`:''}<h3 style="text-align:left;margin-top:18px">Alle abgefragten Aufgaben</h3><table class="res"><thead><tr><th>Nr.</th><th>Vokabel</th><th>Deutsch</th><th>Abfrage</th><th>Ergebnis</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.k}</td><td><b>${esc(r.a)}</b></td><td>${esc(r.b)}</td><td>${esc(r.m)}</td><td>${r.r?'<span class="y">✓ richtig</span>':`<span class="n">✗ falsch</span>${r.t?`<br><span class="hint">geschrieben/gewählt: ${esc(r.t)}</span>`:''}${r.s?'<br><span class="hint">beim 2. Mal gewusst</span>':''}`}</td></tr>`).join('')}</tbody></table>
 <div class="acts"><button class="b b2" id="cp">Liste kopieren</button>${wrong.length&&!opt.noRetry?'<button class="b b2" id="rt">Fehler üben</button>':''}<button class="b b1" id="bk2">Zurück</button></div></div>`;
 $('#cp').onclick=()=>{try{navigator.clipboard.writeText(txt).then(()=>toast('Liste kopiert'),()=>toast('Kopieren ging nicht'))}catch(e){toast('Kopieren ging nicht')}};
 $('#bk2').onclick=closePlay;const rt=$('#rt');if(rt)rt.onclick=()=>seq('Fehler üben',wrong.filter(c=>C.includes(c)).map(c=>({c,m:canType(c)?'type':'flip',dir:'ed'})))};
@@ -472,25 +581,25 @@ st.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const x=os[+btn.datase
 $('#fb').className='fb '+(r?'r':'f');$('#fb').textContent=r?'Richtig!':'Fast! Grün ist richtig.';speak(clean(c.en));
 const lab=ans==='en'?x.en:(x.k==='w'?x.de:'Bild');if(r)setTimeout(()=>done(true,lab),900);else{$('#ex2').innerHTML=exHTML(c)+'<div class="acts"><button class="b b1" id="w">Weiter</button></div>';$('#w').onclick=()=>done(false,lab);$('#w').focus()}})};
 
-function typeBox(c,prompt,done,list,inline,tag){let hints=0,first=null;const main=list[0];
-st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}${prompt}${inline?'':`<p class="hint">${esc(main.replace(/\S/g,'_ ').trim())}</p><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Auf Englisch schreiben">`}<div class="fb" id="fb"></div><div id="ex2"></div></div><div class="acts"><button class="b b2" id="h">Tipp: Buchstabe</button><button class="b b1" id="ck">Prüfen</button></div>`;
+function typeBox(c,prompt,done,list,inline,tag,pre){let hints=0,first=null;const main=list[0];
+st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}${prompt}${inline?'':`<p class="hint">${esc(main.replace(/\S/g,'_ ').trim())}</p><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${pre?'Auf Deutsch schreiben':'Auf Englisch schreiben'}">`}<div class="fb" id="fb"></div><div id="ex2"></div></div><div class="acts"><button class="b b2" id="h">Tipp: Buchstabe</button><button class="b b1" id="ck">Prüfen</button></div>`;
 const ti=$('#ti'),fb=$('#fb');ti.focus();
 $('#h').onclick=()=>{hints++;let k=0;const v=ti.value;while(k<v.length&&k<main.length&&v[k].toLowerCase()===main[k].toLowerCase())k++;ti.value=main.slice(0,k+1);ti.focus()};
-const ck=()=>{const raw=ti.value;if(!prep(raw))return;const a=judge(raw,list);
+const ck=()=>{const raw=ti.value;if(!prep(raw))return;const a=pre?judge(pre(raw),list.map(pre)):judge(raw,list);
 if(a.cost===0){ti.disabled=true;fb.className='fb r';
 if(first!==null){fb.textContent='Jetzt stimmt es! Weiter geht’s.';setTimeout(()=>done(false,first,{h:hints}),1000);return}
-const noTo=!inline&&/^to /i.test(main)&&!/^to /i.test(prep(raw));fb.textContent=(hints>1?'Richtig, mit Hilfe!':'Richtig!')+(noTo?' Denk beim Verb an „to“: '+main:'');speak(inline&&c.ex?c.ex.replace(/\*/g,''):a.g);setTimeout(()=>done(hints<=1,raw,{h:hints}),noTo?1900:1100);return}
+const noTo=!pre&&!inline&&/^to /i.test(main)&&!/^to /i.test(prep(raw));fb.textContent=(hints>1?'Richtig, mit Hilfe!':'Richtig!')+(noTo?' Denk beim Verb an „to“: '+main:'');speak(inline&&c.ex?c.ex.replace(/\*/g,''):a.g);setTimeout(()=>done(hints<=1,raw,{h:hints}),noTo?1900:1100);return}
 const close=a.cost<=Math.max(2,Math.ceil(a.g.length*.5));
 if(first===null){first=raw;if(close){logErr(a,raw);save()}}
 fb.className='fb f';fb.innerHTML=(close?'Fast! Schau dir die markierten Stellen an.':'Das war ein anderes Wort.')+(close?diffHTML(a):`<div class="diff"><div><span>Richtig:</span><code>${esc(a.g)}</code></div></div>`)+'<p class="why">Schreib es jetzt richtig in das Feld.</p>';
 speak(a.g);ti.value='';ti.focus();$('#h').hidden=true;if(!inline&&c.ex)$('#ex2').innerHTML=exHTML(c)};
 $('#ck').onclick=ck;ti.onkeydown=e=>{if(e.key==='Enter')ck()}}
 R.type=(c,dir,done,tag)=>typeBox(c,`<p class="hint">Wie heißt das auf Englisch?</p>${face(c,'de')}`,done,cands(c),0,tag);
-R.hear=(c,dir,done,tag)=>{if(!canSpeak)return R.type(c,dir,done,tag);const t=c.k==='en'?c.en.replace(/\s*\(pl\)/,''):target(c);typeBox(c,`<p class="hint">Hör gut zu und schreib, was du hörst.</p><button class="b b1" data-say="${esc(t)}">Anhören</button> <button class="b b2" data-slow="${esc(t)}">Langsam</button>`,done,c.k==='en'?[t]:cands(c),0,tag);setTimeout(()=>speak(t),300)};
+R.hear=(c,dir,done,tag)=>{if(!canSpeak)return R.type(c,dir,done,tag);const t=c.k==='en'?c.en.replace(/\s*\(pl\)/,''):target(c);typeBox(c,`<p class="hint">Hör gut zu und schreib, was du hörst.</p><button class="b b1" data-say="${esc(t)}">Anhören</button> <button class="b b2" data-slow="${esc(t)}">Langsam</button>`,done,c.k==='en'?[t]:cands(c),0,tag);st.querySelector('.acts').insertAdjacentHTML('afterbegin','<button class="b b2" id="noaud">Ich höre nichts</button>');$('#noaud').onclick=()=>{if(canSpeak)speechSynthesis.cancel();salatOk(c)?R.salat(c,dir,done,tag):R.type(c,dir,done,tag)};setTimeout(()=>speak(t),300)};
 R.gap=(c,dir,done,tag)=>{const m=c.ex.match(/^(.*)\*([^*]+)\*(.*)$/);const tg=m[2];
 typeBox(c,`<p class="hint">Setz das fehlende Wort ein. Gesucht: <b>${esc(c.de)}</b></p><p class="ex" style="font-size:21px">${sent(m[1])}<input class="gapin" id="ti" size="${Math.max(4,tg.length+1)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke">${sent(m[3])}</p><p class="hint">${tg.replace(/ /g,'').length} Buchstaben</p>`,done,[tg],1,tag)};
 R.salat=(c,dir,done)=>{const t=c.k==='en'?c.en.replace(/\s*\(pl\)/,''):target(c);const letters=shuf(t.replace(/ /g,'').split(''));const got=[];const used=[];
-const pr=c.k==='en'?`<p class="hint">${esc(c.no.replace(/ \(.*\)/,''))} · Hör zu und leg das Wort.</p><button class="b b1" data-say="${esc(t)}">Anhören</button>`:`<p class="hint">Leg das englische Wort.</p>${face(c,'de')}`;
+const di=DAYS.indexOf(t);const pr=c.k==='en'?`<p class="hint">${esc(c.no.replace(/ \(.*\)/,''))}${di>=0?' · '+(di?'der Tag nach '+DAYS[di-1]:'der erste Tag der Woche'):' · S. '+c.pg}</p><p class="hint">Leg das Wort aus den Buchstaben.</p>${canSpeak?`<button class="b b1" data-say="${esc(t)}">Anhören</button>`:''}`:`<p class="hint">Leg das englische Wort.</p>${face(c,'de')}`;
 const draw=()=>{let k=0;st.innerHTML=`<div class="lc">${pr}<div class="slots">${t.split('').map(ch=>ch===' '?'<span class="slot sp"></span>':`<span class="slot">${esc(got[k++]||'')}</span>`).join('')}</div><div class="tiles">${letters.map((l,i)=>`<button class="tile" data-i="${i}" ${used.includes(i)?'disabled':''}>${esc(l)}</button>`).join('')}</div><div class="fb" id="fb"></div></div><div class="acts" id="ac"><button class="b b2" id="un">Zurück</button></div>`;
 st.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{used.push(+b.dataset.i);got.push(letters[+b.dataset.i]);if(got.length===letters.length)check();else draw()});
 $('#un').onclick=()=>{used.pop();got.pop();draw()}};
@@ -532,8 +641,10 @@ const GAMES=[
 {t:'So sagst du’s',d:'Say it in English: Sätze für Situationen',hl:1,run:()=>{const s=SAY.filter(x=>S.set.th.includes(x.th));if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({},x,{en:x.en[0]}),m:'say',_s:x})).map(o=>({c:o._s,m:'say'})),{noRetry:1})}},
 {t:'Gegenteile & Plural',d:'Wortpaare und Wochentage aus dem Buch',run:pairsGame},
 {t:'Mini-Test',d:'10 Aufgaben wie in einer Klassenarbeit',hl:1,run:()=>{const ty=shuf(pool(16,canType)).slice(0,4),gp=shuf(pool(12,c=>gapOk(c)&&!ty.includes(c))).slice(0,3),qz=shuf(pool(16,c=>!ty.includes(c)&&!gp.includes(c))).slice(0,3);seq('Mini-Test',[...ty.map(c=>({c,m:'type'})),...gp.map(c=>({c,m:'gap'})),...qz.map(c=>({c,m:'quiz',dir:'de'}))],{noRetry:1})}}];
-/* „So sagst du's“ bekommt das Original-Objekt, damit alle Sätze angezeigt werden */
-GAMES[7].run=()=>{const s=SAY.filter(x=>S.set.th.includes(x.th));if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({en:x.en[0],deTxt:x.de},x),m:'say'})),{noRetry:1})};
+GAMES.splice(3,0,{t:'Englisch → Deutsch',d:'Englisch sehen, Deutsch tippen',run:()=>seq('Englisch → Deutsch',shuf(pool(10,deOk)).map(c=>({c,m:'typeDe'})))});
+GAMES.splice(8,1,{t:'So sagst du’s',d:'Say it in English: Sätze für Situationen',run:()=>{const s=SAY.filter(x=>S.set.th.includes(x.th));if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({deTxt:x.de},x),m:'say'})),{noRetry:1})}},
+{t:'Say it: Lückensätze',d:'Die Sätze aus den Say-it-Kästen ergänzen',hl:1,run:()=>{const g=sayGaps().filter(x=>S.set.th.includes(x.th));seq('Say it: Lückensätze',shuf(g).slice(0,10).map(c=>({c,m:'gap',tag:'So kannst du: '+c.sit})),{noRetry:1})}},
+{t:'Satzbau-Puzzle',d:'Wörter in die richtige Reihenfolge',run:()=>{const z=puzSentences().filter(x=>S.set.th.includes(x.th));seq('Satzbau-Puzzle',shuf(z).slice(0,8).map(c=>({c,m:'puz'})),{noRetry:1})}});
 
 /* ===== Hausaufgabe ===== */
 const bookOrd=(a,b)=>a.pg-b.pg||a.o-b.o;
@@ -569,6 +680,8 @@ const total=()=>(S.pts||[]).reduce((s,x)=>s+x.p,0);
 function rankOf(p){let r=RANKS[0],nx=null;RANKS.forEach((x,i)=>{if(p>=x[1]){r=x;nx=RANKS[i+1]||null}});return{r,nx}}
 function addPts(k,p,note){S.pts=(S.pts||[]).concat([{d:today,k,p,note}]);return p}
 function award(kind,perfect){const msgs=[];let g=0;S.hist=S.hist||{};
+if(dateLock)return{gained:0,msgs:['Das Datum am Gerät liegt vor dem zuletzt genutzten Tag ('+fmtDay(S.maxDay)+'). Punkte sind gesperrt, bis das Datum wieder stimmt.']};
+if(kind==='tag'&&hwList().length<5)return{gained:0,msgs:['Für Punkte muss die Hausaufgabe mindestens 5 Vokabeln haben. Das trägt ein Elternteil im Elternbereich ein.']};
 if(kind==='tag'){if(!S.daily||S.daily.scored)return{gained:0,msgs:['Die Tagesaufgabe wurde heute schon gewertet. Das war eine Übungsrunde ohne Punkte.']};S.daily.scored=true;S.hist[today]=perfect?'p':'d';
 if(!perfect){msgs.push('Heute leider keine Punkte. Punkte gibt es nur, wenn alles beim ersten Versuch und ohne Tipp richtig ist. Morgen neue Chance!');return{gained:0,msgs}}
 g+=addPts('tag',PTS.tag,'Tagesaufgabe fehlerfrei');msgs.push(`+${PTS.tag} für die fehlerfreie Tagesaufgabe`);
@@ -618,19 +731,136 @@ $('#pts').innerHTML=`<div class="pgrid"><div class="medal"><div class="badge r${
 ${hist.length?`<p class="hint">Monatsbilanz: ${hist.map(x=>`${x.lab} ${x.p}`).join(' · ')}</p>`:''}</div>
 <div class="pgrid" style="margin-top:14px"><div class="card2"><h3>So gibt es Punkte</h3><table class="mini"><tr><td>Tagesaufgabe komplett fehlerfrei (ohne Tipp, erster Versuch)</td><td><b>${PTS.tag}</b></td></tr><tr><td>Serien-Bonus: 5 fehlerfreie Tagesaufgaben in einer Woche</td><td><b>+${PTS.serie}</b></td></tr><tr><td>Wochenbonus 20 von 20 richtig</td><td><b>${PTS.woche}</b></td></tr><tr><td>Monats-Meister: 16 fehlerfreie Tagesaufgaben im Monat</td><td><b>+${PTS.monat}</b></td></tr></table><p class="hint">Gewertet wird nur der erste Durchgang des Tages bzw. der Woche. Wiederholungen sind Training ohne Punkte. Ein einziger Fehler oder Tipp bedeutet: keine Punkte für diese Aufgabe.</p></div>
 <div class="card2"><h3>Ränge und Belohnung (Vorschlag)</h3><table class="mini rk">${RANKS.slice(1).map((x,i)=>`<tr class="${t>=x[1]?'got':''}"><td><span class="dotr r${i+1}"></span>${esc(x[0])}</td><td>ab ${x[1]}</td><td>${['kleine Überraschung','Kino- oder Eisdielen-Gutschein','Wunschbuch oder -spiel','Ausflug nach Wahl','großer Wunsch zum Schuljahresende'][i]}</td></tr>`).join('')}</table></div></div>`}
+/* ===== Englisch → Deutsch schreiben ===== */
+function expandDe(p){const m=p.match(/\(([^()]*)\)/);if(m){const inner=m[1];const alts=inner.includes(',')?inner.split(',').map(x=>x.trim()):[inner.replace(/-$/,'')];const r=[];alts.forEach(a=>r.push(...expandDe(p.replace(m[0],a))));r.push(...expandDe(p.replace(m[0],'')));return r}
+if(p.includes('/')){const r=[p];if(/\/in\b/.test(p)){r.push(p.replace('/in',''),p.replace('/in','in'))}else p.split('/').forEach(x=>{x=x.trim();if(x)r.push(x)});return r}return[p]}
+function deList(c){const out=[];c.de.replace(/\bhier:\s*/g,'').replace(/\s*\((Anrede|Amtssprache in Indien)\)/g,'').split(/;|,(?![^()]*\))/).forEach(p=>{p=p.trim().replace(/[.!?]+$/,'').replace(/\s*-$/,'').trim();if(p)expandDe(p).forEach(x=>{x=x.replace(/\s+/g,' ').replace(/-$/,'').trim();if(x&&!out.includes(x))out.push(x)})});return out}
+const preDe=s=>String(s).toLowerCase().replace(/[.!?…]+$/,'').replace(/\.\.\./g,'').replace(/^(der|die|das|ein|eine|einen)\s+/,'').replace(/\s+/g,' ').trim();
+const deOk=c=>c.k==='w'&&c.de&&c.de.split(' ').length<=7&&!/\.\.\./.test(c.de);
+R.typeDe=(c,dir,done,tag)=>typeBox(c,`<p class="hint">Was bedeutet das auf Deutsch? Eine Bedeutung reicht.</p>${face(c,'en')}${spk(clean(c.en))}`,done,deList(c),0,tag,preDe);
+
+/* ===== Satzbau-Puzzle ===== */
+function puzSentences(){const out=[],seen=new Set();const add=(s,de,th)=>{s=s.replace(/\*/g,'').trim();if(seen.has(s))return;if(/\.\.\.|…|↔|=|\/|“|"/.test(s))return;const w=s.replace(/[.!?]$/,'').split(' ');if(w.length<3||w.length>9)return;seen.add(s);out.push({id:'puz|'+s,s,de,th,en:s})};
+C.forEach(c=>{if(c.k==='w'&&c.ex)add(c.ex,c.de?'mit „'+clean(c.en)+'“':'',c.th)});SAY.forEach(x=>x.en.forEach(e=>add(e,x.de,x.th)));return out}
+R.puz=(c,dir,done,tag)=>{const end=(c.s.match(/[.!?]$/)||[''])[0];const words=c.s.replace(/[.!?]$/,'').split(' ');let tiles=shuf(words.map((w,i)=>({w,i})));if(tiles.every((t,i)=>t.i===i))tiles.reverse();const got=[];let first=null;
+const draw=(mark)=>{st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}<p class="hint" style="margin-top:20px">Bring die Wörter in die richtige Reihenfolge.${c.de?' ('+esc(c.de)+')':''}</p><div class="pline">${got.map((t,k)=>`<span class="${mark?(mark[k]?'good':'bad'):''}">${esc(t.w)}</span>`).join('')}${got.length===words.length?esc(end):''}</div><div class="ptiles">${tiles.map((t,k)=>`<button class="ptile" data-k="${k}" ${got.includes(t)?'disabled':''}>${esc(t.w)}</button>`).join('')}</div><div class="fb" id="fb"></div></div><div class="acts" id="ac"><button class="b b2" id="un">Zurück</button></div>`;
+st.querySelectorAll('.ptile').forEach(b=>b.onclick=()=>{got.push(tiles[+b.dataset.k]);if(got.length===words.length)check();else draw()});$('#un').onclick=()=>{got.pop();draw()}};
+const check=()=>{const typed=got.map(t=>t.w).join(' ');const ok=typed===words.join(' ');const mark=got.map((t,k)=>t.w===words[k]);draw(mark);speak(c.s);
+if(ok){$('#fb').className='fb r';$('#fb').textContent=first!==null?'Jetzt stimmt es!':'Richtig!';setTimeout(()=>done(first===null,first===null?typed:first),1200);return}
+if(first===null)first=typed;$('#fb').className='fb f';$('#fb').innerHTML=`Richtig ist: <b>${esc(c.s)}</b>`;$('#ac').innerHTML='<button class="b b1" id="w">Nochmal legen</button>';$('#w').onclick=()=>{got.length=0;draw()}};
+draw()};
+
+/* ===== Say it in English als Lückentext ===== */
+const STOP=new Set(['is','are','the','and','a','an','i','i\'m','you','he','she','it','in','on','to','my','your','this','so','not','very','am']);
+function sayGaps(){const out=[];SAY.forEach(x=>x.en.forEach(e=>{if(/\.\.\.|\//.test(e))return;const toks=e.replace(/[.!?]/g,'').split(' ').filter(w=>{const k=w.toLowerCase().replace(/’/g,"'");return DICT[k]&&!STOP.has(k)&&w.length>=3});if(!toks.length)return;const w=toks.sort((a,b)=>b.length-a.length)[0];out.push({id:'sayg|'+e,k:'w',th:x.th,pg:x.pg,en:w,de:DICT[w.toLowerCase()],ex:e.replace(new RegExp('\\b'+w+'\\b'),'*'+w+'*'),sit:x.de})}));return out}
+
+/* ===== Grammatik aus den Seiten 207–218 (Sätze von mir, nur mit Wörtern der Liste) ===== */
+const GT={an:'a oder an',pl:'Plural',be:'am, is, are',th:'There is / There are',po:'my, your, his, her, its, our, their',it:'it, he, she',qw:'Fragewörter',sa:'Kurzantworten',hg:'have got / has got',ca:'can / can’t',im:'Aufforderungen und Let’s',pr:'Präpositionen',kw:'too, because, but'};
+const GO={an:['a','an'],be:['am','is','are'],th:['There is','There are'],po:['my','your','his','her','its','our','their'],it:['It','He','She'],qw:['Who','Where','What','Why','How','How many'],hg:['have got','has got']};
+const GR=[];const G=(t,pg,q,a,h)=>GR.push({id:'gr|'+t+'|'+q,t,pg,q,a:Array.isArray(a)?a:[a],h:h||'',en:q,de:GT[t]});
+[['car','a'],['email','an'],['elephant','an'],['apple','an'],['old phone','an'],['idea','an'],['pencil','a'],['ice cream','an'],['exercise','an'],['school bag','a'],['banana','a'],['funny film','a']].forEach(([w,a])=>G('an','207, 210','___ '+w,a));
+[['book','books'],['child','children'],['mouse','mice'],['scarf','scarves'],['tomato','tomatoes'],['potato','potatoes'],['shelf','shelves'],['person','people'],['door','doors'],['friend','friends'],['apple','apples'],['shoe','shoes']].forEach(([w,a])=>G('pl','209, 211, 212, 217','one '+w+' – two ___',a,'Mehrzahl'));
+[['I ___ happy.','am'],['George ___ excited.','is'],['We ___ twelve.','are'],['They ___ friends.','are'],['You ___ late!','are'],['Camden ___ a fantastic place.','is'],['My mother and father ___ from India.','are'],['The shoes ___ brown.','are'],['Stephen ___ not happy.','is']].forEach(([q,a])=>G('be','211',q,a));
+[['___ a computer in my room.','There is'],['___ 14 girls in my class.','There are'],['___ two apples in my bag.','There are'],['___ books on the shelf.','There are'],['___ a pink school bag on the desk.','There is'],['___ no computer in this classroom.','There is'],['___ 17 girls and 13 boys in my class.','There are'],['___ a film club at our school.','There is']].forEach(([q,a])=>G('th','208',q,a));
+[['George has got a pet. ___ pet is a dog.','His'],['Caroline has got a cat. ___ cat is sweet.','Her'],['Mrs and Mr McBride have got two children. ___ children are Caroline and George.','Their'],['I have got a dog. ___ dog is clever.','My'],['We live in a flat. ___ flat is in Camden.','Our'],['What is ___ name?','your'],['The dog is hungry. ___ name is Patch.','Its'],['Are you from Camden? Is this ___ house?','your']].forEach(([q,a])=>G('po','213 (G7)',q,a));
+[['Where is the pencil? – ___ is on the desk.','It'],['The school is big. ___ is in Camden.','It'],['Where is George? – ___ is at home.','He'],['Where is Caroline? – ___ is at school.','She'],['The bed is new. ___ is big.','It']].forEach(([q,a])=>G('it','210',q,a));
+[['___ is George?','Who'],['___ is my pen?','Where'],['___ are you from?','Where'],['___ is your favourite book?','What'],['___ is there a mouse in my shop?','Why'],['___ girls and boys are at your school?','How many'],['___ is Patch?','Who'],['___ are you?','How'],['___ school subjects do you know?','What']].forEach(([q,a])=>G('qw','212–214, 217',q,a));
+[['Are you hungry? – Yes, ___.',['I am']],['Are you hungry? – No, ___.',["I'm not",'I am not']],['Are you OK? – Yes, ___.',['I am']],['Are you sad? – No, ___.',["I'm not",'I am not']],['Are you twelve? – Yes, ___.',['I am']]].forEach(([q,a])=>G('sa','214',q,a,'Kurzantwort'));
+[['Caroline ___ a cat.','has got'],['I ___ a dog.','have got'],['We ___ a pony.','have got'],['George ___ a pet.','has got'],['He ___ a green T-shirt.','has got'],['They ___ new friends.','have got'],['On Friday morning we ___ French.','have got']].forEach(([q,a])=>G('hg','216, 218',q,a));
+[['I ___ dance.','can','Ich kann tanzen.'],['___ you play basketball?','Can','Kannst du Basketball spielen?'],['I ___ see a car.','can','Ich kann ein Auto sehen.'],['Socks ___ do tricks.','can','Socks kann Kunststücke vorführen.'],['He ___ play the piano.',["can't",'cannot'],'Er kann nicht Klavier spielen.'],['We ___ go to school together.','can','Wir können zusammen zur Schule gehen.']].forEach(([q,a,h])=>G('ca','207, 209, 218',q,a,h));
+[['___ talk in class!',"Don't",'Sprich nicht im Unterricht!'],['___ do your homework in class.',"Don't",'Mach deine Hausaufgaben nicht im Unterricht.'],['___ the board, please!','Clean','Wisch bitte die Tafel!'],['___ your books at page 39.','Open','Schlagt eure Bücher auf Seite 39 auf.'],['Shh! Be ___.','quiet','Sei leise!'],['___ at the picture.','Look','Seht euch das Bild an.'],['___ play a game!',"Let's",'Lass uns ein Spiel spielen!']].forEach(([q,a,h])=>G('im','211, 215, 218',q,a,h));
+[['The phone is ___ the bed.','under','unter'],['There are books ___ the shelf.','on','auf'],['There is a new name ___ the door.','on','an'],['There is a pink school bag ___ the desk.','on','auf'],['What is ___ your pencil case?','in','in'],['___ a shop','in front of','vor einem Geschäft']].forEach(([q,a,h])=>G('pr','207, 210, 213',q,a,h));
+[['I like elephants, ___.','too','Ich mag auch Elefanten.'],['Tom is sad ___ Zoe is late.','because','weil'],['My brother is excited, ___ I’m not really happy.','but','aber']].forEach(([q,a,h])=>G('kw','208, 210, 211',q,a,h));
+R.gram=(g,dir,done,tag)=>{const opts=GO[g.t];const qh=esc(g.q).replace('___','<b>___</b>');const head=`<span class="tag">${esc(GT[g.t])} · S. ${esc(g.pg)}</span><p class="ex" style="font-size:22px;margin-top:26px">${qh}</p>${g.h?`<p class="hint">${esc(g.h)}</p>`:''}`;
+if(!opts)return typeBox({ex:''},head,done,g.a,0,'');
+const cap=/^[A-Z]/.test(g.a[0]);const os=opts.map(o=>cap?o[0].toUpperCase()+o.slice(1):o.toLowerCase().replace(/^there/,'There'));
+st.innerHTML=`<div class="lc">${head}<div class="opts">${os.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=os[+b.dataset.i],r=g.a.some(a=>a.toLowerCase()===v.toLowerCase());st.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(g.a.some(a=>a.toLowerCase()===os[+x.dataset.i].toLowerCase()))x.classList.add('r')});if(!r)b.classList.add('f');
+const full=g.q.replace('___',g.a[0]);speak(full);$('#fb').className='fb '+(r?'r':'f');$('#fb').innerHTML=r?'Richtig!':`Richtig: <b>${esc(full)}</b>`;
+if(r)setTimeout(()=>done(true,v),1000);else{st.querySelector('.lc').insertAdjacentHTML('beforeend','<div class="acts"><button class="b b1" id="w">Weiter</button></div>');$('#w').onclick=()=>done(false,v)}})};
+function preItems(n){return shuf(C.filter(c=>c.k==='pre')).slice(0,n).map(c=>({c,m:'quiz',dir:'de'}))}
+function gramRun(t){let its=GR.filter(g=>!t||g.t===t).map(g=>({c:g,m:'gram'}));if(t==='pr')its=its.concat(preItems(7));seq('Grammatik: '+(t?GT[t]:'alles gemischt'),shuf(its).slice(0,t?20:15),{noRetry:1})}
+function probeKA(){const ty=shuf(pool(20,canType)).slice(0,6),ed=shuf(pool(20,c=>deOk(c)&&!ty.includes(c))).slice(0,4),gp=shuf(pool(16,c=>gapOk(c)&&!ty.includes(c)&&!ed.includes(c))).slice(0,4),gr=shuf(GR).slice(0,8),pz=shuf(puzSentences().filter(x=>S.set.th.includes(x.th))).slice(0,3);
+seq('Probe-Klassenarbeit',[...ty.map(c=>({c,m:'type',sec:'A Wortschatz Deutsch → Englisch',tag:'Teil A'})),...ed.map(c=>({c,m:'typeDe',sec:'B Wortschatz Englisch → Deutsch',tag:'Teil B'})),...gp.map(c=>({c,m:'gap',sec:'C Lückensätze',tag:'Teil C'})),...gr.map(c=>({c,m:'gram',sec:'D Grammatik',tag:'Teil D'})),...pz.map(c=>({c,m:'puz',sec:'E Satzbau',tag:'Teil E'}))],{noRetry:1,sections:1})}
+const TESTS=[{t:'Probe-Klassenarbeit',d:'25 Aufgaben in 5 Teilen, mit Auswertung je Teil',hl:1,run:probeKA},{t:'Grammatik gemischt',d:'15 Aufgaben aus allen Themen',run:()=>gramRun('')}].concat(Object.keys(GT).map(k=>({t:GT[k],d:GR.filter(g=>g.t===k).length+(k==='pr'?7:0)+' Aufgaben · S. '+GR.find(g=>g.t===k).pg,run:()=>gramRun(k)})));
+
+/* ===== Dialog, PIN, Elternbereich ===== */
+function modal(h){$('#mbox').innerHTML=h;$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true;$('#mbox').innerHTML=''}
+const hashPin=p=>{let h=5381;for(const ch of 'ctk|'+p)h=(Math.imul(h,33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
+let parentOk=false;
+function askPin(cb){if(parentOk)return cb();const nw=!S.pin;
+modal(`<h3>${nw?'Eltern-PIN festlegen':'Eltern-PIN'}</h3><p class="hint">${nw?'Wähle 4 bis 6 Ziffern. Ohne PIN lassen sich Hausaufgabe, Einstellungen, Prüfansicht und Sicherung nicht ändern.':'PIN eingeben, um den Elternbereich zu öffnen.'}</p><input class="pin" id="p1" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN">${nw?'<label>Zur Kontrolle nochmal<input class="pin" id="p2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>':''}<p class="fb f" id="pe"></p><div class="acts"><button class="b b2" id="pcx">Abbrechen</button><button class="b b1" id="pok">OK</button></div>${nw?'':'<button class="chip" id="pforg" style="margin-top:12px">PIN vergessen</button>'}`);
+$('#p1').focus();$('#pcx').onclick=closeModal;
+const ok=()=>{const a=$('#p1').value.trim();if(!/^\d{4,6}$/.test(a)){$('#pe').textContent='Bitte 4 bis 6 Ziffern.';return}
+if(nw){if($('#p2').value.trim()!==a){$('#pe').textContent='Die beiden Eingaben stimmen nicht überein.';return}S.pin=hashPin(a);save();closeModal();parentOk=true;cb();return}
+if(hashPin(a)===S.pin){closeModal();parentOk=true;cb()}else{$('#pe').textContent='PIN falsch.';$('#p1').value='';S.pinFail=(S.pinFail||0)+1;save()}};
+$('#pok').onclick=ok;$('#mbox').onkeydown=e=>{if(e.key==='Enter')ok()};
+const fg=$('#pforg');if(fg)fg.onclick=()=>{modal(`<h3>PIN vergessen</h3><p>Die PIN lässt sich nur zurücksetzen, indem auch alle Belohnungspunkte gelöscht werden. Der Lernstand der Vokabeln bleibt erhalten. So kann niemand die PIN umgehen, um Punkte zu verändern.</p><div class="acts"><button class="b b2" id="pcx">Abbrechen</button><button class="b bno" id="prs">PIN und Punkte zurücksetzen</button></div>`);$('#pcx').onclick=closeModal;$('#prs').onclick=()=>{S.pin=null;S.pts=[];S.hist={};S.anom=(S.anom||[]).concat([{d:today,t:'pin'}]);save();closeModal();askPin(cb)}}}
+function openPar(){askPin(()=>{$('#par').hidden=false;document.body.style.overflow='hidden';renderPar()})}
+function closePar(){$('#par').hidden=true;document.body.style.overflow='';parentOk=false;render()}
+
+/* ===== Datum prüfen ===== */
+S.anom=S.anom||[];let dateLock=false;
+if(S.maxDay!=null&&today<S.maxDay){dateLock=true;if(!S.anom.some(a=>a.d===today&&a.t==='zurück'))S.anom.push({d:today,t:'zurück',m:S.maxDay})}
+else{if(S.maxDay!=null&&today-S.maxDay>21&&!S.anom.some(a=>a.d===today&&a.t==='vor'))S.anom.push({d:today,t:'vor',m:S.maxDay});S.maxDay=today}
+const fmtDay=d=>{const x=new Date(d*864e5);return x.getUTCDate()+'.'+(x.getUTCMonth()+1)+'.'+x.getUTCFullYear()};
+
+/* ===== Bericht und Sicherung ===== */
+function sig(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+function exportCode(){const j=JSON.stringify(S);return'CTK1.'+sig(j+'|kartei')+'.'+btoa(unescape(encodeURIComponent(j)))}
+function importCode(t){const m=t.trim().replace(/\s+/g,'').match(/^CTK1\.([a-z0-9]+)\.([A-Za-z0-9+/=]+)$/);if(!m)throw new Error('Das ist kein Sicherungstext der Kartei.');const j=decodeURIComponent(escape(atob(m[2])));if(sig(j+'|kartei')!==m[1])throw new Error('Der Sicherungstext wurde verändert oder ist unvollständig.');return JSON.parse(j)}
+function copyText(t,what){const fall=()=>modal(`<h3>${esc(what)}</h3><p class="hint">Automatisches Kopieren ging nicht. Text antippen, alles auswählen und kopieren.</p><textarea class="copyarea" readonly>${esc(t)}</textarea><div class="acts"><button class="b b1" id="pcx">Fertig</button></div>`)||($('#pcx').onclick=closeModal);
+try{navigator.clipboard.writeText(t).then(()=>toast(what+' kopiert'),fall)}catch(e){fall()}}
+function shareText(title,t){if(navigator.share){navigator.share({title,text:t}).catch(e=>{if(e&&e.name!=='AbortError')copyText(t,title)})}else copyText(t,title)}
+function report(){const mk=monthKey(today),mp=(S.pts||[]).filter(x=>monthKey(x.d)===mk),sum=mp.reduce((s,x)=>s+x.p,0),hist=S.hist||{};const days=Object.keys(hist).filter(d=>monthKey(+d)===mk);const a=learnable();
+const pt=S.pat||{mis:{},sub:{},ins:{},swap:0,cas:0,n:0};const sm=o=>Object.values(o||{}).reduce((x,y)=>x+y,0);const top=o=>Object.entries(o||{}).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([k,v])=>(k===' '?'Leerzeichen':k)+' ('+v+')').join(', ')||'–';
+const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,10).map(c=>c.en+' – '+(c.de||'Bild')+' ('+rec(c).w+'×)');const hl=hwList();const an=(S.anom||[]).filter(x=>monthKey(x.d)===mk);
+return[`Englisch-Kartei – Monatsbericht ${MON[new Date(today*864e5).getUTCMonth()]} ${new Date(today*864e5).getUTCFullYear()} (Stand ${fmtDay(today)})`,'',
+`Punkte in diesem Monat: ${sum} · im Schuljahr: ${total()} · Rang: ${rankOf(total()).r[0]}`,
+`Tagesaufgaben: ${days.filter(d=>hist[d]==='p').length} fehlerfrei, ${days.filter(d=>hist[d]==='d').length} ohne Punkte`,
+`Wochenbonus geschafft: ${mp.filter(x=>x.k==='woche').length} · Serien-Bonus: ${mp.filter(x=>x.k==='serie').length} · Monats-Meister: ${mp.filter(x=>x.k==='monat').length?'ja':'nein'}`,
+`Hausaufgabe: ${hl.length?hwLabel(hl)+' ('+hl.length+' Vokabeln)':'keine eingetragen'}`,
+`Wörter sicher (Fach 4–5): ${a.filter(c=>rec(c).b>=4).length} von ${a.length}`,'',
+'Problemwörter: '+(pr.length?'\n- '+pr.join('\n- '):'keine'),'',
+`Fehler-Muster (erster Versuch, gesamt ${pt.n}): fehlt ${sm(pt.mis)}, falsch ${sm(pt.sub)}, zu viel ${sm(pt.ins)}, vertauscht ${pt.swap}, Groß/klein ${pt.cas}`,
+`Oft vergessen: ${top(pt.mis)} · Oft verwechselt: ${top(pt.sub)}`,'',
+`Datumsauffälligkeiten diesen Monat: ${an.length?an.map(x=>fmtDay(x.d)+(x.t==='zurück'?' Datum zurückgestellt':x.t==='vor'?' großer Sprung nach vorn':' PIN zurückgesetzt')).join(', '):'keine'}`,
+`Falsche PIN-Eingaben insgesamt: ${S.pinFail||0}`].join('\n')}
+
+/* ===== Prüfansicht ===== */
+let rvUns=false,rvPg='all';
+function renderReview(){const pages=[...new Set(C.map(c=>c.pg))].sort((a,b)=>a-b);$('#rvpg').innerHTML='<option value="all">Alle Seiten</option>'+pages.map(p=>`<option value="${p}" ${String(p)===String(rvPg)?'selected':''}>Seite ${p}</option>`).join('');$('#rvpg').value=String(rvPg);
+const okN=C.filter(c=>S.ok&&S.ok[c.id]).length,uN=C.filter(c=>c.u&&!(S.ok&&S.ok[c.id])).length;$('#rvsum').textContent=`${okN} von ${C.length} Einträgen als geprüft markiert · ${uN} unsichere Stellen offen · ${Object.keys(S.edit||{}).length} bearbeitet. Vergleiche Seite für Seite mit dem Buch und tippe bei jedem Eintrag auf „Stimmt“ oder „Bearbeiten“.`;
+$('#rvuns').setAttribute('aria-pressed',rvUns);
+const cs=C.filter(c=>(rvPg==='all'||String(c.pg)===String(rvPg))&&(!rvUns||c.u)).sort(bookOrd);let h='',pg=0;
+cs.forEach(c=>{if(c.pg!==pg){pg=c.pg;h+=`<div class="wl-pg">Seite ${pg}</div>`}const ok=S.ok&&S.ok[c.id],ed=S.edit&&S.edit[c.id];
+h+=`<div class="rvr"><div><b>${c.pas?'° ':''}${esc(c.en)}</b>${ok?'<span class="chk">geprüft</span>':''}${ed?'<span class="uns" style="background:#c5d9ff">bearbeitet</span>':''}${c.u&&!ok?'<span class="uns">bitte prüfen</span>':''}<div>${c.k==='w'?esc(c.de):c.k==='en'?'<span class="hint">ohne Übersetzung im Buch</span>':face(c,'de',1)}</div>${c.ex?`<div class="hint">${esc(c.ex.replace(/\*/g,''))}</div>`:''}${c.no?`<div class="hint">${esc(c.no)}</div>`:''}${c.u?`<div class="why2">${esc(c.u)}</div>`:''}</div><div class="btns"><button class="chip" data-rvok="${esc(c.id)}">${ok?'Zurücknehmen':'Stimmt'}</button>${c.k==='w'?`<button class="chip" data-rved="${esc(c.id)}">Bearbeiten</button>`:''}</div></div>`});
+SAY.filter(x=>!rvUns&&(rvPg==='all'||String(x.pg)===String(rvPg))).forEach((x,i)=>{if(!i)h+=`<div class="wl-pg">Say it in English</div>`;h+=`<div class="rvr"><div><b>${esc(x.de)}</b><div class="hint">${esc(x.en.join(' · '))}</div></div><div></div></div>`});
+$('#rv').innerHTML=h||'<p class="hint">Keine Einträge.</p>'}
+function editCard(id){const c=C.find(x=>x.id===id);if(!c)return;const o=c._o||{en:c.en,de:c.de,ex:c.ex,no:c.no,pas:c.pas};
+modal(`<h3>Eintrag bearbeiten</h3><p class="hint">Seite ${c.pg}. Lückenwort im Beispielsatz mit *Sternchen* markieren.</p><label>Englisch<input id="e1" value="${esc(c.en)}"></label><label>Deutsch<input id="e2" value="${esc(c.de)}"></label><label>Beispielsatz<input id="e3" value="${esc(c.ex)}"></label><label>Anmerkung<input id="e4" value="${esc(c.no)}"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="e5" ${c.pas?'checked':''} style="width:auto"> mit ° (nur verstehen)</label><div class="acts"><button class="b b2" id="pcx">Abbrechen</button><button class="b b1" id="esv">Speichern</button></div>${S.edit&&S.edit[id]?'<button class="chip" id="erst" style="margin-top:10px">Original aus der Abschrift wiederherstellen</button>':''}`);
+$('#pcx').onclick=closeModal;
+$('#esv').onclick=()=>{if(!c._o)c._o=o;const e={en:$('#e1').value.trim()||c.en,de:$('#e2').value.trim(),ex:$('#e3').value.trim(),no:$('#e4').value.trim(),pas:$('#e5').checked};Object.assign(c,e);S.edit=Object.assign({},S.edit,{[id]:e});S.ok=Object.assign({},S.ok,{[id]:1});save();closeModal();renderPar();toast('Gespeichert')};
+const r=$('#erst');if(r)r.onclick=()=>{Object.assign(c,o);delete S.edit[id];save();closeModal();renderPar();toast('Original wiederhergestellt')}}
 /* ===== Startseite zeichnen ===== */
 function render(){const a=learnable();const cnt=[0,0,0,0,0,0];a.forEach(c=>cnt[rec(c).b]++);const max=Math.max(1,...cnt);
 $('#kasten').innerHTML=cnt.map((n,i)=>`<div class="fach"><div class="stapel" style="height:${Math.round(n/max*100)}%"></div><i>${n}</i><span>${i?'Fach '+i:'Neu'}</span></div>`).join('');
 const{hw,due,fresh}=mission();const tot=hw.length+due.length+fresh.length;
 $('#mp').textContent=tot?`Heute: ${hw.length?hw.length+' Hausaufgaben-Wörter zuerst, dann ':''}${due.length} Wiederholung${due.length===1?'':'en'} und ${fresh.length} neue Wörter, etwa ${Math.max(5,Math.round(tot*0.6))} Minuten.`:'Heute ist alles geschafft. Ein Spiel geht immer!';
 {const t=total(),rk=rankOf(t).r;$('#stats').innerHTML=`<span class="stat"><b>${t}</b> Punkte</span><span class="stat"><b>${esc(rk[0])}</b> Rang</span><span class="stat"><b>${S.last>=today-1?S.streak:0}</b> Tage Serie</span><span class="stat"><b>${a.filter(c=>rec(c).b>=4).length}</b> von ${a.length} sicher</span>`}
-$('#throw').innerHTML='<label>Welche Themes? (neue Wörter kommen von links nach rechts)</label>'+THEMES.map(t=>`<button class="chip" data-th="${t.id}" aria-pressed="${S.set.th.includes(t.id)}">${esc(t.n)}</button>`).join('');
+$('#datewarn').hidden=!dateLock;$('#datewarn').textContent=dateLock?'Das Datum am Gerät stimmt nicht (es liegt vor dem '+fmtDay(S.maxDay)+'). Bis das Datum wieder stimmt, gibt es keine Punkte.':'';
+renderHwKid();$('#tests').innerHTML=TESTS.map((g,i)=>`<button class="gm ${g.hl?'hl':''}" data-tst="${i}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('');
+$('#games').innerHTML=GAMES.map((g,i)=>`<button class="gm ${g.hl?'hl':''}" data-g="${i}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('');
+const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,20);$('#probsec').hidden=!pr.length;$('#probs').innerHTML=pr.map(c=>`<span class="chip" style="cursor:default">${esc(c.en)} – ${esc(c.de||'Bild')}</span>`).join('');
+renderTasks();renderPts();renderPat();renderList();if(!$('#par').hidden)renderPar()}
+function renderHwKid(){const l=hwList();$('#hwkid').innerHTML=l.length?`<p class="hint"><b>${l.length} Vokabeln</b> (${esc(hwLabel(l))}), abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span>${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe eingetragen. Das macht ein Elternteil im Elternbereich (unten auf der Seite).</p>';$('#hwgo').disabled=!l.length}
+function renderPar(){$('#throw').innerHTML='<label>Welche Themes? (neue Wörter kommen von links nach rechts)</label>'+THEMES.map(t=>`<button class="chip" data-th="${t.id}" aria-pressed="${S.set.th.includes(t.id)}">${esc(t.n)}</button>`).join('');
 $('#nwrow').innerHTML='<label>Neue Wörter pro Tag</label>'+[5,10,15].map(n=>`<button class="chip" data-nw="${n}" aria-pressed="${S.set.nw===n}">${n}</button>`).join('');
 $('#dirrow').innerHTML='<label>Richtung bei Karteikarten</label>'+[['ed','Englisch → Deutsch'],['de','Deutsch → Englisch'],['mix','gemischt']].map(d=>`<button class="chip" data-dir="${d[0]}" aria-pressed="${S.set.dir===d[0]}">${d[1]}</button>`).join('');
 $('#mix').setAttribute('aria-pressed',S.set.mix);$('#hwmix').setAttribute('aria-pressed',!!S.hwmix);
-$('#games').innerHTML=GAMES.map((g,i)=>`<button class="gm ${g.hl?'hl':''}" data-g="${i}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('');
-const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,20);$('#probsec').hidden=!pr.length;$('#probs').innerHTML=pr.map(c=>`<span class="chip" style="cursor:default">${esc(c.en)} – ${esc(c.de||'Bild')}</span>`).join('');
-renderHw();renderTasks();renderPts();renderPat();renderCustom();renderList()}
+renderHw();renderCustom();renderReview();
+const an=S.anom||[];$('#anom').innerHTML=an.length?'<p><b>Vermerkte Auffälligkeiten:</b></p><ul>'+an.map(x=>`<li>${fmtDay(x.d)}: ${x.t==='zurück'?'Datum zurückgestellt (zuletzt genutzt: '+fmtDay(x.m)+')':x.t==='vor'?'großer Sprung nach vorn seit '+fmtDay(x.m):'PIN zurückgesetzt, Punkte gelöscht'}</li>`).join('')+'</ul>':'<p class="hint">Keine Datumsauffälligkeiten.</p>';$('#anom').insertAdjacentHTML('beforeend',`<p class="hint">Falsche PIN-Eingaben: ${S.pinFail||0}</p>`)}
 function hwOptions(){const all=[...C].sort(bookOrd);let h='<option value="">– bitte wählen –</option>',pg=0;all.forEach(c=>{if(c.pg!==pg){if(pg)h+='</optgroup>';pg=c.pg;h+=`<optgroup label="Seite ${pg}">`}h+=`<option value="${esc(c.id)}">S. ${c.pg} · ${esc((c.pas?'° ':'')+c.en)}</option>`});return h+'</optgroup>'}
 function renderHw(){const o=hwOptions();$('#hwf').innerHTML=o;$('#hwt').innerHTML=o;$('#hwf').value=S.hw&&S.hw.f||'';$('#hwt').value=S.hw&&S.hw.t||'';
 const l=hwList();$('#hwinfo').innerHTML=l.length?`<p class="hint"><b>${l.length} Vokabeln</b> (${esc(hwLabel(l))}), in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span>${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe eingetragen.</p>'}
@@ -652,13 +882,16 @@ if(ss.length)h+=`<div class="say"><b>Say it in English – ${esc(t.n.split(':')[
 $('#wl').innerHTML=h||'<p class="hint">Nichts gefunden.</p>'}
 
 /* ===== Ereignisse ===== */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved]');if(!t)return;
 if(t.dataset.say!==undefined)speak(t.dataset.say);else if(t.dataset.slow!==undefined)speak(t.dataset.slow,1);
 else if(t.dataset.tw){const w=t.dataset.tw;toast(w+' = '+DICT[w.toLowerCase().replace(/’/g,"'")]);speak(w)}
 else if(t.dataset.th){const id=t.dataset.th,s=S.set.th;S.set.th=s.includes(id)?s.filter(x=>x!==id):THEMES.map(x=>x.id).filter(x=>s.includes(x)||x===id);if(!S.set.th.length)S.set.th=[id];save();render()}
 else if(t.dataset.nw){S.set.nw=+t.dataset.nw;save();render()}
 else if(t.dataset.dir){S.set.dir=t.dataset.dir;save();render()}
-else if(t.dataset.cdel!==undefined){const i=+t.dataset.cdel,cu=S.custom[i];const ids=new Set(cu.rows.map(r=>cu.th+'|'+cu.pg+'|'+r[0].replace(/^°/,'')+'|w'));for(let k=C.length-1;k>=0;k--)if(C[k].cu&&ids.has(C[k].id))C.splice(k,1);S.custom.splice(i,1);save();render();toast('Seite entfernt')}
+else if(t.dataset.cdel!==undefined){const i=+t.dataset.cdel,cu=S.custom[i];const ids=new Set(cu.rows.map(r=>cu.th+'|'+cu.pg+'|'+r[0].replace(/^°/,'')+'|w'));for(let k=C.length-1;k>=0;k--)if(C[k].cu&&ids.has(C[k].id.replace(/#\d+$/,'')))C.splice(k,1);S.custom.splice(i,1);save();render();toast('Seite entfernt')}
+else if(t.dataset.tst!==undefined){TESTS[+t.dataset.tst].run()}
+else if(t.dataset.rvok){S.ok=Object.assign({},S.ok);if(S.ok[t.dataset.rvok])delete S.ok[t.dataset.rvok];else S.ok[t.dataset.rvok]=1;save();renderReview()}
+else if(t.dataset.rved){editCard(t.dataset.rved)}
 else if(t.dataset.task){t.dataset.task==='day'?runDaily():runWeek()}
 else if(t.dataset.g){const g=GAMES[+t.dataset.g];const n=learnable().length;if(!n)return toast('Wähle oben ein Theme aus.');g.run()}});
 $('#mix').onclick=()=>{S.set.mix=!S.set.mix;save();render()};
@@ -672,15 +905,25 @@ $('#cadd').onclick=()=>{const pg=parseInt($('#cpg').value,10),th=$('#cth').value
 if(!pg||!rows.length)return toast('Bitte Seite und mindestens eine Zeile „englisch ; deutsch“ eintragen.');
 S.custom=(S.custom||[]).concat([{pg,th,rows}]);P(th,pg,rows);C.slice(-rows.length).forEach(c=>c.cu=1);if(!S.set.th.includes(th))S.set.th.push(th);$('#ctx').value='';save();render();toast(rows.length+' Vokabeln für S. '+pg+' hinzugefügt')};
 $('#go').onclick=startMission;
+$('#paropen').onclick=openPar;$('#parclose').onclick=closePar;
+$('#rvpg').onchange=()=>{rvPg=$('#rvpg').value;renderReview()};$('#rvuns').onclick=()=>{rvUns=!rvUns;renderReview()};
+$('#rep').onclick=()=>shareText('Englisch-Kartei Monatsbericht',report());
+$('#bak').onclick=()=>copyText(exportCode(),'Sicherung');
+$('#imp').onclick=()=>{let o;try{o=importCode($('#impt').value)}catch(e){return toast(e.message||'Sicherung ungültig')}
+modal(`<h3>Sicherung einspielen?</h3><p>Stand mit <b>${(o.pts||[]).reduce((s,x)=>s+x.p,0)} Punkten</b> und ${Object.keys(o.c||{}).length} gelernten Wörtern. Der aktuelle Stand auf diesem Gerät wird ersetzt.</p><div class="acts"><button class="b b2" id="pcx">Abbrechen</button><button class="b b1" id="iok">Einspielen</button></div>`);$('#pcx').onclick=closeModal;$('#iok').onclick=()=>{S=o;save();location.reload()}};
+$('#pinchg').onclick=()=>{S.pin=null;parentOk=false;askPin(()=>toast('Neue PIN gespeichert'))};
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('touchend',unlockSpeech,{passive:true});document.addEventListener('click',unlockSpeech,true);
 $('#sndtest').onclick=()=>{sndStarted=false;sndErr='';const n=canSpeak?pickVoice():0;speak('Hello! This is a sound test.');const info=$('#sndinfo');
 info.textContent=canSpeak?`Sprachausgabe vorhanden · ${n} Stimmen · Englisch: ${VOICE?VOICE.name+' ('+VOICE.lang+')':'keine englische Stimme gefunden'}`:'Diese Ansicht hat keine Sprachausgabe.';
 setTimeout(()=>{if(canSpeak&&!sndStarted)info.textContent+=` · Es kam kein Ton zustande${sndErr?' ('+sndErr+')':''}. Bitte die Hinweise unten prüfen.`;else if(sndStarted)info.textContent+=' · Ton läuft.'},2000)};$('#close').onclick=closePlay;
 $('#probgo').onclick=()=>{const pr=learnable().filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,12);seq('Problemwörter',pr.map(c=>({c,m:canType(c)?'type':'quiz',dir:'de'})))};
 $('#q').oninput=renderList;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#play').hidden)closePlay()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)closeModal();else if(!$('#play').hidden)closePlay();else if(!$('#par').hidden)closePar()});
 if(canSpeak){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
-render();
+save();render();
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(()=>{})}catch(e){}}
 }
 </script>
 </body>
