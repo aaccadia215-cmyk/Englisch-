@@ -2,10 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Englisch-Kartei Camden Town</title>
-<meta name="theme-color" content="#0f7b85">
+<meta name="theme-color" content="#0e7c86">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Englisch">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -198,79 +199,170 @@ mark{border-radius:4px;padding:0 2px;color:#10292c}
 .secres i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.secres i b{display:block;height:100%;background:var(--ok)}
 .copyarea{width:100%;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 
+/* ===== Farbschema A „Ruhiger Fokus“: jede Farbe hat genau eine Bedeutung =====
+Petrol = etwas tun · Gelb = heutige Aufgabe · Grün = richtig (immer mit ✓) · Orange = nochmal üben (immer mit ↻) · Blau = Groß-/Kleinschreibung
+Themenfarben als Gedächtnisanker: Welcome gelb, Theme 1 blau, Theme 2 grün, Theme 3 lila. Abendmodus folgt dem Dunkelmodus des Geräts. */
+:root{--bg:light-dark(#f5f7f6,#0d191b);--card:light-dark(#ffffff,#152729);--ink:light-dark(#12282b,#e6f0ef);--mut:light-dark(#5b7173,#93aaab);--line:light-dark(#dbe5e4,#253d3f);
+--teal:light-dark(#0e7c86,#2aa3ad);--tl:light-dark(#0b6a73,#7fd3d9);--yel:light-dark(#fff3c4,#3a3216);--gold:#f5c542;--ok:light-dark(#1f9450,#3fc07a);--bad:light-dark(#d9711c,#f0a050);--cor:light-dark(#d9711c,#f0a050);--case:#3b7dd8;
+--thW:#e9a92b;--thT1:#3b7dd8;--thT2:#2fa36b;--thT3:#8b5cf6;--tabbg:light-dark(#ffffff,#122224);--sh:0 6px 22px light-dark(rgba(14,60,66,.10),rgba(0,0,0,.35))}
+body{background:var(--bg)}
+.b:focus-visible,input:focus-visible,.chip:focus-visible,.tile:focus-visible,.tabs a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bno{background:var(--bad);color:#fff}.bok{background:var(--ok);color:#fff}
+/* App-Rahmen: Reiter unten auf dem iPhone, Seitenleiste auf dem iPad */
+.app{min-height:100vh}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--tabbg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs .brand{display:none}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:700;min-height:52px;justify-content:center}
+.tabs svg{width:24px;height:24px;fill:currentColor}
+.tabs a[aria-current=page]{color:var(--teal);background:light-dark(#e3f2f3,#1b3537)}
+.views{padding:0 max(4vw,16px) calc(96px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto}
+.view{padding-top:calc(14px + env(safe-area-inset-top))}
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin:10px 0 18px}
+.vh h1{font-size:clamp(30px,6vw,40px);color:var(--ink)}
+.vh .hint{margin:4px 0 0;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.stat{background:var(--card);color:var(--ink);box-shadow:var(--sh);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.stat b{font-family:var(--fh);font-size:20px;color:var(--tl)}
+.lab{font-size:19px;margin:26px 0 10px;color:var(--ink)}
+@media(min-width:900px){
+.tabs{top:0;right:auto;width:232px;display:flex;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top)) 14px 20px}
+.tabs .brand{display:flex;flex-direction:column;padding:0 10px 18px}.tabs .brand b{font-family:var(--fh);font-size:22px;color:var(--teal)}.tabs .brand span{color:var(--mut);font-size:13px}
+.tabs a{flex-direction:row;justify-content:flex-start;gap:12px;font-size:16px;padding:10px 14px;min-height:48px}
+.views{margin-left:232px;max-width:none;padding:0 clamp(24px,4vw,56px) 60px}
+.view{max-width:900px}}
+/* Nächster Schritt: das Einzige, was laut sein darf */
+.next{background:var(--teal);color:#fff;border-radius:26px;padding:clamp(20px,4vw,30px);box-shadow:var(--sh);display:grid;gap:10px}
+.next .k{font-weight:800;font-size:13px;letter-spacing:.02em;opacity:.85}
+.next h2{font-size:clamp(26px,5vw,34px);color:#fff}
+.next p{margin:0;opacity:.92}
+.next .b{background:var(--gold);color:#2b1b00;min-height:58px;font-size:20px;margin-top:6px}
+.next.done{background:var(--ok)}
+/* Weg mit drei Stationen */
+.path{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.path li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:16px}
+.path li:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:3px;background:var(--line);border-radius:2px}
+.path li.ok:not(:last-child)::before{background:var(--ok)}
+.path .dotp{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:19px;background:var(--card);border:3px solid var(--line);color:var(--mut)}
+.path li.ok .dotp{background:var(--ok);border-color:var(--ok);color:#fff}
+.path li.now .dotp{background:var(--gold);border-color:var(--gold);color:#2b1b00}
+.path .pc{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--sh);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.path li.now .pc{background:var(--yel)}
+.path .pc b{font-family:var(--fh);font-size:18px;flex:1 1 60%}
+.path .pc span{color:var(--mut);font-size:14px;flex-basis:100%}
+.path .pc .chip{min-height:40px}
+/* Aufklapp-Bereiche */
+.fold{background:var(--card);border-radius:18px;box-shadow:var(--sh);margin-top:14px;padding:4px 16px}
+.fold summary{cursor:pointer;font-family:var(--fh);font-weight:600;font-size:18px;padding:12px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"›";font-size:24px;color:var(--mut);transition:transform .2s}.fold[open] summary::after{transform:rotate(90deg)}
+.fold summary span{color:var(--mut);font-family:system-ui;font-weight:700;font-size:14px;margin-left:auto;margin-right:10px}
+.fold[open]{padding-bottom:16px}
+.fold .kasten{height:150px}
+.foot{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 10px}
+.foot .hint{flex:1 1 220px;font-size:13px}
+/* Übungsgruppen */
+.grp{margin-bottom:22px}
+.grp h2{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:4px}
+.grp h2 i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--gc);color:#fff;flex:none}
+.grp h2 svg{width:20px;height:20px;fill:currentColor}
+.grp>p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.gtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.gt{background:var(--card);border:0;box-shadow:var(--sh);border-radius:18px;padding:14px 16px;text-align:left;display:grid;gap:2px;min-height:80px;border-left:6px solid var(--gc)}
+.gt b{font-family:var(--fh);font-size:18px;font-weight:600}.gt span{color:var(--mut);font-size:13px}
+.gt:active{transform:scale(.98)}
+/* Klassenarbeit */
+.hero{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:22px;display:grid;gap:8px;border-top:6px solid var(--teal)}
+.hero h2{font-size:26px}.hero ol{margin:4px 0;padding-left:20px;color:var(--mut);font-size:15px}
+/* Punkte als Weg */
+.rpath{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end;margin:8px 0 6px;position:relative}
+.rst{display:grid;justify-items:center;gap:6px;text-align:center;font-size:12px;font-weight:800;color:var(--mut)}
+.rst i{width:40px;height:40px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;color:#2b1b00;font-size:13px}
+.rst.got i{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--gold)}.rst.cur{color:var(--ink)}.rst.cur i{width:54px;height:54px;font-size:15px}
+.rbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.rbar i{display:block;height:100%;background:var(--gold)}
+.big2{font-family:var(--fh);font-size:clamp(48px,10vw,68px);line-height:1;color:var(--tl)}
+.pcard{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-bottom:14px}
+.pcard h3{font-size:19px;margin-bottom:8px}
+/* Lernkarte im Vollbild, Knöpfe in Daumenhöhe */
+#play{background:var(--bg);display:flex;flex-direction:column}
+#play[hidden]{display:none!important}
+.ph{padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 10px;border:0}
+.ph h2{font-size:17px;color:var(--mut)}
+#stage{flex:1;width:100%;max-width:720px;margin:12px auto 0;padding:0 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#stage .lc{flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:28px;box-shadow:var(--sh);min-height:min(56vh,460px)}
+#stage[data-th=W] .lc{border-top:8px solid var(--thW)}#stage[data-th=T1] .lc{border-top:8px solid var(--thT1)}#stage[data-th=T2] .lc{border-top:8px solid var(--thT2)}#stage[data-th=T3] .lc{border-top:8px solid var(--thT3)}
+#stage .acts{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(8px + env(safe-area-inset-bottom));margin-top:auto}
+#stage .acts .b{min-height:60px;font-size:19px;border-radius:18px}
+#stage .end{justify-content:flex-start}
+.swipehint{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+@media(min-width:900px){#stage{max-width:980px}#stage .lc:has(#bk:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;text-align:left}#stage .lc:has(#bk:not([hidden])) hr{display:none}#stage .lc .swipehint,#stage .lc .tag{grid-column:1/-1}#stage .lc .front{text-align:center}#stage .lc:has(#bk:not([hidden])) #bk{border-left:2px dashed var(--line);padding-left:26px}}
+/* Rückmeldung nie nur über Farbe */
+.fb.r::before{content:"✓ "}.fb.f::before{content:"↻ "}
+.opt.r::before{content:"✓ "}.opt.f::before{content:"✗ "}
+.opt.f{background:var(--bad);border-color:var(--bad)}
+.d-sub{background:#ffd2a6}.d-fix{background:#b6e8c8}.d-ins{background:#ffd2a6}.d-gap,.d-mis{background:#ffe680}.d-swp{background:#e3d3fb}.d-case{background:#cddfff}
+.pline span.bad{background:#ffd2a6}.pline span.bad::before{content:"✗ ";font-size:12px}.pline span.good::before{content:"✓ ";font-size:12px}
+.res .n{color:var(--bad)}
+.mc{background:var(--teal)}
+/* Wortliste mit Themenfarben */
+.wl-th{padding-left:12px;border-left:6px solid var(--line)}
+.wl-th[data-th=W]{border-color:var(--thW)}.wl-th[data-th=T1]{border-color:var(--thT1)}.wl-th[data-th=T2]{border-color:var(--thT2)}.wl-th[data-th=T3]{border-color:var(--thT3)}
+.hwl span{border-left:4px solid var(--teal)}
+.hwl span[data-th=W]{border-color:var(--thW)}.hwl span[data-th=T1]{border-color:var(--thT1)}.hwl span[data-th=T2]{border-color:var(--thT2)}.hwl span[data-th=T3]{border-color:var(--thT3)}
+.hwl span{background:var(--bg)}
+#par{z-index:12}#play{z-index:11}#modal{z-index:30}
+.ptop{padding-top:calc(12px + env(safe-area-inset-top))}
+
+.toast{pointer-events:none;bottom:calc(96px + env(safe-area-inset-bottom))}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<h1>Englisch-Kartei</h1>
-<p>Camden Town 1 · Word lists S. 207–218</p>
-<div class="stats" id="stats"></div>
+<div class="app">
+<nav class="tabs" aria-label="Bereiche">
+<div class="brand"><b>Englisch-Kartei</b><span>Camden Town 1</span></div>
+<a href="#heute" data-v="heute"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg><span>Heute</span></a>
+<a href="#ueben" data-v="ueben"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Üben</span></a>
+<a href="#arbeit" data-v="arbeit"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M8 12h8M8 16h5" stroke="var(--tabbg)" stroke-width="2"/></svg><span>Klassenarbeit</span></a>
+<a href="#punkte" data-v="punkte"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.3 7 1-5 4.8 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.8 7-1z"/></svg><span>Punkte</span></a>
+<a href="#woerter" data-v="woerter"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-3a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h4z"/></svg><span>Wörter</span></a>
+</nav>
+
+<main class="views">
+<section class="view" id="v-heute">
+<header class="vh"><div><h1 id="hello">Heute</h1><p class="hint" id="today"></p></div><div class="stats" id="stats"></div></header>
 <p class="warn" id="datewarn" hidden></p>
-</div></header>
-
-<main class="wrap">
-<section class="mis">
-<div class="kasten" id="kasten" aria-label="Karteikasten mit Fächern"></div>
-<div>
-<h2 id="mt">Lernen: Tagesmission</h2>
-<p id="mp"></p>
-<button class="b b1" id="go">Mission starten</button>
-</div>
+<div class="next" id="next"></div>
+<h2 class="lab">Dein Weg heute</h2>
+<ol class="path" id="path"></ol>
+<details class="fold" id="hwfold"><summary>Hausaufgabe <span id="hwcount"></span></summary><div id="hwkid"></div><button class="b b2" id="hwgo">Hausaufgabe abfragen</button></details>
+<details class="fold"><summary>Karteikasten <span id="kcount"></span></summary><div class="kasten" id="kasten" aria-label="Karteikasten mit Fächern"></div><p class="hint" id="mp"></p><button class="b b2" id="go">Tagesmission starten</button></details>
+<section id="probsec" hidden class="fold-open"><h2 class="lab">Problemwörter</h2><div class="row" id="probs"></div><button class="b b2" id="probgo">Problemwörter üben</button></section>
+<div class="foot"><button class="chip" id="sndtest">Ton testen</button><span class="hint" id="sndinfo">Kein Ton? Lautlos-Modus aus, Lautstärke hoch, unter Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen eine englische UK-Stimme laden.</span><button class="chip" id="paropen">Elternbereich</button></div>
 </section>
 
-<section class="hw">
-<h2>Hausaufgabe</h2>
-<div id="hwkid"></div>
-<div class="acts" style="max-width:420px"><button class="b b1" id="hwgo">Hausaufgabe abfragen</button></div>
+<section class="view" id="v-ueben" hidden>
+<header class="vh"><div><h1>Üben</h1><p class="hint">Training ohne Punkte. Such dir aus, was du üben willst.</p></div></header>
+<div id="groups"></div>
+<section id="patsec" hidden><h2 class="lab">Deine Fehler-Muster</h2><p class="hint">Gezählt wird jeder erste Fehlversuch beim Schreiben.</p><div id="pat"></div></section>
 </section>
 
-<section class="sec">
-<h2>Aufgaben mit Belohnungspunkten</h2>
-<p class="hint">Erst lernen (Tagesmission oder Hausaufgabe abfragen), dann die Tagesaufgabe als Abschluss. Gewertet wird nur der erste Durchgang.</p>
-<div class="tasks"><div class="task" id="tday"></div><div class="task" id="tweek"></div></div>
+<section class="view" id="v-arbeit" hidden>
+<header class="vh"><div><h1>Klassenarbeit</h1><p class="hint">Wie in einer echten Arbeit, aber ohne Punkte. Die Grammatik-Sätze habe ich aus Wörtern der Seiten 207–218 gebaut; die Seite steht jeweils dabei.</p></div></header>
+<div id="tests"></div>
 </section>
 
-<section class="sec">
-<h2>Spiele und Übungen</h2>
-<div class="gg" id="games"></div>
-</section>
-
-<section class="sec">
-<h2>Klassenarbeit üben</h2>
-<p class="hint">Training ohne Punkte. Die Grammatik-Aufgaben nutzen nur Wörter und Regeln, die auf den Seiten 207–218 stehen; die Sätze dazu habe ich gebaut, die Seitenzahl steht jeweils dabei.</p>
-<div class="gg" id="tests"></div>
-</section>
-
-<section class="sec">
-<h2>Punkte und Belohnung</h2>
+<section class="view" id="v-punkte" hidden>
+<header class="vh"><div><h1>Punkte</h1><p class="hint">Punkte gibt es nur für fehlerfreie Aufgaben.</p></div></header>
 <div id="pts"></div>
 </section>
 
-<section class="sec" id="probsec" hidden>
-<h2>Problemwörter</h2>
-<p class="hint">Diese Wörter gingen öfter schief. Sie kommen in den Spielen bevorzugt dran.</p>
-<div class="row" id="probs"></div>
-<button class="b b2" id="probgo">Problemwörter üben</button>
-</section>
-
-<section class="sec" id="patsec" hidden>
-<h2>Fehler-Muster beim Schreiben</h2>
-<p class="hint">Gezählt wird jeder erste Fehlversuch. So erkennt ihr, ob eher Buchstaben fehlen, verwechselt oder vertauscht werden.</p>
-<div id="pat"></div>
-</section>
-
-<section class="sec">
-<h2>Wortliste</h2>
-<p class="hint">Wie im Buch: Englisch · Deutsch · Beispielsatz oder Anmerkung. Wörter mit ° werden nur zum Verstehen geübt. Wörter in Sätzen kannst du antippen.</p>
+<section class="view" id="v-woerter" hidden>
+<header class="vh"><div><h1>Wörter</h1><p class="hint">Wie im Buch: Englisch · Deutsch · Beispielsatz. Wörter mit ° nur verstehen. Wörter in Sätzen kannst du antippen.</p></div></header>
 <input class="in" id="q" placeholder="Wort suchen (Englisch oder Deutsch)" aria-label="Wort suchen">
 <div id="wl"></div>
 </section>
-
-<section class="sec foot">
-<div class="row"><button class="chip" id="sndtest">Ton testen</button><span class="hint" id="sndinfo">Kein Ton? Lautlos-Modus aus, Lautstärke hoch. Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Englisch: eine UK-Stimme laden.</span></div>
-<button class="b b2" id="paropen">Elternbereich</button>
-</section>
 </main>
+</div>
 
 <div id="par" hidden>
 <div class="ptop"><h2>Elternbereich</h2><button class="b b2" id="parclose" style="color:var(--ink)">Schließen</button></div>
@@ -308,6 +400,11 @@ mark{border-radius:4px;padding:0 2px;color:#10292c}
 <textarea class="in" id="ctx" rows="6" placeholder="englisch ; deutsch ; Beispielsatz mit *Lückenwort*"></textarea>
 <div class="acts" style="max-width:340px"><button class="b b1" id="cadd">Vokabeln hinzufügen</button></div>
 <div id="clist"></div>
+</section>
+
+<section class="sec box">
+<h2>Punkte-Statistik</h2>
+<div id="parpts"></div>
 </section>
 
 <section class="sec box">
@@ -541,7 +638,7 @@ function exHTML(c){let h='';if(c.ex)h+=`<p class="ex">${sent(c.ex)} ${spk(c.ex.r
 /* ===== Spiel-Rahmen ===== */
 const st=$('#stage');
 function open(t){$('#pt').textContent=t;$('#play').hidden=false;document.body.style.overflow='hidden';st.innerHTML=''}
-function closePlay(){$('#play').hidden=true;document.body.style.overflow='';if(canSpeak)speechSynthesis.cancel();render()}
+function closePlay(){$('#play').hidden=true;st.innerHTML='';document.body.style.overflow='';if(canSpeak)speechSynthesis.cancel();render()}
 function prog(i,n){$('#pb').style.width=(n?i/n*100:0)+'%';$('#pc').textContent=n?`${Math.min(i+1,n)} / ${n}`:''}
 function finishDay(){if(S.last!==today){S.streak=S.last===today-1?S.streak+1:1;S.last=today}save()}
 
@@ -554,8 +651,8 @@ if(it.re!==undefined){log[it.re].second=r}else log.push({it,r,typed,h:meta&&meta
 if(opt.mission&&C.includes(it.c)){if(!seen.has(it.c.id)){grade(it.c,r);seen.add(it.c.id)}if(!r&&!again.has(it.c.id)){again.add(it.c.id);items.push({c:it.c,m:'flip',dir:'ed',tag:'Nochmal',re:log.length-1})}}
 else if(!r)bump(it.c);
 i++;save();next()};
-R[it.m](it.c,it.dir,fin,it.tag)};
-const end=()=>{prog(1,1);finishDay();const n=log.length,okF=log.filter(x=>x.r).length,q=n?okF/n:0,s=q>.85?3:q>.6?2:1;const perfect=n>0&&log.every(x=>x.r&&!x.h);const aw=opt.score?award(opt.score,perfect):null;save();
+st.dataset.th=(it.c&&it.c.th)||'';R[it.m](it.c,it.dir,fin,it.tag)};
+const end=()=>{prog(1,1);finishDay();const n=log.length,okF=log.filter(x=>x.r).length,q=n?okF/n:0,s=q>.85?3:q>.6?2:1;const perfect=n>0&&log.every(x=>x.r&&!x.h);if(opt.mission&&!opt.score)S.lt=today;const aw=opt.score?award(opt.score,perfect):null;save();
 const head=perfect?pick1(PERF):q>=.8?pick1(GOOD):pick1(LOW);
 const rows=log.map((x,k)=>{const[a,b]=lbl(x.it);return{k:k+1,a,b,m:MODE[x.it.m]+(x.it.tag&&x.it.tag!=='Neu'?' ('+x.it.tag+')':''),r:x.r,t:x.typed,s:x.second}});
 const txt=title+'\n'+rows.map(r=>`${r.k}. ${r.a} – ${r.b} – ${r.m}: ${r.r?'richtig':'falsch'+(r.t?' („'+r.t+'“)':'')+(r.s?', beim 2. Mal gewusst':'')}`).join('\n');
@@ -568,10 +665,14 @@ next()}
 
 /* ===== Abfrage-Formen ===== */
 const R={};
+function swipe(done){const lc=st.querySelector('.lc');if(!lc)return;lc.insertAdjacentHTML('beforeend','<p class="swipehint">Wischen: nach rechts = gewusst, nach links = noch nicht</p>');let x0=null,y0=0,fired=false;
+lc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+lc.addEventListener('touchmove',e=>{if(x0===null)return;const dx=e.touches[0].clientX-x0;if(Math.abs(dx)>Math.abs(e.touches[0].clientY-y0))lc.style.transform=`translateX(${dx*.6}px) rotate(${dx/40}deg)`},{passive:true});
+lc.addEventListener('touchend',e=>{if(x0===null||fired)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>90){fired=true;lc.style.transition='transform .2s';lc.style.transform=`translateX(${dx>0?120:-120}%)`;setTimeout(()=>done(dx>0),180)}else lc.style.transform=''})}
 R.flip=(c,dir,done,tag)=>{const f=dir==='de'?'de':'en',b=f==='de'?'en':'de';
-st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}${c.pas?'<span class="tag" style="left:auto;right:14px">° nur verstehen</span>':''}<div>${face(c,f)}</div>${f==='en'?spk(clean(c.en)):''}<div id="bk" hidden><hr>${face(c,b)}${b==='en'?spk(clean(c.en)):''}${exHTML(c)}</div></div><div class="acts" id="ac"><button class="b b1" id="rev">Umdrehen</button></div>`;
+st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}${c.pas?'<span class="tag" style="left:auto;right:14px">° nur verstehen</span>':''}<div class="front">${face(c,f)}${f==='en'?spk(clean(c.en)):''}</div><div id="bk" hidden><hr>${face(c,b)}${b==='en'?spk(clean(c.en)):''}${exHTML(c)}</div></div><div class="acts" id="ac"><button class="b b1" id="rev">Umdrehen</button></div>`;
 if(f==='en')speak(clean(c.en));
-$('#rev').onclick=()=>{$('#bk').hidden=false;if(b==='en')speak(clean(c.en));$('#ac').innerHTML='<button class="b bno" id="n">Noch nicht</button><button class="b bok" id="y">Gewusst</button>';$('#n').onclick=()=>done(false);$('#y').onclick=()=>done(true);$('#y').focus()}};
+$('#rev').onclick=()=>{$('#bk').hidden=false;if(b==='en')speak(clean(c.en));$('#ac').innerHTML='<button class="b bno" id="n">Noch nicht</button><button class="b bok" id="y">Gewusst</button>';$('#n').onclick=()=>done(false);$('#y').onclick=()=>done(true);$('#y').focus();swipe(done)}};
 
 function distract(c,side){const key=x=>side==='en'?norm(x.en):(x.k==='w'?norm(x.de):x.x);const pool=shuf(C.filter(x=>x.k===c.k&&x!==c&&(x.k!=='w'||x.de))).sort((a,b)=>(b.th===c.th)-(a.th===c.th));const out=[],ks=new Set([key(c)]);for(const x of pool){if(out.length>=3)break;if(!ks.has(key(x))&&!(side==='en'&&variants(x).has(norm(target(c))))){ks.add(key(x));out.push(x)}}return out}
 R.quiz=(c,dir,done)=>{const ask=dir==='de'?'de':'en',ans=ask==='de'?'en':'de';const os=shuf([c,...distract(c,ans)]);
@@ -582,7 +683,7 @@ $('#fb').className='fb '+(r?'r':'f');$('#fb').textContent=r?'Richtig!':'Fast! Gr
 const lab=ans==='en'?x.en:(x.k==='w'?x.de:'Bild');if(r)setTimeout(()=>done(true,lab),900);else{$('#ex2').innerHTML=exHTML(c)+'<div class="acts"><button class="b b1" id="w">Weiter</button></div>';$('#w').onclick=()=>done(false,lab);$('#w').focus()}})};
 
 function typeBox(c,prompt,done,list,inline,tag,pre){let hints=0,first=null;const main=list[0];
-st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}${prompt}${inline?'':`<p class="hint">${esc(main.replace(/\S/g,'_ ').trim())}</p><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${pre?'Auf Deutsch schreiben':'Auf Englisch schreiben'}">`}<div class="fb" id="fb"></div><div id="ex2"></div></div><div class="acts"><button class="b b2" id="h">Tipp: Buchstabe</button><button class="b b1" id="ck">Prüfen</button></div>`;
+st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}${prompt}${inline?'':`<p class="hint">${esc(main.replace(/\S/g,'_ ').trim())}</p><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${pre?'Auf Deutsch schreiben':'Auf Englisch schreiben'}">`}<div class="fb" id="fb"></div><div id="ex2"></div></div><div class="acts"><button class="b b2" id="h">Tipp</button><button class="b b1" id="ck">Prüfen</button></div>`;
 const ti=$('#ti'),fb=$('#fb');ti.focus();
 $('#h').onclick=()=>{hints++;let k=0;const v=ti.value;while(k<v.length&&k<main.length&&v[k].toLowerCase()===main[k].toLowerCase())k++;ti.value=main.slice(0,k+1);ti.focus()};
 const ck=()=>{const raw=ti.value;if(!prep(raw))return;const a=pre?judge(pre(raw),list.map(pre)):judge(raw,list);
@@ -614,7 +715,7 @@ st.innerHTML=`<div class="lc"><p class="hint">${esc(p.lab)}</p><span class="big 
 st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const r=os[+b.dataset.i]===p.de;st.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(os[+x.dataset.i]===p.de)x.classList.add('r')});if(!r)b.classList.add('f');speak(p.de);
 $('#fb').className='fb '+(r?'r':'f');$('#fb').textContent=r?'Richtig!':'Grün ist richtig.';setTimeout(()=>done(r,os[+b.dataset.i]),r?900:1800)})};
 R.say=(s,dir,done)=>{st.innerHTML=`<div class="lc"><span class="tag">So kannst du ...</span><p class="hint" style="margin-top:22px">Was sagst du auf Englisch?</p><span class="big" style="font-size:26px">${esc(s.de)}</span><div id="bk" hidden><hr>${s.en.map(e=>`<p class="ex">${sent(e)} ${spk(e)}</p>`).join('')}</div></div><div class="acts" id="ac"><button class="b b1" id="rev">Auflösen</button></div>`;
-$('#rev').onclick=()=>{$('#bk').hidden=false;speak(s.en[0]);$('#ac').innerHTML='<button class="b bno" id="n">Übe ich noch</button><button class="b bok" id="y">Konnte ich</button>';$('#n').onclick=()=>done(false);$('#y').onclick=()=>done(true)}};
+$('#rev').onclick=()=>{$('#bk').hidden=false;speak(s.en[0]);$('#ac').innerHTML='<button class="b bno" id="n">Übe ich noch</button><button class="b bok" id="y">Konnte ich</button>';$('#n').onclick=()=>done(false);$('#y').onclick=()=>done(true);swipe(done)}};
 
 /* ===== Spiele ===== */
 function pool(n,f){const a=learnable().filter(f||(()=>true));const seen=shuf(a.filter(c=>rec(c).b>0||rec(c).w>0)).sort((x,y)=>rec(y).w-rec(x).w);const fresh=a.filter(c=>!(rec(c).b>0||rec(c).w>0)).sort(ordBack);return seen.concat(fresh).slice(0,n)}
@@ -652,7 +753,7 @@ function hwList(){const h=S.hw;if(!h||!h.f)return[];const all=[...C].sort(bookOr
 function hwMode(c){if(c.k==='en')return{m:canSpeak?'hear':'salat'};if(c.pas)return{m:'quiz',dir:'ed'};if(!canType(c))return{m:'quiz',dir:'de'};return{m:'type'}}
 function hwLabel(l){return l.length?`S. ${l[0].pg} „${l[0].en}“ bis S. ${l[l.length-1].pg} „${l[l.length-1].en}“`:''}
 function hwRun(){const l=hwList();if(!l.length)return toast('Bitte erst „Von“ und „Bis“ wählen.');let a=l.map(c=>Object.assign({c},hwMode(c)));let g=l.filter(gapOk).map(c=>({c,m:'gap',tag:'Runde 2: Satz'}));if(S.hwmix){a=shuf(a);g=shuf(g)}
-seq('Hausaufgabe '+hwLabel(l),a.concat(g),{mission:1})}
+seq('Hausaufgabe ('+l.length+' Vokabeln)',a.concat(g),{mission:1})}
 
 /* ===== Tagesmission ===== */
 function mission(){const a=learnable();const hw=hwList().filter(c=>c.k!=='en'&&rec(c).b<3);const hs=new Set(hw);
@@ -714,23 +815,21 @@ function runDaily(){const ds=dailySet();if(!ds)return toast('Bitte zuerst oben d
 seq('Tagesaufgabe',hw.map(c=>Object.assign({c},hwMode(c),{tag:'Tagesvokabel'})).concat(rv.map(c=>Object.assign({c},hwMode(c),{tag:'Rückblick: '+grpOf(c)}))),{mission:1,score:'tag',track:1,noRetry:1})}
 function runWeek(){const ws=weekSet();const cs=ws.ids.map(byId).filter(Boolean);if(!cs.length)return toast('Für den Wochenbonus gibt es noch keine Wörter aus der Vergangenheit.');
 seq('Wochenbonus',cs.map((c,i)=>Object.assign({c},gapOk(c)&&i%3===2?{m:'gap'}:hwMode(c),{tag:'Bonus: '+grpOf(c)})),{mission:1,score:'woche',track:1,noRetry:1})}
-function renderTasks(){const ds=dailySet(),ws=weekSet();const grp=ids=>[...new Set(ids.map(byId).filter(Boolean).map(grpOf))].join(', ');
-const dstat=!ds?'Erst Hausaufgabe eintragen':S.daily.scored?(S.hist&&S.hist[today]==='p'?'Heute geschafft: +'+PTS.tag+' Punkte':'Heute gewertet, ohne Punkte. Üben geht weiter.'):'Offen · '+PTS.tag+' Punkte möglich';
-$('#tday').innerHTML=`<h3>Tagesaufgabe</h3><p class="st ${ds&&S.daily.scored&&S.hist&&S.hist[today]==='p'?'ok':''}">${esc(dstat)}</p>${ds?`<p class="hint">${ds.ids.length} Tagesvokabeln aus der Hausaufgabe, danach ${ds.rv.length} Rückblick-Wörter (${esc(grp(ds.rv)||'–')}).</p>`:'<p class="hint">Nach dem Lernen werden die Tagesvokabeln abgefragt, plus 7 Wörter aus der Vergangenheit.</p>'}<button class="b b1" data-task="day" ${ds?'':'disabled'}>${ds&&S.daily.scored?'Nochmal üben':'Tagesaufgabe starten'}</button>`;
-const left=6-((new Date(today*864e5).getUTCDay()+6)%7);
-$('#tweek').innerHTML=`<h3>Wochenbonus</h3><p class="st ${ws.scored&&S.pts&&S.pts.some(x=>x.k==='woche'&&weekStart(x.d)===ws.w)?'ok':''}">${ws.scored?(S.pts&&S.pts.some(x=>x.k==='woche'&&weekStart(x.d)===ws.w)?'Diese Woche geschafft: +'+PTS.woche:'Diese Woche gewertet, ohne Punkte'):'Offen · '+PTS.woche+' Punkte möglich · '+(left?'noch '+left+' Tag'+(left===1?'':'e'):'heute letzter Tag')}</p><p class="hint">${ws.ids.length} Wörter nur aus der Vergangenheit, aus mehreren Themen: ${esc(grp(ws.ids)||'–')}.</p><button class="b b1" data-task="week" ${ws.ids.length?'':'disabled'}>${ws.scored?'Nochmal üben':'Wochenbonus starten'}</button>`}
 function renderPts(){const t=total(),{r,nx}=rankOf(t);const pct=nx?Math.round((t-r[1])/(nx[1]-r[1])*100):100;
-const now=new Date(today*864e5),y=now.getUTCFullYear(),m=now.getUTCMonth(),sy=m>=7?y:y-1;const months=[];for(let i=0;i<12;i++){const k=sy*12+7+i;months.push({k,lab:MON[(7+i)%12],p:(S.pts||[]).filter(x=>monthKey(x.d)===k).reduce((s,x)=>s+x.p,0)})}const mx=Math.max(60,...months.map(x=>x.p));
-const mk=monthKey(today),mp=(S.pts||[]).filter(x=>monthKey(x.d)===mk);const sum=k=>mp.filter(x=>x.k===k).reduce((s,x)=>s+x.p,0),cnt=k=>mp.filter(x=>x.k===k).length;
-const first=Date.UTC(y,m,1)/864e5,dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(),off=(new Date(first*864e5).getUTCDay()+6)%7;let cal='';for(let i=0;i<off;i++)cal+='<i class="e"></i>';for(let d=0;d<dim;d++){const dn=first+d,h=S.hist&&S.hist[dn];cal+=`<i class="${h==='p'?'p':h==='d'?'d':''}${dn===today?' t':''}">${d+1}</i>`}
-const hist=months.filter(x=>x.p>0&&x.k<=mk);
-$('#pts').innerHTML=`<div class="pgrid"><div class="medal"><div class="badge r${RANKS.indexOf(r)}"><span>${esc(r[0])}</span></div><div><div class="tot">${t}</div><div class="hint">Punkte im Schuljahr</div><div class="prog"><i style="width:${pct}%"></i></div><div class="hint">${nx?`Noch ${nx[1]-t} Punkte bis ${esc(nx[0])}`:'Höchster Rang erreicht!'}</div></div></div>
-<div class="card2"><h3>${MON[m]} ${y}: ${mp.reduce((s,x)=>s+x.p,0)} Punkte</h3><div class="cal"><b>Mo</b><b>Di</b><b>Mi</b><b>Do</b><b>Fr</b><b>Sa</b><b>So</b>${cal}</div><p class="hint"><span class="lg p"></span> Tagesaufgabe fehlerfrei <span class="lg d"></span> gemacht, nicht fehlerfrei</p>
-<table class="mini"><tr><td>Tagesaufgaben fehlerfrei</td><td>${cnt('tag')} × ${PTS.tag}</td><td><b>${sum('tag')}</b></td></tr><tr><td>Serien-Bonus</td><td>${cnt('serie')} × ${PTS.serie}</td><td><b>${sum('serie')}</b></td></tr><tr><td>Wochenbonus</td><td>${cnt('woche')} × ${PTS.woche}</td><td><b>${sum('woche')}</b></td></tr><tr><td>Monats-Meister</td><td>${cnt('monat')} × ${PTS.monat}</td><td><b>${sum('monat')}</b></td></tr></table></div></div>
-<div class="card2" style="margin-top:14px"><h3>Punkte pro Monat, Schuljahr ${sy}/${String(sy+1).slice(2)}</h3><div class="mbars">${months.map(x=>`<div class="${x.k===mk?'cur':''}"><span>${x.p||''}</span><i style="height:${Math.round(x.p/mx*100)}%"></i><b>${x.lab}</b></div>`).join('')}</div>
-${hist.length?`<p class="hint">Monatsbilanz: ${hist.map(x=>`${x.lab} ${x.p}`).join(' · ')}</p>`:''}</div>
-<div class="pgrid" style="margin-top:14px"><div class="card2"><h3>So gibt es Punkte</h3><table class="mini"><tr><td>Tagesaufgabe komplett fehlerfrei (ohne Tipp, erster Versuch)</td><td><b>${PTS.tag}</b></td></tr><tr><td>Serien-Bonus: 5 fehlerfreie Tagesaufgaben in einer Woche</td><td><b>+${PTS.serie}</b></td></tr><tr><td>Wochenbonus 20 von 20 richtig</td><td><b>${PTS.woche}</b></td></tr><tr><td>Monats-Meister: 16 fehlerfreie Tagesaufgaben im Monat</td><td><b>+${PTS.monat}</b></td></tr></table><p class="hint">Gewertet wird nur der erste Durchgang des Tages bzw. der Woche. Wiederholungen sind Training ohne Punkte. Ein einziger Fehler oder Tipp bedeutet: keine Punkte für diese Aufgabe.</p></div>
-<div class="card2"><h3>Ränge und Belohnung (Vorschlag)</h3><table class="mini rk">${RANKS.slice(1).map((x,i)=>`<tr class="${t>=x[1]?'got':''}"><td><span class="dotr r${i+1}"></span>${esc(x[0])}</td><td>ab ${x[1]}</td><td>${['kleine Überraschung','Kino- oder Eisdielen-Gutschein','Wunschbuch oder -spiel','Ausflug nach Wahl','großer Wunsch zum Schuljahresende'][i]}</td></tr>`).join('')}</table></div></div>`}
+const now=new Date(today*864e5),y=now.getUTCFullYear(),m=now.getUTCMonth();const mk=monthKey(today),mp=(S.pts||[]).filter(x=>monthKey(x.d)===mk);
+const first=Date.UTC(y,m,1)/864e5,dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(),off=(new Date(first*864e5).getUTCDay()+6)%7;let cal='';for(let i=0;i<off;i++)cal+='<i class="e"></i>';for(let d=0;d<dim;d++){const dn=first+d,h=S.hist&&S.hist[dn];cal+=`<i class="${h==='p'?'p':h==='d'?'d':''}${dn===today?' t':''}">${h==='p'?'★':d+1}</i>`}
+$('#pts').innerHTML=`<div class="pcard"><div class="big2">${t}</div><p class="hint" style="margin:2px 0 10px">Punkte im Schuljahr · Rang <b>${esc(r[0])}</b></p>
+<div class="rpath">${RANKS.map((x,i)=>`<div class="rst ${t>=x[1]?'got':''} ${x===r?'cur':''}"><i class="r${i}">${x===r?'Du':''}</i>${esc(x[0])}<span class="hint" style="font-weight:600">${x[1]}</span></div>`).join('')}</div>
+<div class="rbar"><i style="width:${pct}%"></i></div><p class="hint">${nx?`Noch <b>${nx[1]-t}</b> Punkte bis ${esc(nx[0])}.`:'Höchster Rang erreicht!'}</p></div>
+<div class="pcard"><h3>${MON[m]} ${y}: ${mp.reduce((s,x)=>s+x.p,0)} Punkte</h3><div class="cal"><b>Mo</b><b>Di</b><b>Mi</b><b>Do</b><b>Fr</b><b>Sa</b><b>So</b>${cal}</div><p class="hint"><span class="lg p"></span> ★ fehlerfrei <span class="lg d"></span> gemacht, ohne Punkte</p></div>
+<div class="pcard"><h3>So bekommst du Punkte</h3><table class="mini"><tr><td>Tagesaufgabe fehlerfrei</td><td><b>${PTS.tag}</b></td></tr><tr><td>5 fehlerfreie Tage in einer Woche</td><td><b>+${PTS.serie}</b></td></tr><tr><td>Wochenbonus 20 von 20</td><td><b>${PTS.woche}</b></td></tr><tr><td>16 fehlerfreie Tage im Monat</td><td><b>+${PTS.monat}</b></td></tr></table><p class="hint">Nur der erste Versuch zählt, ohne Tipp.</p></div>`;
+renderParPts()}
+function renderParPts(){const el=$('#parpts');if(!el)return;const t=total();const now=new Date(today*864e5),y=now.getUTCFullYear(),m=now.getUTCMonth(),sy=m>=7?y:y-1;const months=[];for(let i=0;i<12;i++){const k=sy*12+7+i;months.push({k,lab:MON[(7+i)%12],p:(S.pts||[]).filter(x=>monthKey(x.d)===k).reduce((s,x)=>s+x.p,0)})}const mx=Math.max(60,...months.map(x=>x.p));
+const mk=monthKey(today),mp=(S.pts||[]).filter(x=>monthKey(x.d)===mk);const sum=k=>mp.filter(x=>x.k===k).reduce((s,x)=>s+x.p,0),cnt=k=>mp.filter(x=>x.k===k).length;const hist=months.filter(x=>x.p>0&&x.k<=mk);
+el.innerHTML=`<p class="hint">Gesamt im Schuljahr: <b>${t}</b> Punkte · Rang ${esc(rankOf(t).r[0])}</p><h3 style="font-size:17px;margin:12px 0 6px">${MON[m]} ${y}</h3><table class="mini"><tr><td>Tagesaufgaben fehlerfrei</td><td>${cnt('tag')} × ${PTS.tag}</td><td><b>${sum('tag')}</b></td></tr><tr><td>Serien-Bonus</td><td>${cnt('serie')} × ${PTS.serie}</td><td><b>${sum('serie')}</b></td></tr><tr><td>Wochenbonus</td><td>${cnt('woche')} × ${PTS.woche}</td><td><b>${sum('woche')}</b></td></tr><tr><td>Monats-Meister</td><td>${cnt('monat')} × ${PTS.monat}</td><td><b>${sum('monat')}</b></td></tr></table>
+<h3 style="font-size:17px;margin:16px 0 6px">Punkte pro Monat, Schuljahr ${sy}/${String(sy+1).slice(2)}</h3><div class="mbars">${months.map(x=>`<div class="${x.k===mk?'cur':''}"><span>${x.p||''}</span><i style="height:${Math.round(x.p/mx*100)}%"></i><b>${x.lab}</b></div>`).join('')}</div>${hist.length?`<p class="hint">Monatsbilanz: ${hist.map(x=>`${x.lab} ${x.p}`).join(' · ')}</p>`:''}
+<h3 style="font-size:17px;margin:16px 0 6px">Ränge und Belohnung (Vorschlag)</h3><table class="mini rk">${RANKS.slice(1).map((x,i)=>`<tr class="${t>=x[1]?'got':''}"><td><span class="dotr r${i+1}"></span>${esc(x[0])}</td><td>ab ${x[1]}</td><td>${['kleine Überraschung','Kino- oder Eisdielen-Gutschein','Wunschbuch oder -spiel','Ausflug nach Wahl','großer Wunsch zum Schuljahresende'][i]}</td></tr>`).join('')}</table>
+<p class="hint">Gewertet wird nur der erste Durchgang des Tages bzw. der Woche, ohne Tipp. Wiederholungen sind Training.</p>`}
 /* ===== Englisch → Deutsch schreiben ===== */
 function expandDe(p){const m=p.match(/\(([^()]*)\)/);if(m){const inner=m[1];const alts=inner.includes(',')?inner.split(',').map(x=>x.trim()):[inner.replace(/-$/,'')];const r=[];alts.forEach(a=>r.push(...expandDe(p.replace(m[0],a))));r.push(...expandDe(p.replace(m[0],'')));return r}
 if(p.includes('/')){const r=[p];if(/\/in\b/.test(p)){r.push(p.replace('/in',''),p.replace('/in','in'))}else p.split('/').forEach(x=>{x=x.trim();if(x)r.push(x)});return r}return[p]}
@@ -844,22 +943,40 @@ $('#pcx').onclick=closeModal;
 $('#esv').onclick=()=>{if(!c._o)c._o=o;const e={en:$('#e1').value.trim()||c.en,de:$('#e2').value.trim(),ex:$('#e3').value.trim(),no:$('#e4').value.trim(),pas:$('#e5').checked};Object.assign(c,e);S.edit=Object.assign({},S.edit,{[id]:e});S.ok=Object.assign({},S.ok,{[id]:1});save();closeModal();renderPar();toast('Gespeichert')};
 const r=$('#erst');if(r)r.onclick=()=>{Object.assign(c,o);delete S.edit[id];save();closeModal();renderPar();toast('Original wiederhergestellt')}}
 /* ===== Startseite zeichnen ===== */
+const ICON={erk:'<svg viewBox="0 0 24 24"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>',sch:'<svg viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L17.9 9.9l-3.8-3.8zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z"/></svg>',sae:'<svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.5h12v3H4zM4 16h16v3H4z"/></svg>',hoe:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>'};
+const GROUPS2=[{k:'erk',t:'Erkennen',d:'Wörter wiedererkennen und verbinden',c:'#0e7c86',g:['Karteikarten','Quiz','Memory','Gegenteile & Plural']},{k:'sch',t:'Schreiben',d:'Richtig buchstabieren, in beide Richtungen',c:'#3b7dd8',g:['Schreib-Profi','Englisch → Deutsch','Buchstabensalat']},{k:'sae',t:'Sätze',d:'Wörter im Zusammenhang benutzen',c:'#2fa36b',g:['Lückensätze','Say it: Lückensätze','Satzbau-Puzzle','So sagst du’s']},{k:'hoe',t:'Hören',d:'Aussprache verstehen und aufschreiben',c:'#8b5cf6',g:['Hör-Detektiv']}];
+const MIN={'Karteikarten':'ca. 5 Min.','Quiz':'ca. 4 Min.','Memory':'ca. 3 Min.','Gegenteile & Plural':'ca. 4 Min.','Schreib-Profi':'ca. 6 Min.','Englisch → Deutsch':'ca. 6 Min.','Buchstabensalat':'ca. 5 Min.','Lückensätze':'ca. 6 Min.','Say it: Lückensätze':'ca. 6 Min.','Satzbau-Puzzle':'ca. 5 Min.','So sagst du’s':'ca. 5 Min.','Hör-Detektiv':'ca. 5 Min.'};
+const gIdx=t=>GAMES.findIndex(g=>g.t===t);
+function setView(v){if(!['heute','ueben','arbeit','punkte','woerter'].includes(v))v='heute';document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
 function render(){const a=learnable();const cnt=[0,0,0,0,0,0];a.forEach(c=>cnt[rec(c).b]++);const max=Math.max(1,...cnt);
 $('#kasten').innerHTML=cnt.map((n,i)=>`<div class="fach"><div class="stapel" style="height:${Math.round(n/max*100)}%"></div><i>${n}</i><span>${i?'Fach '+i:'Neu'}</span></div>`).join('');
+$('#kcount').textContent=a.filter(c=>rec(c).b>=4).length+' von '+a.length+' sicher';
 const{hw,due,fresh}=mission();const tot=hw.length+due.length+fresh.length;
-$('#mp').textContent=tot?`Heute: ${hw.length?hw.length+' Hausaufgaben-Wörter zuerst, dann ':''}${due.length} Wiederholung${due.length===1?'':'en'} und ${fresh.length} neue Wörter, etwa ${Math.max(5,Math.round(tot*0.6))} Minuten.`:'Heute ist alles geschafft. Ein Spiel geht immer!';
-{const t=total(),rk=rankOf(t).r;$('#stats').innerHTML=`<span class="stat"><b>${t}</b> Punkte</span><span class="stat"><b>${esc(rk[0])}</b> Rang</span><span class="stat"><b>${S.last>=today-1?S.streak:0}</b> Tage Serie</span><span class="stat"><b>${a.filter(c=>rec(c).b>=4).length}</b> von ${a.length} sicher</span>`}
+$('#mp').textContent=tot?`Heute in der Mission: ${hw.length?hw.length+' Hausaufgaben-Wörter, ':''}${due.length} Wiederholung${due.length===1?'':'en'}${fresh.length?' und '+fresh.length+' neue Wörter':''}.`:'In der Mission ist heute alles geschafft.';
+{const t=total(),rk=rankOf(t).r;$('#stats').innerHTML=`<span class="stat"><b>${t}</b> Punkte</span><span class="stat"><b>${S.last>=today-1?S.streak:0}</b> Tage am Stück</span>`}
+const dn=new Date(today*864e5);$('#today').textContent=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][dn.getUTCDay()]+', '+fmtDay(today);
 $('#datewarn').hidden=!dateLock;$('#datewarn').textContent=dateLock?'Das Datum am Gerät stimmt nicht (es liegt vor dem '+fmtDay(S.maxDay)+'). Bis das Datum wieder stimmt, gibt es keine Punkte.':'';
-renderHwKid();$('#tests').innerHTML=TESTS.map((g,i)=>`<button class="gm ${g.hl?'hl':''}" data-tst="${i}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('');
-$('#games').innerHTML=GAMES.map((g,i)=>`<button class="gm ${g.hl?'hl':''}" data-g="${i}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('');
-const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,20);$('#probsec').hidden=!pr.length;$('#probs').innerHTML=pr.map(c=>`<span class="chip" style="cursor:default">${esc(c.en)} – ${esc(c.de||'Bild')}</span>`).join('');
-renderTasks();renderPts();renderPat();renderList();if(!$('#par').hidden)renderPar()}
-function renderHwKid(){const l=hwList();$('#hwkid').innerHTML=l.length?`<p class="hint"><b>${l.length} Vokabeln</b> (${esc(hwLabel(l))}), abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span>${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe eingetragen. Das macht ein Elternteil im Elternbereich (unten auf der Seite).</p>';$('#hwgo').disabled=!l.length}
+renderHwKid();renderToday();renderGroups();renderTests();
+const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,12);$('#probsec').hidden=!pr.length;$('#probs').innerHTML=pr.map(c=>`<span class="chip" style="cursor:default">${esc(c.en)} – ${esc(c.de||'Bild')}</span>`).join('');
+renderPts();renderPat();renderList();if(!$('#par').hidden)renderPar()}
+function renderHwKid(){const l=hwList();$('#hwcount').textContent=l.length?l.length+' Vokabeln':'keine';$('#hwkid').innerHTML=l.length?`<p class="hint">${esc(hwLabel(l))}, abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span data-th="${c.th}">${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe eingetragen. Das macht ein Elternteil im Elternbereich.</p>';$('#hwgo').hidden=!l.length}
+function renderToday(){const hl=hwList(),ds=dailySet(),ws=weekSet();const learned=S.lt===today;const dayP=S.hist&&S.hist[today]==='p',dayDone=ds&&S.daily.scored;const wkWon=S.pts&&S.pts.some(x=>x.k==='woche'&&weekStart(x.d)===ws.w);const left=6-((new Date(today*864e5).getUTCDay()+6)%7);
+const st1={t:'Lernen',s:learned?'Heute schon gelernt.':(hl.length?'Die Hausaufgabe üben: '+hl.length+' Vokabeln.':'Wiederholungen und neue Wörter aus dem Karteikasten.'),ok:learned,btn:hl.length?'data-go="hw"':'data-go="mis"'};
+const st2={t:'Tagesaufgabe',s:!ds?'Wartet auf die Hausaufgabe (Elternbereich).':dayDone?(dayP?'Geschafft: +'+PTS.tag+' Punkte.':'Gemacht, diesmal ohne Punkte.'):ds.ids.length+' Tagesvokabeln + '+ds.rv.length+' Rückblick-Wörter · '+PTS.tag+' Punkte möglich',ok:dayDone,btn:'data-task="day"',dis:!ds};
+const st3={t:'Wochenbonus',s:ws.scored?(wkWon?'Diese Woche geschafft: +'+PTS.woche+' Punkte.':'Diese Woche gemacht, ohne Punkte.'):ws.ids.length+' Wörter aus der Vergangenheit · '+PTS.woche+' Punkte · '+(left?'noch '+left+' Tag'+(left===1?'':'e'):'heute letzter Tag'),ok:ws.scored,btn:'data-task="week"',dis:!ws.ids.length};
+const steps=[st1,st2,st3];const nowI=steps.findIndex(x=>!x.ok&&!x.dis);
+$('#path').innerHTML=steps.map((x,i)=>`<li class="${x.ok?'ok':i===nowI?'now':''}"><span class="dotp" aria-hidden="true">${x.ok?'✓':i+1}</span><div class="pc"><b>${x.t}</b>${x.dis?'':`<button class="chip" ${x.btn}>${x.ok?'Nochmal':'Start'}</button>`}<span>${esc(x.s)}</span></div></li>`).join('');
+let n;if(nowI===0)n={k:'Schritt 1 von 3',h:hl.length?'Hausaufgabe lernen':'Tagesmission',p:st1.s,b:'Los geht’s',a:st1.btn};else if(nowI===1)n={k:'Schritt 2 von 3',h:'Tagesaufgabe',p:'Jetzt zeigen, was du kannst. Fehlerfrei gibt es '+PTS.tag+' Punkte.',b:'Tagesaufgabe starten',a:st2.btn};else if(nowI===2)n={k:'Schritt 3 von 3',h:'Wochenbonus',p:'20 Wörter aus der Vergangenheit, fehlerfrei gibt es '+PTS.woche+' Punkte.',b:'Wochenbonus starten',a:st3.btn};
+$('#next').className='next'+(n?'':' done');$('#next').innerHTML=n?`<span class="k">${esc(n.k)}</span><h2>${esc(n.h)}</h2><p>${esc(n.p)}</p><button class="b" ${n.a}>${esc(n.b)}</button>`:`<span class="k">Alles erledigt</span><h2>${dayP?pick1(PERF):'Für heute geschafft!'}</h2><p>Wenn du magst, übe noch ein bisschen unter „Üben“.</p><button class="b" data-view="ueben">Zum Üben</button>`}
+function renderGroups(){$('#groups').innerHTML=GROUPS2.map(g=>`<section class="grp" style="--gc:${g.c}"><h2><i>${ICON[g.k]}</i>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="gtiles">${g.g.map(t=>{const i=gIdx(t);return i<0?'':`<button class="gt" data-g="${i}"><b>${esc(t)}</b><span>${esc(GAMES[i].d)} · ${MIN[t]||''}</span></button>`}).join('')}</div></section>`).join('')}
+function renderTests(){const mt=gIdx('Mini-Test');$('#tests').innerHTML=`<div class="hero"><h2>Probe-Klassenarbeit</h2><p class="hint">25 Aufgaben in 5 Teilen, ca. 20 Minuten, mit Auswertung je Teil:</p><ol><li>Wortschatz Deutsch → Englisch</li><li>Wortschatz Englisch → Deutsch</li><li>Lückensätze</li><li>Grammatik</li><li>Satzbau</li></ol><button class="b b1" data-tst="0">Probe-Klassenarbeit starten</button></div>
+<div class="gtiles" style="margin-top:14px;--gc:var(--teal)"><button class="gt" data-g="${mt}"><b>Mini-Test</b><span>10 Aufgaben · ca. 8 Min.</span></button><button class="gt" data-tst="1"><b>Grammatik gemischt</b><span>15 Aufgaben aus allen Themen</span></button></div>
+<details class="fold"><summary>Grammatik nach Thema <span>${Object.keys(GT).length} Themen</span></summary><div class="gtiles" style="--gc:#2fa36b">${TESTS.slice(2).map((g,i)=>`<button class="gt" data-tst="${i+2}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('')}</div></details>`}
 function renderPar(){$('#throw').innerHTML='<label>Welche Themes? (neue Wörter kommen von links nach rechts)</label>'+THEMES.map(t=>`<button class="chip" data-th="${t.id}" aria-pressed="${S.set.th.includes(t.id)}">${esc(t.n)}</button>`).join('');
 $('#nwrow').innerHTML='<label>Neue Wörter pro Tag</label>'+[5,10,15].map(n=>`<button class="chip" data-nw="${n}" aria-pressed="${S.set.nw===n}">${n}</button>`).join('');
 $('#dirrow').innerHTML='<label>Richtung bei Karteikarten</label>'+[['ed','Englisch → Deutsch'],['de','Deutsch → Englisch'],['mix','gemischt']].map(d=>`<button class="chip" data-dir="${d[0]}" aria-pressed="${S.set.dir===d[0]}">${d[1]}</button>`).join('');
 $('#mix').setAttribute('aria-pressed',S.set.mix);$('#hwmix').setAttribute('aria-pressed',!!S.hwmix);
-renderHw();renderCustom();renderReview();
+renderHw();renderCustom();renderReview();renderParPts();
 const an=S.anom||[];$('#anom').innerHTML=an.length?'<p><b>Vermerkte Auffälligkeiten:</b></p><ul>'+an.map(x=>`<li>${fmtDay(x.d)}: ${x.t==='zurück'?'Datum zurückgestellt (zuletzt genutzt: '+fmtDay(x.m)+')':x.t==='vor'?'großer Sprung nach vorn seit '+fmtDay(x.m):'PIN zurückgesetzt, Punkte gelöscht'}</li>`).join('')+'</ul>':'<p class="hint">Keine Datumsauffälligkeiten.</p>';$('#anom').insertAdjacentHTML('beforeend',`<p class="hint">Falsche PIN-Eingaben: ${S.pinFail||0}</p>`)}
 function hwOptions(){const all=[...C].sort(bookOrd);let h='<option value="">– bitte wählen –</option>',pg=0;all.forEach(c=>{if(c.pg!==pg){if(pg)h+='</optgroup>';pg=c.pg;h+=`<optgroup label="Seite ${pg}">`}h+=`<option value="${esc(c.id)}">S. ${c.pg} · ${esc((c.pas?'° ':'')+c.en)}</option>`});return h+'</optgroup>'}
 function renderHw(){const o=hwOptions();$('#hwf').innerHTML=o;$('#hwt').innerHTML=o;$('#hwf').value=S.hw&&S.hw.f||'';$('#hwt').value=S.hw&&S.hw.t||'';
@@ -875,20 +992,22 @@ function renderCustom(){$('#cth').innerHTML=THEMES.map(t=>`<option value="${t.id
 $('#clist').innerHTML=(S.custom||[]).map((cu,i)=>`<div class="row" style="margin-top:10px"><span class="chip" style="cursor:default">S. ${cu.pg} · ${esc(THEMES.find(t=>t.id===cu.th).n)} · ${cu.rows.length} Vokabeln</span><button class="chip" data-cdel="${i}">Entfernen</button></div>`).join('')}
 function renderList(){const q=norm($('#q').value||'');let h='';
 THEMES.forEach(t=>{const cs=C.filter(c=>c.th===t.id&&(!q||norm(c.en+' '+c.de+' '+c.ex).includes(q))).sort((a,b)=>a.pg-b.pg||a.o-b.o);const ss=SAY.filter(s=>s.th===t.id&&(!q||norm(s.de+' '+s.en.join(' ')).includes(q)));if(!cs.length&&!ss.length)return;
-h+=`<h3 class="wl-th">${esc(t.n)}</h3>`;if(!q)h+=TIPS[t.id].map(x=>`<div class="tip">${esc(x)}</div>`).join('');let pg=0;
+h+=`<h3 class="wl-th" data-th="${t.id}">${esc(t.n)}</h3>`;if(!q)h+=TIPS[t.id].map(x=>`<div class="tip">${esc(x)}</div>`).join('');let pg=0;
 cs.forEach(c=>{if(c.pg!==pg){pg=c.pg;h+=`<div class="wl-pg">Seite ${pg}${c.cu?' · selbst eingetragen':''}</div>`}const b=rec(c).b;
 h+=`<div class="wr"><div><span class="e">${c.pas?'° ':''}${esc(c.en)}</span>${c.k==='en'?'':`<span class="bx">${[1,2,3,4,5].map(i=>`<i class="${b>=i?'on':''}"></i>`).join('')}</span>`}</div><div>${c.k==='w'?esc(c.de):c.k==='en'?'<span class="n">steht nur als Bild/Liste im Buch</span>':face(c,'de',1)}</div><div class="x">${c.ex?sent(c.ex):''}${c.no?`<div class="n">${esc(c.no)}</div>`:''}</div><div>${spk(clean(c.en))}</div></div>`});
 if(ss.length)h+=`<div class="say"><b>Say it in English – ${esc(t.n.split(':')[0])} · So kannst du ...</b>${ss.map(s=>`<div><span>${esc(s.de)}</span><span>${s.en.map(e=>sent(e)).join('<br>')}</span></div>`).join('')}</div>`});
 $('#wl').innerHTML=h||'<p class="hint">Nichts gefunden.</p>'}
 
 /* ===== Ereignisse ===== */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved],[data-go],[data-view]');if(!t)return;
 if(t.dataset.say!==undefined)speak(t.dataset.say);else if(t.dataset.slow!==undefined)speak(t.dataset.slow,1);
 else if(t.dataset.tw){const w=t.dataset.tw;toast(w+' = '+DICT[w.toLowerCase().replace(/’/g,"'")]);speak(w)}
 else if(t.dataset.th){const id=t.dataset.th,s=S.set.th;S.set.th=s.includes(id)?s.filter(x=>x!==id):THEMES.map(x=>x.id).filter(x=>s.includes(x)||x===id);if(!S.set.th.length)S.set.th=[id];save();render()}
 else if(t.dataset.nw){S.set.nw=+t.dataset.nw;save();render()}
 else if(t.dataset.dir){S.set.dir=t.dataset.dir;save();render()}
 else if(t.dataset.cdel!==undefined){const i=+t.dataset.cdel,cu=S.custom[i];const ids=new Set(cu.rows.map(r=>cu.th+'|'+cu.pg+'|'+r[0].replace(/^°/,'')+'|w'));for(let k=C.length-1;k>=0;k--)if(C[k].cu&&ids.has(C[k].id.replace(/#\d+$/,'')))C.splice(k,1);S.custom.splice(i,1);save();render();toast('Seite entfernt')}
+else if(t.dataset.go){t.dataset.go==='hw'?hwRun():startMission()}
+else if(t.dataset.view){location.hash=t.dataset.view}
 else if(t.dataset.tst!==undefined){TESTS[+t.dataset.tst].run()}
 else if(t.dataset.rvok){S.ok=Object.assign({},S.ok);if(S.ok[t.dataset.rvok])delete S.ok[t.dataset.rvok];else S.ok[t.dataset.rvok]=1;save();renderReview()}
 else if(t.dataset.rved){editCard(t.dataset.rved)}
@@ -921,7 +1040,7 @@ $('#probgo').onclick=()=>{const pr=learnable().filter(c=>rec(c).w>0).sort((x,y)=
 $('#q').oninput=renderList;
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)closeModal();else if(!$('#play').hidden)closePlay();else if(!$('#par').hidden)closePar()});
 if(canSpeak){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
-save();render();
+save();render();setView(location.hash.slice(1));window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(()=>{})}catch(e){}}
 }
