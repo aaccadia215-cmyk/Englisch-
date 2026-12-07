@@ -313,6 +313,14 @@ body{background:var(--bg)}
 .ptop{padding-top:calc(12px + env(safe-area-inset-top))}
 
 .toast{pointer-events:none;bottom:calc(96px + env(safe-area-inset-bottom))}
+.figbox{display:flex;justify-content:center;margin-top:18px}.figsvg{max-width:100%;height:auto}
+.rule{justify-content:flex-start!important;gap:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(min-width:700px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ft{background:var(--bg);border:0;border-radius:16px;padding:8px;display:grid;justify-items:center;gap:0}
+.ft svg{width:100%;height:auto}.ft b{font-family:var(--fh);font-size:24px;color:var(--tl)}.ft span{font-size:13px;color:var(--mut)}
+.sbox{background:var(--yel);border-radius:18px;padding:16px;text-align:left}.sbox h3{font-size:22px;margin-bottom:6px}.sbox .mini td{border-color:rgba(0,0,0,.08)}
+.send{color:var(--ok);text-decoration:underline;text-underline-offset:3px}
 
 </style>
 </head>
@@ -334,7 +342,12 @@ body{background:var(--bg)}
 <div class="next" id="next"></div>
 <h2 class="lab">Dein Weg heute</h2>
 <ol class="path" id="path"></ol>
-<details class="fold" id="hwfold"><summary>Hausaufgabe <span id="hwcount"></span></summary><div id="hwkid"></div><button class="b b2" id="hwgo">Hausaufgabe abfragen</button></details>
+<details class="fold" id="hwfold"><summary>Hausaufgabe <span id="hwcount"></span></summary>
+<p class="hint">Wähle die erste und die letzte Vokabel, die du lernen sollst. Sie kommen in der Tagesmission zuerst dran. Für Punkte in der Tagesaufgabe braucht die Hausaufgabe mindestens 5 Vokabeln.</p>
+<div class="two"><label>Von<select class="sel" id="hwf"></select></label><label>Bis<select class="sel" id="hwt"></select></label></div>
+<div id="hwinfo"></div><div id="hwkid"></div>
+<div class="row"><button class="chip" id="hwmix" aria-pressed="false">Reihenfolge mischen</button><button class="chip" id="hwdel">Hausaufgabe löschen</button></div>
+<button class="b b1" id="hwgo">Hausaufgabe abfragen</button></details>
 <details class="fold"><summary>Karteikasten <span id="kcount"></span></summary><div class="kasten" id="kasten" aria-label="Karteikasten mit Fächern"></div><p class="hint" id="mp"></p><button class="b b2" id="go">Tagesmission starten</button></details>
 <section id="probsec" hidden class="fold-open"><h2 class="lab">Problemwörter</h2><div class="row" id="probs"></div><button class="b b2" id="probgo">Problemwörter üben</button></section>
 <div class="foot"><button class="chip" id="sndtest">Ton testen</button><span class="hint" id="sndinfo">Kein Ton? Lautlos-Modus aus, Lautstärke hoch, unter Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen eine englische UK-Stimme laden.</span><button class="chip" id="paropen">Elternbereich</button></div>
@@ -358,6 +371,14 @@ body{background:var(--bg)}
 
 <section class="view" id="v-woerter" hidden>
 <header class="vh"><div><h1>Wörter</h1><p class="hint">Wie im Buch: Englisch · Deutsch · Beispielsatz. Wörter mit ° nur verstehen. Wörter in Sätzen kannst du antippen.</p></div></header>
+<details class="fold" id="cfold">
+<summary>Eigene Vokabeln eintragen <span>z. B. neue Seiten</span></summary>
+<p class="hint">Eine Vokabel pro Zeile: <b>englisch ; deutsch ; Beispielsatz</b>. Lückenwort im Satz mit Sternchen markieren, z. B. I play the *piano*. Ein ° vor dem englischen Wort heißt: nur verstehen.</p>
+<div class="two"><label>Seite<input class="in" id="cpg" inputmode="numeric" placeholder="219"></label><label>Theme<select class="sel" id="cth"></select></label></div>
+<textarea class="in" id="ctx" rows="6" placeholder="englisch ; deutsch ; Beispielsatz mit *Lückenwort*"></textarea>
+<div class="acts" style="max-width:340px"><button class="b b1" id="cadd">Vokabeln hinzufügen</button></div>
+<div id="clist"></div>
+</details>
 <input class="in" id="q" placeholder="Wort suchen (Englisch oder Deutsch)" aria-label="Wort suchen">
 <div id="wl"></div>
 </section>
@@ -368,14 +389,7 @@ body{background:var(--bg)}
 <div class="ptop"><h2>Elternbereich</h2><button class="b b2" id="parclose" style="color:var(--ink)">Schließen</button></div>
 <div class="wrap">
 
-<section class="sec box">
-<h2>Hausaufgabe festlegen</h2>
-<p class="hint">Erste und letzte Vokabel wählen. Für Punkte in der Tagesaufgabe muss die Hausaufgabe mindestens 5 Vokabeln umfassen.</p>
-<div class="two"><label>Von<select class="sel" id="hwf"></select></label><label>Bis<select class="sel" id="hwt"></select></label></div>
-<div id="hwinfo"></div>
-<div class="row"><button class="chip" id="hwmix" aria-pressed="false">Reihenfolge mischen statt wie im Buch</button></div>
-<button class="b b2" id="hwdel">Hausaufgabe löschen</button>
-</section>
+
 
 <section class="sec box">
 <h2>Einstellungen</h2>
@@ -393,14 +407,7 @@ body{background:var(--bg)}
 <div id="rv"></div>
 </section>
 
-<section class="sec box">
-<h2>Neue Seite eintragen</h2>
-<p class="hint">Eine Vokabel pro Zeile: <b>englisch ; deutsch ; Beispielsatz</b>. Lückenwort im Satz mit Sternchen markieren, z. B. I play the *piano*. Ein ° vor dem englischen Wort heißt: nur verstehen.</p>
-<div class="two"><label>Seite<input class="in" id="cpg" inputmode="numeric" placeholder="219"></label><label>Theme<select class="sel" id="cth"></select></label></div>
-<textarea class="in" id="ctx" rows="6" placeholder="englisch ; deutsch ; Beispielsatz mit *Lückenwort*"></textarea>
-<div class="acts" style="max-width:340px"><button class="b b1" id="cadd">Vokabeln hinzufügen</button></div>
-<div id="clist"></div>
-</section>
+
 
 <section class="sec box">
 <h2>Punkte-Statistik</h2>
@@ -689,7 +696,7 @@ $('#h').onclick=()=>{hints++;let k=0;const v=ti.value;while(k<v.length&&k<main.l
 const ck=()=>{const raw=ti.value;if(!prep(raw))return;const a=pre?judge(pre(raw),list.map(pre)):judge(raw,list);
 if(a.cost===0){ti.disabled=true;fb.className='fb r';
 if(first!==null){fb.textContent='Jetzt stimmt es! Weiter geht’s.';setTimeout(()=>done(false,first,{h:hints}),1000);return}
-const noTo=!pre&&!inline&&/^to /i.test(main)&&!/^to /i.test(prep(raw));fb.textContent=(hints>1?'Richtig, mit Hilfe!':'Richtig!')+(noTo?' Denk beim Verb an „to“: '+main:'');speak(inline&&c.ex?c.ex.replace(/\*/g,''):a.g);setTimeout(()=>done(hints<=1,raw,{h:hints}),noTo?1900:1100);return}
+const noTo=!pre&&!inline&&/^to /i.test(main)&&!/^to /i.test(prep(raw));fb.textContent=(hints>1?'Richtig, mit Hilfe!':'Richtig!')+(noTo?' Denk beim Verb an „to“: '+main:'');speak(c.say||(inline&&c.ex?c.ex.replace(/\*/g,''):a.g));setTimeout(()=>done(hints<=1,raw,{h:hints}),noTo?1900:1100);return}
 const close=a.cost<=Math.max(2,Math.ceil(a.g.length*.5));
 if(first===null){first=raw;if(close){logErr(a,raw);save()}}
 fb.className='fb f';fb.innerHTML=(close?'Fast! Schau dir die markierten Stellen an.':'Das war ein anderes Wort.')+(close?diffHTML(a):`<div class="diff"><div><span>Richtig:</span><code>${esc(a.g)}</code></div></div>`)+'<p class="why">Schreib es jetzt richtig in das Feld.</p>';
@@ -782,7 +789,7 @@ function rankOf(p){let r=RANKS[0],nx=null;RANKS.forEach((x,i)=>{if(p>=x[1]){r=x;
 function addPts(k,p,note){S.pts=(S.pts||[]).concat([{d:today,k,p,note}]);return p}
 function award(kind,perfect){const msgs=[];let g=0;S.hist=S.hist||{};
 if(dateLock)return{gained:0,msgs:['Das Datum am Gerät liegt vor dem zuletzt genutzten Tag ('+fmtDay(S.maxDay)+'). Punkte sind gesperrt, bis das Datum wieder stimmt.']};
-if(kind==='tag'&&hwList().length<5)return{gained:0,msgs:['Für Punkte muss die Hausaufgabe mindestens 5 Vokabeln haben. Das trägt ein Elternteil im Elternbereich ein.']};
+if(kind==='tag'&&hwList().length<5)return{gained:0,msgs:['Für Punkte muss die Hausaufgabe mindestens 5 Vokabeln haben. Wähle sie bei „Hausaufgabe“ aus.']};
 if(kind==='tag'){if(!S.daily||S.daily.scored)return{gained:0,msgs:['Die Tagesaufgabe wurde heute schon gewertet. Das war eine Übungsrunde ohne Punkte.']};S.daily.scored=true;S.hist[today]=perfect?'p':'d';
 if(!perfect){msgs.push('Heute leider keine Punkte. Punkte gibt es nur, wenn alles beim ersten Versuch und ohne Tipp richtig ist. Morgen neue Chance!');return{gained:0,msgs}}
 g+=addPts('tag',PTS.tag,'Tagesaufgabe fehlerfrei');msgs.push(`+${PTS.tag} für die fehlerfreie Tagesaufgabe`);
@@ -870,18 +877,51 @@ const GR=[];const G=(t,pg,q,a,h)=>GR.push({id:'gr|'+t+'|'+q,t,pg,q,a:Array.isArr
 [['___ talk in class!',"Don't",'Sprich nicht im Unterricht!'],['___ do your homework in class.',"Don't",'Mach deine Hausaufgaben nicht im Unterricht.'],['___ the board, please!','Clean','Wisch bitte die Tafel!'],['___ your books at page 39.','Open','Schlagt eure Bücher auf Seite 39 auf.'],['Shh! Be ___.','quiet','Sei leise!'],['___ at the picture.','Look','Seht euch das Bild an.'],['___ play a game!',"Let's",'Lass uns ein Spiel spielen!']].forEach(([q,a,h])=>G('im','211, 215, 218',q,a,h));
 [['The phone is ___ the bed.','under','unter'],['There are books ___ the shelf.','on','auf'],['There is a new name ___ the door.','on','an'],['There is a pink school bag ___ the desk.','on','auf'],['What is ___ your pencil case?','in','in'],['___ a shop','in front of','vor einem Geschäft']].forEach(([q,a,h])=>G('pr','207, 210, 213',q,a,h));
 [['I like elephants, ___.','too','Ich mag auch Elefanten.'],['Tom is sad ___ Zoe is late.','because','weil'],['My brother is excited, ___ I’m not really happy.','but','aber']].forEach(([q,a,h])=>G('kw','208, 210, 211',q,a,h));
-R.gram=(g,dir,done,tag)=>{const opts=GO[g.t];const qh=esc(g.q).replace('___','<b>___</b>');const head=`<span class="tag">${esc(GT[g.t])} · S. ${esc(g.pg)}</span><p class="ex" style="font-size:22px;margin-top:26px">${qh}</p>${g.h?`<p class="hint">${esc(g.h)}</p>`:''}`;
-if(!opts)return typeBox({ex:''},head,done,g.a,0,'');
-const cap=/^[A-Z]/.test(g.a[0]);const os=opts.map(o=>cap?o[0].toUpperCase()+o.slice(1):o.toLowerCase().replace(/^there/,'There'));
+/* ===== Personalpronomen mit Bildern (eigene, einfache Zeichnungen) ===== */
+const SKIN='#f4cfae',INK='#12282b';
+function kidSvg(x,c,girl,ring){return `<g transform="translate(${x} 0)">${ring?`<ellipse cx="0" cy="60" rx="30" ry="52" fill="none" stroke="#f5c542" stroke-width="5"/>`:''}
+${girl?`<path d="M-19 32q0-22 19-22t19 22v22q-6-6-6-16q-13 4-26 0q0 10-6 16z" fill="#8a4b2a"/>`:''}<circle cx="0" cy="32" r="16" fill="${SKIN}"/>
+${girl?`<path d="M-17 28q3-15 17-15t17 15q-9-7-17-7t-17 7z" fill="#8a4b2a"/>`:`<path d="M-17 29q1-17 17-17t17 17q-6-8-17-7q-11-1-17 7z" fill="#3b2a20"/>`}
+<circle cx="-6" cy="33" r="2.2" fill="${INK}"/><circle cx="6" cy="33" r="2.2" fill="${INK}"/><path d="M-6 40q6 5 12 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
+${girl?`<path d="M-15 50h30l9 38h-48z" fill="${c}"/>`:`<rect x="-17" y="50" width="34" height="36" rx="12" fill="${c}"/>`}
+<rect x="-13" y="86" width="10" height="16" rx="4" fill="#3b4a5a"/><rect x="3" y="86" width="10" height="16" rx="4" fill="#3b4a5a"/></g>`}
+function catSvg(x){return `<g transform="translate(${x} 0)"><path d="M24 88q22-6 18-34" stroke="#e9a92b" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="78" rx="26" ry="22" fill="#f0b44c"/><circle cx="0" cy="44" r="19" fill="#f0b44c"/><path d="M-17 36l-3-20 14 10zM17 36l3-20-14 10z" fill="#f0b44c"/><circle cx="-7" cy="44" r="2.4" fill="${INK}"/><circle cx="7" cy="44" r="2.4" fill="${INK}"/><path d="M-3 51l3 2 3-2" stroke="${INK}" stroke-width="2" fill="none"/><path d="M-24 50h12M-24 55h12M24 50h-12M24 55h-12" stroke="${INK}" stroke-width="1.2"/></g>`}
+function ballSvg(x){return `<g transform="translate(${x} 0)"><circle cx="0" cy="74" r="26" fill="#3b7dd8"/><path d="M-26 74h52M0 48a40 40 0 0 1 0 52" stroke="#fff" stroke-width="4" fill="none"/></g>`}
+const arrow=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#0e7c86" stroke-width="6" stroke-linecap="round"/><path d="M${x2+Math.cos(a)*4} ${y2+Math.sin(a)*4}L${x2-h*Math.cos(a-0.5)} ${y2-h*Math.sin(a-0.5)}L${x2-h*Math.cos(a+0.5)} ${y2-h*Math.sin(a+0.5)}z" fill="#0e7c86"/>`};
+const FIG={I:()=>kidSvg(90,'#2fa36b',0,1)+`<text x="132" y="40" font-size="18" font-weight="800" fill="#0e7c86">ich!</text>`+arrow(128,52,108,66),
+you:()=>kidSvg(110,'#e9a92b',1)+arrow(18,64,72,64)+`<text x="10" y="48" font-size="15" font-weight="800" fill="#0e7c86">du</text>`,
+he:()=>kidSvg(90,'#3b7dd8',0),she:()=>kidSvg(90,'#c2559a',1),it:()=>catSvg(90),itb:()=>ballSvg(90),
+we:()=>kidSvg(62,'#2fa36b',0,1)+kidSvg(122,'#c2559a',1)+`<text x="56" y="10" font-size="14" font-weight="800" fill="#0e7c86">ich + du</text>`,
+they:()=>kidSvg(62,'#3b7dd8',0)+kidSvg(122,'#c2559a',1),
+youpl:()=>kidSvg(76,'#e9a92b',1)+kidSvg(132,'#3b7dd8',0)+arrow(6,64,40,64)+`<text x="2" y="48" font-size="15" font-weight="800" fill="#0e7c86">ihr</text>`,
+theyt:()=>`<g><path d="M40 70q0-14 18-14h18l8 20v14H40z" fill="#8a5a3a"/><path d="M96 70q0-14 18-14h18l8 20v14H96z" fill="#8a5a3a"/><rect x="38" y="88" width="48" height="8" rx="3" fill="#5a3a24"/><rect x="94" y="88" width="48" height="8" rx="3" fill="#5a3a24"/></g>`};
+const fig=(k,w)=>`<svg class="figsvg" viewBox="0 0 180 108" width="${w||220}" role="img" aria-label="Bild">${(FIG[k]||FIG.he)()}</svg>`;
+Object.assign(GT,{pp:'Personalpronomen: Wer ist das?',pd:'ich, du, er … auf Englisch',pe:'Personalpronomen: Nomen ersetzen',ss:'He, she, it – das s muss mit'});
+Object.assign(GO,{pp:['I','you','he','she','it','we','they'],pe:['He','She','It','We','They']});
+const GP=(t,pg,q,a,h,pic,extra)=>GR.push(Object.assign({id:'gr|'+t+'|'+q+'|'+pic,t,pg,q,a:Array.isArray(a)?a:[a],h:h||'',pic,en:q,de:GT[t]},extra||{}));
+[['I','I'],['you','You'],['he','He'],['she','She'],['it','It'],['itb','It'],['we','We'],['they','They'],['youpl','You'],['theyt','They']].forEach(([k,a])=>GP('pp','207–210','___',a,k==='youpl'?'Welches Pronomen passt? (ihr = mehrere Personen, die du ansprichst)':k==='theyt'?'Welches Pronomen passt? (die Schuhe)':'Welches Pronomen passt zum Bild?',k,{say:a}));
+[['ich','I','I'],['du','you','you'],['er','he','he'],['sie (ein Mädchen)','she','she'],['es (die Katze)','it','it'],['wir','we','we'],['ihr','you','youpl'],['sie (mehrere)','they','they'],['Sie (höfliche Anrede)','you','you']].forEach(([d,a,k])=>GP('pd','207–210',d+' → ___',a,'Schreib das englische Pronomen.',k,{say:a}));
+[['George is excited.','He','he'],['Caroline is happy.','She','she'],['The cat is sweet.','It','it'],['Caroline and George are friends.','They','they'],['My friend and I are twelve.','We','we'],['The school is big.','It','itb'],['Mrs Scott is a teacher.','She','she'],['Mr Scott is nice.','He','he'],['The shoes are brown.','They','theyt'],['The dog is hungry.','It','it'],['Jack and George like computer games.','They','they'],['My brother is at home.','He','he']].forEach(([s0,a,k])=>{const sub=s0.split(' is ')[0].split(' are ')[0].split(' like ')[0];GP('pe','210',s0.replace(sub,'___'),a,'Statt „'+sub+'“ – welches Pronomen?',k,{after:1,full:s0.replace(sub,a)})});
+[['George ___ football. (play)','plays','he'],['Caroline ___ shopping. (like)','likes','she'],['My grandma ___ in India. (live)','lives','she'],['He ___ a book. (read)','reads','he'],['She ___ to school. (go)','goes','she'],['My dad ___ in London. (work)','works','he'],['Mrs Scott ___ the children. (help)','helps','she'],['George ___ his friends at school. (meet)','meets','he'],['Caroline ___ shopping. (hate)','hates','she'],['He ___ a film. (watch)','watches','he'],['She ___ English and French. (speak)','speaks','she'],['My mum ___ a new phone. (have)','has','she'],['He ___ his homework. (do)','does','he'],['Liam ___ a puzzle. (try)','tries','he'],['The cat ___ the answer. (know)','knows','it'],['I ___ football. (play)','play','I'],['We ___ pizza. (like)','like','we'],['They ___ in Camden. (live)','live','they'],['You ___ a book. (read)','read','you'],['Caroline and George ___ to school. (go)','go','they']].forEach(([q,a,k])=>GP('ss','Zusatz (Regel steht nicht auf S. 207–218)',q,a,'Setz das Verb in Klammern richtig ein.',k,{full:q.replace(/ \(.*\)$/,'').replace('___',a)}));
+function showRule(){open('Merkkarte: Personalpronomen');prog(0,0);st.dataset.th='';const T=[['I','ich','I'],['you','du','you'],['he','er','he'],['she','sie (Mädchen)','she'],['it','es (Tier, Ding)','it'],['we','wir','we'],['youpl','ihr','you'],['they','sie (mehrere)','they']];
+st.innerHTML=`<div class="lc rule"><div class="figs">${T.map(([k,d,e])=>`<button class="ft" data-say="${e}">${fig(k,150)}<b>${e}</b><span>${d}</span></button>`).join('')}</div>
+<div class="sbox"><h3>He, she, it – das s muss mit!</h3><p>Nach <b>he, she, it</b> (und nach einem Namen oder Ding) bekommt das Verb im simple present ein <b class="send">-s</b>:</p>
+<table class="mini"><tr><td>I play</td><td>→</td><td>he play<b class="send">s</b></td></tr><tr><td>I like</td><td>→</td><td>she like<b class="send">s</b></td></tr><tr><td>I go</td><td>→</td><td>it go<b class="send">es</b></td></tr><tr><td>I watch</td><td>→</td><td>he watch<b class="send">es</b></td></tr><tr><td>I try</td><td>→</td><td>she tr<b class="send">ies</b></td></tr><tr><td>I have</td><td>→</td><td>he <b class="send">has</b></td></tr><tr><td>I do</td><td>→</td><td>she do<b class="send">es</b></td></tr></table>
+<p class="hint">Bei I, you, we, they bleibt das Verb, wie es ist: I play, we play, they play. Diese Regel steht nicht auf den Seiten 207–218; die Beispiele sind von mir.</p></div></div>
+<div class="acts"><button class="b b2" data-pron="pp">Wer ist das?</button><button class="b b1" data-pron="ss">Das s muss mit</button></div>`}
+
+R.gram=(g,dir,done,tag)=>{const opts=GO[g.t];const qh=esc(g.q).replace('___','<b>___</b>');const head=`<span class="tag">${esc(GT[g.t])} · ${/^Zusatz/.test(g.pg)?esc(g.pg):'S. '+esc(g.pg)}</span>${g.pic&&!g.after?`<div class="figbox">${fig(g.pic)}</div>`:''}${g.q==='___'?'':`<p class="ex" style="font-size:22px;margin-top:${g.pic&&!g.after?8:26}px">${qh}</p>`}${g.h?`<p class="hint">${esc(g.h)}</p>`:''}<div id="aft"></div>`;
+if(!opts)return typeBox({ex:'',say:g.full||g.say},head,done,g.a,0,'');
+const cap=/^[A-Z]/.test(g.a[0]);const os=opts.map(o=>o==='I'?'I':cap?o[0].toUpperCase()+o.slice(1):o.toLowerCase().replace(/^there/,'There'));
 st.innerHTML=`<div class="lc">${head}<div class="opts">${os.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
 st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=os[+b.dataset.i],r=g.a.some(a=>a.toLowerCase()===v.toLowerCase());st.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(g.a.some(a=>a.toLowerCase()===os[+x.dataset.i].toLowerCase()))x.classList.add('r')});if(!r)b.classList.add('f');
-const full=g.q.replace('___',g.a[0]);speak(full);$('#fb').className='fb '+(r?'r':'f');$('#fb').innerHTML=r?'Richtig!':`Richtig: <b>${esc(full)}</b>`;
+const full=g.full||g.q.replace('___',g.a[0]);speak(g.say||full);if(g.after&&g.pic)$('#aft').innerHTML=`<div class="figbox">${fig(g.pic,160)}</div>`;$('#fb').className='fb '+(r?'r':'f');$('#fb').innerHTML=r?'Richtig!':`Richtig: <b>${esc(full)}</b>`;
 if(r)setTimeout(()=>done(true,v),1000);else{st.querySelector('.lc').insertAdjacentHTML('beforeend','<div class="acts"><button class="b b1" id="w">Weiter</button></div>');$('#w').onclick=()=>done(false,v)}})};
 function preItems(n){return shuf(C.filter(c=>c.k==='pre')).slice(0,n).map(c=>({c,m:'quiz',dir:'de'}))}
-function gramRun(t){let its=GR.filter(g=>!t||g.t===t).map(g=>({c:g,m:'gram'}));if(t==='pr')its=its.concat(preItems(7));seq('Grammatik: '+(t?GT[t]:'alles gemischt'),shuf(its).slice(0,t?20:15),{noRetry:1})}
+function gramRun(t){let its=GR.filter(g=>!t||g.t===t).map(g=>({c:g,m:'gram'}));if(t==='pr')its=its.concat(preItems(7));seq(t?GT[t].replace('Personalpronomen: ',''):'Grammatik gemischt',shuf(its).slice(0,t?20:15),{noRetry:1})}
 function probeKA(){const ty=shuf(pool(20,canType)).slice(0,6),ed=shuf(pool(20,c=>deOk(c)&&!ty.includes(c))).slice(0,4),gp=shuf(pool(16,c=>gapOk(c)&&!ty.includes(c)&&!ed.includes(c))).slice(0,4),gr=shuf(GR).slice(0,8),pz=shuf(puzSentences().filter(x=>S.set.th.includes(x.th))).slice(0,3);
 seq('Probe-Klassenarbeit',[...ty.map(c=>({c,m:'type',sec:'A Wortschatz Deutsch → Englisch',tag:'Teil A'})),...ed.map(c=>({c,m:'typeDe',sec:'B Wortschatz Englisch → Deutsch',tag:'Teil B'})),...gp.map(c=>({c,m:'gap',sec:'C Lückensätze',tag:'Teil C'})),...gr.map(c=>({c,m:'gram',sec:'D Grammatik',tag:'Teil D'})),...pz.map(c=>({c,m:'puz',sec:'E Satzbau',tag:'Teil E'}))],{noRetry:1,sections:1})}
-const TESTS=[{t:'Probe-Klassenarbeit',d:'25 Aufgaben in 5 Teilen, mit Auswertung je Teil',hl:1,run:probeKA},{t:'Grammatik gemischt',d:'15 Aufgaben aus allen Themen',run:()=>gramRun('')}].concat(Object.keys(GT).map(k=>({t:GT[k],d:GR.filter(g=>g.t===k).length+(k==='pr'?7:0)+' Aufgaben · S. '+GR.find(g=>g.t===k).pg,run:()=>gramRun(k)})));
+const TESTS=[{t:'Probe-Klassenarbeit',d:'25 Aufgaben in 5 Teilen, mit Auswertung je Teil',hl:1,run:probeKA},{t:'Grammatik gemischt',d:'15 Aufgaben aus allen Themen',run:()=>gramRun('')}].concat(Object.keys(GT).map(k=>({t:GT[k],d:GR.filter(g=>g.t===k).length+(k==='pr'?7:0)+' Aufgaben · '+(/^Zusatz/.test(GR.find(g=>g.t===k).pg)?'Zusatz':'S. '+GR.find(g=>g.t===k).pg),run:()=>gramRun(k)})));
 
 /* ===== Dialog, PIN, Elternbereich ===== */
 function modal(h){$('#mbox').innerHTML=h;$('#modal').hidden=false}
@@ -920,6 +960,7 @@ return[`Englisch-Kartei – Monatsbericht ${MON[new Date(today*864e5).getUTCMont
 `Tagesaufgaben: ${days.filter(d=>hist[d]==='p').length} fehlerfrei, ${days.filter(d=>hist[d]==='d').length} ohne Punkte`,
 `Wochenbonus geschafft: ${mp.filter(x=>x.k==='woche').length} · Serien-Bonus: ${mp.filter(x=>x.k==='serie').length} · Monats-Meister: ${mp.filter(x=>x.k==='monat').length?'ja':'nein'}`,
 `Hausaufgabe: ${hl.length?hwLabel(hl)+' ('+hl.length+' Vokabeln)':'keine eingetragen'}`,
+`Hausaufgaben-Auswahl diesen Monat: ${(S.hwlog||[]).filter(x=>monthKey(x.d)===mk).map(x=>fmtDay(x.d)+' '+x.lab+' ('+x.n+')').join('; ')||'keine'}`,
 `Wörter sicher (Fach 4–5): ${a.filter(c=>rec(c).b>=4).length} von ${a.length}`,'',
 'Problemwörter: '+(pr.length?'\n- '+pr.join('\n- '):'keine'),'',
 `Fehler-Muster (erster Versuch, gesamt ${pt.n}): fehlt ${sm(pt.mis)}, falsch ${sm(pt.sub)}, zu viel ${sm(pt.ins)}, vertauscht ${pt.swap}, Groß/klein ${pt.cas}`,
@@ -956,19 +997,19 @@ $('#mp').textContent=tot?`Heute in der Mission: ${hw.length?hw.length+' Hausaufg
 {const t=total(),rk=rankOf(t).r;$('#stats').innerHTML=`<span class="stat"><b>${t}</b> Punkte</span><span class="stat"><b>${S.last>=today-1?S.streak:0}</b> Tage am Stück</span>`}
 const dn=new Date(today*864e5);$('#today').textContent=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][dn.getUTCDay()]+', '+fmtDay(today);
 $('#datewarn').hidden=!dateLock;$('#datewarn').textContent=dateLock?'Das Datum am Gerät stimmt nicht (es liegt vor dem '+fmtDay(S.maxDay)+'). Bis das Datum wieder stimmt, gibt es keine Punkte.':'';
-renderHwKid();renderToday();renderGroups();renderTests();
+renderHw();renderCustom();renderHwKid();renderToday();renderGroups();renderTests();
 const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,12);$('#probsec').hidden=!pr.length;$('#probs').innerHTML=pr.map(c=>`<span class="chip" style="cursor:default">${esc(c.en)} – ${esc(c.de||'Bild')}</span>`).join('');
 renderPts();renderPat();renderList();if(!$('#par').hidden)renderPar()}
-function renderHwKid(){const l=hwList();$('#hwcount').textContent=l.length?l.length+' Vokabeln':'keine';$('#hwkid').innerHTML=l.length?`<p class="hint">${esc(hwLabel(l))}, abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span data-th="${c.th}">${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe eingetragen. Das macht ein Elternteil im Elternbereich.</p>';$('#hwgo').hidden=!l.length}
+function renderHwKid(){const l=hwList();$('#hwcount').textContent=l.length?l.length+' Vokabeln':'keine';$('#hwkid').innerHTML=l.length?`<p class="hint">${esc(hwLabel(l))}, abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span data-th="${c.th}">${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe ausgewählt. Wähle oben die erste und die letzte Vokabel.</p>';$('#hwgo').hidden=!l.length}
 function renderToday(){const hl=hwList(),ds=dailySet(),ws=weekSet();const learned=S.lt===today;const dayP=S.hist&&S.hist[today]==='p',dayDone=ds&&S.daily.scored;const wkWon=S.pts&&S.pts.some(x=>x.k==='woche'&&weekStart(x.d)===ws.w);const left=6-((new Date(today*864e5).getUTCDay()+6)%7);
 const st1={t:'Lernen',s:learned?'Heute schon gelernt.':(hl.length?'Die Hausaufgabe üben: '+hl.length+' Vokabeln.':'Wiederholungen und neue Wörter aus dem Karteikasten.'),ok:learned,btn:hl.length?'data-go="hw"':'data-go="mis"'};
-const st2={t:'Tagesaufgabe',s:!ds?'Wartet auf die Hausaufgabe (Elternbereich).':dayDone?(dayP?'Geschafft: +'+PTS.tag+' Punkte.':'Gemacht, diesmal ohne Punkte.'):ds.ids.length+' Tagesvokabeln + '+ds.rv.length+' Rückblick-Wörter · '+PTS.tag+' Punkte möglich',ok:dayDone,btn:'data-task="day"',dis:!ds};
+const st2={t:'Tagesaufgabe',s:!ds?'Erst die Hausaufgabe auswählen (unten bei „Hausaufgabe“).':dayDone?(dayP?'Geschafft: +'+PTS.tag+' Punkte.':'Gemacht, diesmal ohne Punkte.'):ds.ids.length+' Tagesvokabeln + '+ds.rv.length+' Rückblick-Wörter · '+PTS.tag+' Punkte möglich',ok:dayDone,btn:'data-task="day"',dis:!ds};
 const st3={t:'Wochenbonus',s:ws.scored?(wkWon?'Diese Woche geschafft: +'+PTS.woche+' Punkte.':'Diese Woche gemacht, ohne Punkte.'):ws.ids.length+' Wörter aus der Vergangenheit · '+PTS.woche+' Punkte · '+(left?'noch '+left+' Tag'+(left===1?'':'e'):'heute letzter Tag'),ok:ws.scored,btn:'data-task="week"',dis:!ws.ids.length};
 const steps=[st1,st2,st3];const nowI=steps.findIndex(x=>!x.ok&&!x.dis);
 $('#path').innerHTML=steps.map((x,i)=>`<li class="${x.ok?'ok':i===nowI?'now':''}"><span class="dotp" aria-hidden="true">${x.ok?'✓':i+1}</span><div class="pc"><b>${x.t}</b>${x.dis?'':`<button class="chip" ${x.btn}>${x.ok?'Nochmal':'Start'}</button>`}<span>${esc(x.s)}</span></div></li>`).join('');
 let n;if(nowI===0)n={k:'Schritt 1 von 3',h:hl.length?'Hausaufgabe lernen':'Tagesmission',p:st1.s,b:'Los geht’s',a:st1.btn};else if(nowI===1)n={k:'Schritt 2 von 3',h:'Tagesaufgabe',p:'Jetzt zeigen, was du kannst. Fehlerfrei gibt es '+PTS.tag+' Punkte.',b:'Tagesaufgabe starten',a:st2.btn};else if(nowI===2)n={k:'Schritt 3 von 3',h:'Wochenbonus',p:'20 Wörter aus der Vergangenheit, fehlerfrei gibt es '+PTS.woche+' Punkte.',b:'Wochenbonus starten',a:st3.btn};
 $('#next').className='next'+(n?'':' done');$('#next').innerHTML=n?`<span class="k">${esc(n.k)}</span><h2>${esc(n.h)}</h2><p>${esc(n.p)}</p><button class="b" ${n.a}>${esc(n.b)}</button>`:`<span class="k">Alles erledigt</span><h2>${dayP?pick1(PERF):'Für heute geschafft!'}</h2><p>Wenn du magst, übe noch ein bisschen unter „Üben“.</p><button class="b" data-view="ueben">Zum Üben</button>`}
-function renderGroups(){$('#groups').innerHTML=GROUPS2.map(g=>`<section class="grp" style="--gc:${g.c}"><h2><i>${ICON[g.k]}</i>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="gtiles">${g.g.map(t=>{const i=gIdx(t);return i<0?'':`<button class="gt" data-g="${i}"><b>${esc(t)}</b><span>${esc(GAMES[i].d)} · ${MIN[t]||''}</span></button>`}).join('')}</div></section>`).join('')}
+function renderGroups(){$('#groups').innerHTML=`<section class="grp" style="--gc:#0b6a73"><h2><i><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.5"/><circle cx="16" cy="7" r="3.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7zM12 20c.5-3 2-6 4-6 3 0 6 3 6 6z"/></svg></i>Grammatik mit Bildern</h2><p>Personalpronomen und „He, she, it – das s muss mit“</p><div class="gtiles"><button class="gt" data-rule><b>Merkkarte</b><span>Alle Pronomen mit Bild und die s-Regel · ca. 2 Min.</span></button>${['pp','pd','pe','ss'].map(k=>`<button class="gt" data-pron="${k}"><b>${esc(GT[k].replace('Personalpronomen: ',''))}</b><span>${GR.filter(g=>g.t===k).length} Aufgaben · ca. 4 Min.</span></button>`).join('')}</div></section>`+GROUPS2.map(g=>`<section class="grp" style="--gc:${g.c}"><h2><i>${ICON[g.k]}</i>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="gtiles">${g.g.map(t=>{const i=gIdx(t);return i<0?'':`<button class="gt" data-g="${i}"><b>${esc(t)}</b><span>${esc(GAMES[i].d)} · ${MIN[t]||''}</span></button>`}).join('')}</div></section>`).join('')}
 function renderTests(){const mt=gIdx('Mini-Test');$('#tests').innerHTML=`<div class="hero"><h2>Probe-Klassenarbeit</h2><p class="hint">25 Aufgaben in 5 Teilen, ca. 20 Minuten, mit Auswertung je Teil:</p><ol><li>Wortschatz Deutsch → Englisch</li><li>Wortschatz Englisch → Deutsch</li><li>Lückensätze</li><li>Grammatik</li><li>Satzbau</li></ol><button class="b b1" data-tst="0">Probe-Klassenarbeit starten</button></div>
 <div class="gtiles" style="margin-top:14px;--gc:var(--teal)"><button class="gt" data-g="${mt}"><b>Mini-Test</b><span>10 Aufgaben · ca. 8 Min.</span></button><button class="gt" data-tst="1"><b>Grammatik gemischt</b><span>15 Aufgaben aus allen Themen</span></button></div>
 <details class="fold"><summary>Grammatik nach Thema <span>${Object.keys(GT).length} Themen</span></summary><div class="gtiles" style="--gc:#2fa36b">${TESTS.slice(2).map((g,i)=>`<button class="gt" data-tst="${i+2}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('')}</div></details>`}
@@ -976,11 +1017,12 @@ function renderPar(){$('#throw').innerHTML='<label>Welche Themes? (neue Wörter 
 $('#nwrow').innerHTML='<label>Neue Wörter pro Tag</label>'+[5,10,15].map(n=>`<button class="chip" data-nw="${n}" aria-pressed="${S.set.nw===n}">${n}</button>`).join('');
 $('#dirrow').innerHTML='<label>Richtung bei Karteikarten</label>'+[['ed','Englisch → Deutsch'],['de','Deutsch → Englisch'],['mix','gemischt']].map(d=>`<button class="chip" data-dir="${d[0]}" aria-pressed="${S.set.dir===d[0]}">${d[1]}</button>`).join('');
 $('#mix').setAttribute('aria-pressed',S.set.mix);$('#hwmix').setAttribute('aria-pressed',!!S.hwmix);
-renderHw();renderCustom();renderReview();renderParPts();
+renderReview();renderParPts();
 const an=S.anom||[];$('#anom').innerHTML=an.length?'<p><b>Vermerkte Auffälligkeiten:</b></p><ul>'+an.map(x=>`<li>${fmtDay(x.d)}: ${x.t==='zurück'?'Datum zurückgestellt (zuletzt genutzt: '+fmtDay(x.m)+')':x.t==='vor'?'großer Sprung nach vorn seit '+fmtDay(x.m):'PIN zurückgesetzt, Punkte gelöscht'}</li>`).join('')+'</ul>':'<p class="hint">Keine Datumsauffälligkeiten.</p>';$('#anom').insertAdjacentHTML('beforeend',`<p class="hint">Falsche PIN-Eingaben: ${S.pinFail||0}</p>`)}
 function hwOptions(){const all=[...C].sort(bookOrd);let h='<option value="">– bitte wählen –</option>',pg=0;all.forEach(c=>{if(c.pg!==pg){if(pg)h+='</optgroup>';pg=c.pg;h+=`<optgroup label="Seite ${pg}">`}h+=`<option value="${esc(c.id)}">S. ${c.pg} · ${esc((c.pas?'° ':'')+c.en)}</option>`});return h+'</optgroup>'}
 function renderHw(){const o=hwOptions();$('#hwf').innerHTML=o;$('#hwt').innerHTML=o;$('#hwf').value=S.hw&&S.hw.f||'';$('#hwt').value=S.hw&&S.hw.t||'';
-const l=hwList();$('#hwinfo').innerHTML=l.length?`<p class="hint"><b>${l.length} Vokabeln</b> (${esc(hwLabel(l))}), in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span>${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe eingetragen.</p>'}
+$('#hwinfo').innerHTML=''}
+function logHw(){const l=hwList();if(!l.length)return;const e={d:today,lab:hwLabel(l),n:l.length};S.hwlog=(S.hwlog||[]).filter(x=>x.d!==today).concat([e]).slice(-80)}
 function renderPat(){const pt=S.pat;$('#patsec').hidden=!(pt&&pt.n);if(!pt||!pt.n)return;
 const sum=o=>Object.values(o).reduce((x,y)=>x+y,0);const rows=[['Buchstabe fehlt',sum(pt.mis),'#ffe07a'],['falscher Buchstabe',sum(pt.sub),'#f6b8b0'],['Buchstabe zu viel',sum(pt.ins),'#f6b8b0'],['vertauscht',pt.swap,'#ffc794'],['Groß-/Kleinschreibung',pt.cas,'#c5d9ff']];const mx=Math.max(1,...rows.map(r=>r[1]));
 const top=(o,f)=>Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,6).map(([k,v])=>`<div>${f(k)} <span class="hint">${v}×</span></div>`).join('')||'<span class="hint">–</span>';
@@ -999,13 +1041,15 @@ if(ss.length)h+=`<div class="say"><b>Say it in English – ${esc(t.n.split(':')[
 $('#wl').innerHTML=h||'<p class="hint">Nichts gefunden.</p>'}
 
 /* ===== Ereignisse ===== */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved],[data-go],[data-view]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved],[data-go],[data-view],[data-pron],[data-rule]');if(!t)return;
 if(t.dataset.say!==undefined)speak(t.dataset.say);else if(t.dataset.slow!==undefined)speak(t.dataset.slow,1);
 else if(t.dataset.tw){const w=t.dataset.tw;toast(w+' = '+DICT[w.toLowerCase().replace(/’/g,"'")]);speak(w)}
 else if(t.dataset.th){const id=t.dataset.th,s=S.set.th;S.set.th=s.includes(id)?s.filter(x=>x!==id):THEMES.map(x=>x.id).filter(x=>s.includes(x)||x===id);if(!S.set.th.length)S.set.th=[id];save();render()}
 else if(t.dataset.nw){S.set.nw=+t.dataset.nw;save();render()}
 else if(t.dataset.dir){S.set.dir=t.dataset.dir;save();render()}
 else if(t.dataset.cdel!==undefined){const i=+t.dataset.cdel,cu=S.custom[i];const ids=new Set(cu.rows.map(r=>cu.th+'|'+cu.pg+'|'+r[0].replace(/^°/,'')+'|w'));for(let k=C.length-1;k>=0;k--)if(C[k].cu&&ids.has(C[k].id.replace(/#\d+$/,'')))C.splice(k,1);S.custom.splice(i,1);save();render();toast('Seite entfernt')}
+else if(t.dataset.pron){gramRun(t.dataset.pron)}
+else if(t.dataset.rule!==undefined){showRule()}
 else if(t.dataset.go){t.dataset.go==='hw'?hwRun():startMission()}
 else if(t.dataset.view){location.hash=t.dataset.view}
 else if(t.dataset.tst!==undefined){TESTS[+t.dataset.tst].run()}
@@ -1015,8 +1059,8 @@ else if(t.dataset.task){t.dataset.task==='day'?runDaily():runWeek()}
 else if(t.dataset.g){const g=GAMES[+t.dataset.g];const n=learnable().length;if(!n)return toast('Wähle oben ein Theme aus.');g.run()}});
 $('#mix').onclick=()=>{S.set.mix=!S.set.mix;save();render()};
 $('#hwmix').onclick=()=>{S.hwmix=!S.hwmix;save();render()};
-$('#hwf').onchange=()=>{const f=$('#hwf').value;S.hw={f,t:(S.hw&&S.hw.t)||f};if(!f)S.hw=null;save();render()};
-$('#hwt').onchange=()=>{const t=$('#hwt').value;S.hw={f:(S.hw&&S.hw.f)||t,t};if(!t&&!(S.hw&&S.hw.f))S.hw=null;save();render()};
+$('#hwf').onchange=()=>{const f=$('#hwf').value;S.hw={f,t:(S.hw&&S.hw.t)||f};if(!f)S.hw=null;logHw();save();render()};
+$('#hwt').onchange=()=>{const t=$('#hwt').value;S.hw={f:(S.hw&&S.hw.f)||t,t};logHw();if(!t&&!(S.hw&&S.hw.f))S.hw=null;save();render()};
 $('#hwdel').onclick=()=>{S.hw=null;save();render();toast('Hausaufgabe gelöscht')};
 $('#hwgo').onclick=hwRun;
 $('#patreset').onclick=()=>{S.pat=null;S.errs=[];save();render()};
