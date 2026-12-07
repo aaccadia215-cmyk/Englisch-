@@ -321,6 +321,11 @@ body{background:var(--bg)}
 .ft svg{width:100%;height:auto}.ft b{font-family:var(--fh);font-size:24px;color:var(--tl)}.ft span{font-size:13px;color:var(--mut)}
 .sbox{background:var(--yel);border-radius:18px;padding:16px;text-align:left}.sbox h3{font-size:22px;margin-bottom:6px}.sbox .mini td{border-color:rgba(0,0,0,.08)}
 .send{color:var(--ok);text-decoration:underline;text-underline-offset:3px}
+.scope{background:var(--yel);border-radius:20px;padding:16px;margin-bottom:22px;display:grid;gap:2px}
+.scope b{font-family:var(--fh);font-size:20px}.scope span{color:var(--mut);font-size:14px}
+.scope .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.wr.lock{opacity:.5}.lk{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;background:var(--line);border-radius:6px;padding:1px 6px;color:var(--mut)}
+.scope>div:first-child{display:grid;gap:2px}
 
 </style>
 </head>
@@ -355,6 +360,7 @@ body{background:var(--bg)}
 
 <section class="view" id="v-ueben" hidden>
 <header class="vh"><div><h1>Üben</h1><p class="hint">Training ohne Punkte. Such dir aus, was du üben willst.</p></div></header>
+<div id="scope"></div>
 <div id="groups"></div>
 <section id="patsec" hidden><h2 class="lab">Deine Fehler-Muster</h2><p class="hint">Gezählt wird jeder erste Fehlversuch beim Schreiben.</p><div id="pat"></div></section>
 </section>
@@ -373,7 +379,7 @@ body{background:var(--bg)}
 <header class="vh"><div><h1>Wörter</h1><p class="hint">Wie im Buch: Englisch · Deutsch · Beispielsatz. Wörter mit ° nur verstehen. Wörter in Sätzen kannst du antippen.</p></div></header>
 <details class="fold" id="cfold">
 <summary>Eigene Vokabeln eintragen <span>z. B. neue Seiten</span></summary>
-<p class="hint">Eine Vokabel pro Zeile: <b>englisch ; deutsch ; Beispielsatz</b>. Lückenwort im Satz mit Sternchen markieren, z. B. I play the *piano*. Ein ° vor dem englischen Wort heißt: nur verstehen.</p>
+<p class="hint">Eine Vokabel pro Zeile: <b>englisch ; deutsch ; Beispielsatz</b>. Lückenwort im Satz mit Sternchen markieren, z. B. I play the *piano*. Ein ° vor dem englischen Wort heißt: nur verstehen. Eingetragene Wörter werden freigeschaltet, sobald du sie als Hausaufgabe wählst.</p>
 <div class="two"><label>Seite<input class="in" id="cpg" inputmode="numeric" placeholder="219"></label><label>Theme<select class="sel" id="cth"></select></label></div>
 <textarea class="in" id="ctx" rows="6" placeholder="englisch ; deutsch ; Beispielsatz mit *Lückenwort*"></textarea>
 <div class="acts" style="max-width:340px"><button class="b b1" id="cadd">Vokabeln hinzufügen</button></div>
@@ -398,6 +404,7 @@ body{background:var(--bg)}
 <div class="row" id="dirrow"><label>Richtung bei Karteikarten</label></div>
 <div class="row"><label>Reihenfolge</label><button class="chip" id="mix" aria-pressed="false">Grundwortschatz von vorne beimischen</button>
 <span class="hint">Aus: nur rückwärts. An: 3 von 10 neuen Wörtern kommen von vorne (Welcome).</span></div>
+<div class="row"><label>Freischalten</label><button class="chip" id="unlall" aria-pressed="false">Alle Wörter freischalten</button><span class="hint">Aus: Wörter werden freigeschaltet, sobald sie als Hausaufgabe gewählt sind (alles bis zur weitesten Hausaufgabe). An: alle Wörter sind sofort frei.</span></div>
 </section>
 
 <section class="sec box">
@@ -582,7 +589,11 @@ Object.entries(S.edit||{}).forEach(([id,e])=>{const c=C.find(x=>x.id===id);if(c)
 const rec=c=>S.c[c.id]||{b:0,d:0,w:0};
 function grade(c,ok){const r=Object.assign({b:0,d:0,w:0},S.c[c.id]);if(ok){r.b=Math.min(5,r.b+1);r.w=Math.max(0,r.w-1)}else{r.b=1;r.w++}r.d=today+INT[r.b];S.c[c.id]=r}
 function bump(c){if(!c.id||!C.includes(c))return;const r=Object.assign({b:0,d:0,w:0},S.c[c.id]);r.w++;S.c[c.id]=r}
-const active=()=>C.filter(c=>S.set.th.includes(c.th));
+/* Freischalten: alles bis zum Ende der weitesten Hausaufgabe (Buchreihenfolge) ist freigeschaltet */
+const bookOrdG=(a,b)=>a.pg-b.pg||a.o-b.o;let UNL=null;
+function calcUnl(){UNL=null;if(S.unlAll||!S.unl)return;const all=[...C].sort(bookOrdG);const i=all.findIndex(c=>c.id===S.unl);if(i>=0)UNL=new Set(all.slice(0,i+1).map(c=>c.id))}
+const isUnl=c=>!UNL||UNL.has(c.id);
+const active=()=>C.filter(c=>S.set.th.includes(c.th)&&isUnl(c));
 const learnable=()=>active().filter(c=>c.k!=='en');
 
 let VOICE=null,sndErr='',sndStarted=false,unlocked=false;
@@ -651,7 +662,7 @@ function finishDay(){if(S.last!==today){S.streak=S.last===today-1?S.streak+1:1;S
 
 const MODE={flip:'Karte',quiz:'Auswahl',type:'Schreiben D→E',typeDe:'Schreiben E→D',gap:'Lückensatz',hear:'Hören',salat:'Buchstaben',pair:'Paare',say:'Satz',puz:'Satzbau',gram:'Grammatik'};
 function lbl(it){const c=it.c;if(it.m==='pair')return[c.en.replace('?',c.de),c.lab];if(it.m==='say')return[c.en.join(' / '),c.de];if(it.m==='gram')return[c.q.replace('___',c.a[0]),GT[c.t]+', S. '+c.pg];if(it.m==='puz')return[c.s,'Satzbau'];if(c.sit)return[c.ex.replace(/\*/g,''),c.sit];return[(c.pas?'° ':'')+c.en,c.de||(c.k==='col'||c.k==='pre'?'(Bild)':'(im Buch ohne Übersetzung)')]}
-function seq(title,items,opt){opt=opt||{};let i=0,ok=0,run=0;const wrong=[],seen=new Set(),again=new Set(),log=[];open(title);
+function seq(title,items,opt){opt=opt||{};if(!items.length){toast(S.scope==='hw'&&hwList().length?'Dafür passt nichts aus der Hausaufgabe. Wechsle oben auf „Alles Freigeschaltete“.':'Dafür gibt es noch keine passenden Wörter.');return}let i=0,ok=0,run=0;const wrong=[],seen=new Set(),again=new Set(),log=[];open(title);
 const next=()=>{if(i>=items.length)return end();const it=items[i];prog(i,items.length);
 const fin=(r,typed,meta)=>{if(r)ok++;if(opt.track&&C.includes(it.c)){S.asked=S.asked||{};S.asked[it.c.id]=today}if(r&&!(meta&&meta.h)){run++;if(run%5===0)toast(pick1(RUN)+' ('+run+' richtig am Stück)')}else run=0;if(!r&&!wrong.includes(it.c))wrong.push(it.c);
 if(it.re!==undefined){log[it.re].second=r}else log.push({it,r,typed,h:meta&&meta.h});
@@ -725,7 +736,12 @@ R.say=(s,dir,done)=>{st.innerHTML=`<div class="lc"><span class="tag">So kannst d
 $('#rev').onclick=()=>{$('#bk').hidden=false;speak(s.en[0]);$('#ac').innerHTML='<button class="b bno" id="n">Übe ich noch</button><button class="b bok" id="y">Konnte ich</button>';$('#n').onclick=()=>done(false);$('#y').onclick=()=>done(true);swipe(done)}};
 
 /* ===== Spiele ===== */
-function pool(n,f){const a=learnable().filter(f||(()=>true));const seen=shuf(a.filter(c=>rec(c).b>0||rec(c).w>0)).sort((x,y)=>rec(y).w-rec(x).w);const fresh=a.filter(c=>!(rec(c).b>0||rec(c).w>0)).sort(ordBack);return seen.concat(fresh).slice(0,n)}
+const hwIds=()=>new Set(hwList().map(c=>c.id));
+const inScope=c=>S.scope==='hw'&&hwList().length?hwIds().has(c.id):(isUnl(c)&&S.set.th.includes(c.th));
+function scopeCards(){return S.scope==='hw'&&hwList().length?hwList():active()}
+function pool(n,f){const hw=hwIds();const useHw=S.scope==='hw'&&hw.size;const a=(useHw?hwList().filter(c=>c.k!=='en'):learnable()).filter(f||(()=>true));
+const H=shuf(a.filter(c=>hw.has(c.id))),P=shuf(a.filter(c=>!hw.has(c.id)&&rec(c).w>0)).sort((x,y)=>rec(y).w-rec(x).w),O=shuf(a.filter(c=>!hw.has(c.id)&&!(rec(c).w>0)));
+if(useHw)return H.slice(0,n);const k=Math.ceil(n/2);return H.slice(0,k).concat(P,O,H.slice(k)).slice(0,n)}
 const rdir=()=>S.set.dir==='mix'?(Math.random()<.5?'ed':'de'):S.set.dir;
 const gapOk=c=>c.k==='w'&&/\*[^*]+\*/.test(c.ex);
 const salatOk=c=>{const t=c.k==='en'?c.en.replace(/\s*\(pl\)/,''):target(c);return !c.pas&&/^[A-Za-z' ]+$/.test(t)&&t.replace(/ /g,'').length<=12};
@@ -734,23 +750,23 @@ const tiles=shuf(cs.flatMap(c=>[{c,s:'en'},{c,s:'de'}]));let up=[],tries=0,found
 const draw=()=>{st.innerHTML=`<p class="hint">Finde Englisch und Deutsch, die zusammengehören. Versuche: ${tries}</p><div class="mem">${tiles.map((t,i)=>`<button class="mc ${t.done?'done':up.includes(i)?'up':''}" data-i="${i}" ${t.done?'disabled':''}>${t.done||up.includes(i)?face(t.c,t.s,1):'?'}</button>`).join('')}</div>`;
 st.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(up.includes(i)||up.length>1)return;up.push(i);if(tiles[i].s==='en')speak(clean(tiles[i].c.en));draw();
 if(up.length===2){tries++;const[a,b2]=up.map(j=>tiles[j]);setTimeout(()=>{if(a.c===b2.c&&a.s!==b2.s){a.done=b2.done=true;found++;S.xp+=10}up=[];draw();if(found===cs.length){finishDay();st.innerHTML=`<div class="lc end"><div class="stars">${'★'.repeat(tries<=8?3:tries<=12?2:1)}</div><h2>Alle Paare gefunden!</h2><p>${tries} Versuche</p><div class="acts"><button class="b b2" id="ag">Nochmal</button><button class="b b1" id="bk2">Zurück</button></div></div>`;$('#ag').onclick=memory;$('#bk2').onclick=closePlay}},a.c===b2.c?500:1100)}})};draw()}
-function pairsGame(){const it=[];const pr=PAIRS.filter(p=>S.set.th.includes(p[0]));const pools={opp:[...new Set(pr.filter(p=>p[1]==='opp').flatMap(p=>[p[2],p[3]]))],pl:pr.filter(p=>p[1]==='pl').map(p=>p[3])};
+function pairsGame(){const it=[];const sc=scopeCards();const has=w=>sc.some(c=>[clean(c.en).toLowerCase(),clean(c.en).toLowerCase().replace(/^to /,''),clean(c.en).toLowerCase().replace(/[!.]$/,'')].includes(w.toLowerCase().replace(/^to /,'').replace(/[!.]$/,''))||(c.k==='w'&&/\(pl ([a-z]+)/.test(c.en)&&c.en.toLowerCase().includes(w.toLowerCase())));const pr=PAIRS.filter(p=>S.set.th.includes(p[0])&&(has(p[2])||has(p[3].split(' / ')[0])));const pools={opp:[...new Set(pr.filter(p=>p[1]==='opp').flatMap(p=>[p[2],p[3]]))],pl:pr.filter(p=>p[1]==='pl').map(p=>p[3])};
 pr.forEach(p=>{if(p[1]==='opp'){it.push({en:p[2]+' ↔ ?',de:p[3],lab:'Was ist das Gegenteil?',pool:pools.opp});it.push({en:p[3]+' ↔ ?',de:p[2],lab:'Was ist das Gegenteil?',pool:pools.opp})}else it.push({en:'one '+p[2]+' – two ?',de:p[3],lab:'Wie heißt die Mehrzahl (Plural)?',pool:pools.pl})});
-if(S.set.th.includes('T2'))DAYS.forEach((d,i)=>{if(i<6)it.push({en:'… '+d+' → ?',de:DAYS[i+1],lab:'Welcher Tag kommt danach?',pool:DAYS})});
-if(!it.length)return toast('Wähle oben Themes aus.');seq('Gegenteile, Plural, Wochentage',shuf(it).slice(0,12).map(c=>({c,m:'pair'})),{noRetry:1})}
+if(scopeCards().some(c=>DAYS.includes(c.en)))DAYS.forEach((d,i)=>{if(i<6)it.push({en:'… '+d+' → ?',de:DAYS[i+1],lab:'Welcher Tag kommt danach?',pool:DAYS})});
+if(!it.length)return toast(S.scope==='hw'&&hwList().length?'In der Hausaufgabe gibt es keine Gegenteile oder Pluralformen. Wechsle oben auf „Alles Freigeschaltete“.':'Dafür gibt es noch keine passenden Wörter.');seq('Gegenteile, Plural, Wochentage',shuf(it).slice(0,12).map(c=>({c,m:'pair'})),{noRetry:1})}
 const GAMES=[
 {t:'Karteikarten',d:'Umdrehen und selbst prüfen',run:()=>seq('Karteikarten',pool(12).map(c=>({c,m:'flip',dir:rdir()})))},
 {t:'Quiz',d:'Eine von vier Antworten',run:()=>seq('Quiz',shuf(pool(12)).map(c=>({c,m:'quiz',dir:Math.random()<.5?'ed':'de'})))},
 {t:'Schreib-Profi',d:'Deutsch sehen, Englisch tippen',run:()=>seq('Schreib-Profi',shuf(pool(10,canType)).map(c=>({c,m:'type'})))},
 {t:'Lückensätze',d:'Sätze aus der dritten Spalte',hl:1,run:()=>seq('Lückensätze',shuf(pool(10,gapOk)).map(c=>({c,m:'gap'})))},
 {t:'Memory',d:'Englisch und Deutsch verbinden',run:memory},
-{t:'Buchstabensalat',d:'Buchstaben in die richtige Reihenfolge',run:()=>{const extra=shuf(active().filter(c=>c.k==='en'&&salatOk(c))).slice(0,3);seq('Buchstabensalat',shuf(pool(7,salatOk).concat(extra)).map(c=>({c,m:'salat'})))}},
-{t:'Hör-Detektiv',d:canSpeak?'Hören und richtig schreiben':'Vorlesen geht hier nicht, wird zu Schreib-Profi',run:()=>{const extra=shuf(active().filter(c=>c.k==='en')).slice(0,3);seq('Hör-Detektiv',shuf(pool(7,c=>canType(c)&&c.k==='w'&&words(target(c))<=3).concat(extra)).map(c=>({c,m:c.k==='en'&&!canSpeak?'salat':'hear'})))}},
-{t:'So sagst du’s',d:'Say it in English: Sätze für Situationen',hl:1,run:()=>{const s=SAY.filter(x=>S.set.th.includes(x.th));if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({},x,{en:x.en[0]}),m:'say',_s:x})).map(o=>({c:o._s,m:'say'})),{noRetry:1})}},
+{t:'Buchstabensalat',d:'Buchstaben in die richtige Reihenfolge',run:()=>{const extra=shuf(scopeCards().filter(c=>c.k==='en'&&salatOk(c))).slice(0,3);seq('Buchstabensalat',shuf(pool(7,salatOk).concat(extra)).map(c=>({c,m:'salat'})))}},
+{t:'Hör-Detektiv',d:canSpeak?'Hören und richtig schreiben':'Vorlesen geht hier nicht, wird zu Schreib-Profi',run:()=>{const extra=shuf(scopeCards().filter(c=>c.k==='en')).slice(0,3);seq('Hör-Detektiv',shuf(pool(7,c=>canType(c)&&c.k==='w'&&words(target(c))<=3).concat(extra)).map(c=>({c,m:c.k==='en'&&!canSpeak?'salat':'hear'})))}},
+{t:'So sagst du’s',d:'Say it in English: Sätze für Situationen',hl:1,run:()=>{const s=SAY.filter(sayOk);if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({},x,{en:x.en[0]}),m:'say',_s:x})).map(o=>({c:o._s,m:'say'})),{noRetry:1})}},
 {t:'Gegenteile & Plural',d:'Wortpaare und Wochentage aus dem Buch',run:pairsGame},
 {t:'Mini-Test',d:'10 Aufgaben wie in einer Klassenarbeit',hl:1,run:()=>{const ty=shuf(pool(16,canType)).slice(0,4),gp=shuf(pool(12,c=>gapOk(c)&&!ty.includes(c))).slice(0,3),qz=shuf(pool(16,c=>!ty.includes(c)&&!gp.includes(c))).slice(0,3);seq('Mini-Test',[...ty.map(c=>({c,m:'type'})),...gp.map(c=>({c,m:'gap'})),...qz.map(c=>({c,m:'quiz',dir:'de'}))],{noRetry:1})}}];
 GAMES.splice(3,0,{t:'Englisch → Deutsch',d:'Englisch sehen, Deutsch tippen',run:()=>seq('Englisch → Deutsch',shuf(pool(10,deOk)).map(c=>({c,m:'typeDe'})))});
-GAMES.splice(8,1,{t:'So sagst du’s',d:'Say it in English: Sätze für Situationen',run:()=>{const s=SAY.filter(x=>S.set.th.includes(x.th));if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({deTxt:x.de},x),m:'say'})),{noRetry:1})}},
+GAMES.splice(8,1,{t:'So sagst du’s',d:'Say it in English: Sätze für Situationen',run:()=>{const s=SAY.filter(sayOk);if(!s.length)return toast('Für die gewählten Themes gibt es keine Say-it-Kästen.');seq('So sagst du’s',shuf(s).slice(0,10).map(x=>({c:Object.assign({deTxt:x.de},x),m:'say'})),{noRetry:1})}},
 {t:'Say it: Lückensätze',d:'Die Sätze aus den Say-it-Kästen ergänzen',hl:1,run:()=>{const g=sayGaps().filter(x=>S.set.th.includes(x.th));seq('Say it: Lückensätze',shuf(g).slice(0,10).map(c=>({c,m:'gap',tag:'So kannst du: '+c.sit})),{noRetry:1})}},
 {t:'Satzbau-Puzzle',d:'Wörter in die richtige Reihenfolge',run:()=>{const z=puzSentences().filter(x=>S.set.th.includes(x.th));seq('Satzbau-Puzzle',shuf(z).slice(0,8).map(c=>({c,m:'puz'})),{noRetry:1})}});
 
@@ -847,7 +863,8 @@ R.typeDe=(c,dir,done,tag)=>typeBox(c,`<p class="hint">Was bedeutet das auf Deuts
 
 /* ===== Satzbau-Puzzle ===== */
 function puzSentences(){const out=[],seen=new Set();const add=(s,de,th)=>{s=s.replace(/\*/g,'').trim();if(seen.has(s))return;if(/\.\.\.|…|↔|=|\/|“|"/.test(s))return;const w=s.replace(/[.!?]$/,'').split(' ');if(w.length<3||w.length>9)return;seen.add(s);out.push({id:'puz|'+s,s,de,th,en:s})};
-C.forEach(c=>{if(c.k==='w'&&c.ex)add(c.ex,c.de?'mit „'+clean(c.en)+'“':'',c.th)});SAY.forEach(x=>x.en.forEach(e=>add(e,x.de,x.th)));return out}
+const sc=scopeCards();sc.forEach(c=>{if(c.k==='w'&&c.ex)add(c.ex,c.de?'mit „'+clean(c.en)+'“':'',c.th)});SAY.filter(sayOk).forEach(x=>x.en.forEach(e=>add(e,x.de,x.th)));return out}
+function sayOk(x){const sc=scopeCards();if(!sc.length)return false;const pgs=sc.map(c=>c.pg);if(S.scope==='hw'&&hwList().length)return x.pg>=Math.min(...pgs)&&x.pg<=Math.max(...pgs)&&S.set.th.includes(x.th);return S.set.th.includes(x.th)&&(!UNL||x.pg<=Math.max(...pgs))}
 R.puz=(c,dir,done,tag)=>{const end=(c.s.match(/[.!?]$/)||[''])[0];const words=c.s.replace(/[.!?]$/,'').split(' ');let tiles=shuf(words.map((w,i)=>({w,i})));if(tiles.every((t,i)=>t.i===i))tiles.reverse();const got=[];let first=null;
 const draw=(mark)=>{st.innerHTML=`<div class="lc">${tag?`<span class="tag">${esc(tag)}</span>`:''}<p class="hint" style="margin-top:20px">Bring die Wörter in die richtige Reihenfolge.${c.de?' ('+esc(c.de)+')':''}</p><div class="pline">${got.map((t,k)=>`<span class="${mark?(mark[k]?'good':'bad'):''}">${esc(t.w)}</span>`).join('')}${got.length===words.length?esc(end):''}</div><div class="ptiles">${tiles.map((t,k)=>`<button class="ptile" data-k="${k}" ${got.includes(t)?'disabled':''}>${esc(t.w)}</button>`).join('')}</div><div class="fb" id="fb"></div></div><div class="acts" id="ac"><button class="b b2" id="un">Zurück</button></div>`;
 st.querySelectorAll('.ptile').forEach(b=>b.onclick=()=>{got.push(tiles[+b.dataset.k]);if(got.length===words.length)check();else draw()});$('#un').onclick=()=>{got.pop();draw()}};
@@ -858,7 +875,7 @@ draw()};
 
 /* ===== Say it in English als Lückentext ===== */
 const STOP=new Set(['is','are','the','and','a','an','i','i\'m','you','he','she','it','in','on','to','my','your','this','so','not','very','am']);
-function sayGaps(){const out=[];SAY.forEach(x=>x.en.forEach(e=>{if(/\.\.\.|\//.test(e))return;const toks=e.replace(/[.!?]/g,'').split(' ').filter(w=>{const k=w.toLowerCase().replace(/’/g,"'");return DICT[k]&&!STOP.has(k)&&w.length>=3});if(!toks.length)return;const w=toks.sort((a,b)=>b.length-a.length)[0];out.push({id:'sayg|'+e,k:'w',th:x.th,pg:x.pg,en:w,de:DICT[w.toLowerCase()],ex:e.replace(new RegExp('\\b'+w+'\\b'),'*'+w+'*'),sit:x.de})}));return out}
+function sayGaps(){const out=[];SAY.filter(sayOk).forEach(x=>x.en.forEach(e=>{if(/\.\.\.|\//.test(e))return;const toks=e.replace(/[.!?]/g,'').split(' ').filter(w=>{const k=w.toLowerCase().replace(/’/g,"'");return DICT[k]&&!STOP.has(k)&&w.length>=3});if(!toks.length)return;const w=toks.sort((a,b)=>b.length-a.length)[0];out.push({id:'sayg|'+e,k:'w',th:x.th,pg:x.pg,en:w,de:DICT[w.toLowerCase()],ex:e.replace(new RegExp('\\b'+w+'\\b'),'*'+w+'*'),sit:x.de})}));return out}
 
 /* ===== Grammatik aus den Seiten 207–218 (Sätze von mir, nur mit Wörtern der Liste) ===== */
 const GT={an:'a oder an',pl:'Plural',be:'am, is, are',th:'There is / There are',po:'my, your, his, her, its, our, their',it:'it, he, she',qw:'Fragewörter',sa:'Kurzantworten',hg:'have got / has got',ca:'can / can’t',im:'Aufforderungen und Let’s',pr:'Präpositionen',kw:'too, because, but'};
@@ -1009,20 +1026,23 @@ const steps=[st1,st2,st3];const nowI=steps.findIndex(x=>!x.ok&&!x.dis);
 $('#path').innerHTML=steps.map((x,i)=>`<li class="${x.ok?'ok':i===nowI?'now':''}"><span class="dotp" aria-hidden="true">${x.ok?'✓':i+1}</span><div class="pc"><b>${x.t}</b>${x.dis?'':`<button class="chip" ${x.btn}>${x.ok?'Nochmal':'Start'}</button>`}<span>${esc(x.s)}</span></div></li>`).join('');
 let n;if(nowI===0)n={k:'Schritt 1 von 3',h:hl.length?'Hausaufgabe lernen':'Tagesmission',p:st1.s,b:'Los geht’s',a:st1.btn};else if(nowI===1)n={k:'Schritt 2 von 3',h:'Tagesaufgabe',p:'Jetzt zeigen, was du kannst. Fehlerfrei gibt es '+PTS.tag+' Punkte.',b:'Tagesaufgabe starten',a:st2.btn};else if(nowI===2)n={k:'Schritt 3 von 3',h:'Wochenbonus',p:'20 Wörter aus der Vergangenheit, fehlerfrei gibt es '+PTS.woche+' Punkte.',b:'Wochenbonus starten',a:st3.btn};
 $('#next').className='next'+(n?'':' done');$('#next').innerHTML=n?`<span class="k">${esc(n.k)}</span><h2>${esc(n.h)}</h2><p>${esc(n.p)}</p><button class="b" ${n.a}>${esc(n.b)}</button>`:`<span class="k">Alles erledigt</span><h2>${dayP?pick1(PERF):'Für heute geschafft!'}</h2><p>Wenn du magst, übe noch ein bisschen unter „Üben“.</p><button class="b" data-view="ueben">Zum Üben</button>`}
-function renderGroups(){$('#groups').innerHTML=`<section class="grp" style="--gc:#0b6a73"><h2><i><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.5"/><circle cx="16" cy="7" r="3.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7zM12 20c.5-3 2-6 4-6 3 0 6 3 6 6z"/></svg></i>Grammatik mit Bildern</h2><p>Personalpronomen und „He, she, it – das s muss mit“</p><div class="gtiles"><button class="gt" data-rule><b>Merkkarte</b><span>Alle Pronomen mit Bild und die s-Regel · ca. 2 Min.</span></button>${['pp','pd','pe','ss'].map(k=>`<button class="gt" data-pron="${k}"><b>${esc(GT[k].replace('Personalpronomen: ',''))}</b><span>${GR.filter(g=>g.t===k).length} Aufgaben · ca. 4 Min.</span></button>`).join('')}</div></section>`+GROUPS2.map(g=>`<section class="grp" style="--gc:${g.c}"><h2><i>${ICON[g.k]}</i>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="gtiles">${g.g.map(t=>{const i=gIdx(t);return i<0?'':`<button class="gt" data-g="${i}"><b>${esc(t)}</b><span>${esc(GAMES[i].d)} · ${MIN[t]||''}</span></button>`}).join('')}</div></section>`).join('')}
+function renderScope(){const l=hwList();const nA=active().filter(c=>c.k!=='en').length;
+$('#scope').innerHTML=l.length?`<div class="scope"><div><b>Deine Hausaufgabe</b><span>${l.length} Vokabeln · ${esc(hwLabel(l))}</span></div><div class="row" style="margin:8px 0 0"><button class="chip" data-scope="hw" aria-pressed="${S.scope==='hw'}">Nur Hausaufgabe (${l.length})</button><button class="chip" data-scope="all" aria-pressed="${S.scope!=='hw'}">Alles Freigeschaltete (${nA})</button></div><p class="hint" style="margin:8px 0 0">${S.scope==='hw'?'Alle Spiele unten fragen nur die Hausaufgaben-Wörter ab.':'Die Spiele mischen alle freigeschalteten Wörter, die Hausaufgabe kommt bevorzugt dran.'}</p><button class="b b1" data-go="hw" style="margin-top:10px">Hausaufgabe abfragen</button></div>`:`<div class="scope"><b>Keine Hausaufgabe gewählt</b><span>Geübt wird alles Freigeschaltete (${nA} Wörter). Die Hausaufgabe wählst du unter „Heute“.</span></div>`}
+function renderGroups(){renderScope();$('#groups').innerHTML=`<section class="grp" style="--gc:#0b6a73"><h2><i><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.5"/><circle cx="16" cy="7" r="3.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7zM12 20c.5-3 2-6 4-6 3 0 6 3 6 6z"/></svg></i>Grammatik mit Bildern</h2><p>Personalpronomen und „He, she, it – das s muss mit“</p><div class="gtiles"><button class="gt" data-rule><b>Merkkarte</b><span>Alle Pronomen mit Bild und die s-Regel · ca. 2 Min.</span></button>${['pp','pd','pe','ss'].map(k=>`<button class="gt" data-pron="${k}"><b>${esc(GT[k].replace('Personalpronomen: ',''))}</b><span>${GR.filter(g=>g.t===k).length} Aufgaben · ca. 4 Min.</span></button>`).join('')}</div></section>`+GROUPS2.map(g=>`<section class="grp" style="--gc:${g.c}"><h2><i>${ICON[g.k]}</i>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="gtiles">${g.g.map(t=>{const i=gIdx(t);return i<0?'':`<button class="gt" data-g="${i}"><b>${esc(t)}</b><span>${esc(GAMES[i].d)} · ${MIN[t]||''}</span></button>`}).join('')}</div></section>`).join('')}
 function renderTests(){const mt=gIdx('Mini-Test');$('#tests').innerHTML=`<div class="hero"><h2>Probe-Klassenarbeit</h2><p class="hint">25 Aufgaben in 5 Teilen, ca. 20 Minuten, mit Auswertung je Teil:</p><ol><li>Wortschatz Deutsch → Englisch</li><li>Wortschatz Englisch → Deutsch</li><li>Lückensätze</li><li>Grammatik</li><li>Satzbau</li></ol><button class="b b1" data-tst="0">Probe-Klassenarbeit starten</button></div>
 <div class="gtiles" style="margin-top:14px;--gc:var(--teal)"><button class="gt" data-g="${mt}"><b>Mini-Test</b><span>10 Aufgaben · ca. 8 Min.</span></button><button class="gt" data-tst="1"><b>Grammatik gemischt</b><span>15 Aufgaben aus allen Themen</span></button></div>
 <details class="fold"><summary>Grammatik nach Thema <span>${Object.keys(GT).length} Themen</span></summary><div class="gtiles" style="--gc:#2fa36b">${TESTS.slice(2).map((g,i)=>`<button class="gt" data-tst="${i+2}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('')}</div></details>`}
 function renderPar(){$('#throw').innerHTML='<label>Welche Themes? (neue Wörter kommen von links nach rechts)</label>'+THEMES.map(t=>`<button class="chip" data-th="${t.id}" aria-pressed="${S.set.th.includes(t.id)}">${esc(t.n)}</button>`).join('');
 $('#nwrow').innerHTML='<label>Neue Wörter pro Tag</label>'+[5,10,15].map(n=>`<button class="chip" data-nw="${n}" aria-pressed="${S.set.nw===n}">${n}</button>`).join('');
 $('#dirrow').innerHTML='<label>Richtung bei Karteikarten</label>'+[['ed','Englisch → Deutsch'],['de','Deutsch → Englisch'],['mix','gemischt']].map(d=>`<button class="chip" data-dir="${d[0]}" aria-pressed="${S.set.dir===d[0]}">${d[1]}</button>`).join('');
-$('#mix').setAttribute('aria-pressed',S.set.mix);$('#hwmix').setAttribute('aria-pressed',!!S.hwmix);
+$('#mix').setAttribute('aria-pressed',S.set.mix);$('#unlall').setAttribute('aria-pressed',!!S.unlAll);$('#hwmix').setAttribute('aria-pressed',!!S.hwmix);
 renderReview();renderParPts();
 const an=S.anom||[];$('#anom').innerHTML=an.length?'<p><b>Vermerkte Auffälligkeiten:</b></p><ul>'+an.map(x=>`<li>${fmtDay(x.d)}: ${x.t==='zurück'?'Datum zurückgestellt (zuletzt genutzt: '+fmtDay(x.m)+')':x.t==='vor'?'großer Sprung nach vorn seit '+fmtDay(x.m):'PIN zurückgesetzt, Punkte gelöscht'}</li>`).join('')+'</ul>':'<p class="hint">Keine Datumsauffälligkeiten.</p>';$('#anom').insertAdjacentHTML('beforeend',`<p class="hint">Falsche PIN-Eingaben: ${S.pinFail||0}</p>`)}
 function hwOptions(){const all=[...C].sort(bookOrd);let h='<option value="">– bitte wählen –</option>',pg=0;all.forEach(c=>{if(c.pg!==pg){if(pg)h+='</optgroup>';pg=c.pg;h+=`<optgroup label="Seite ${pg}">`}h+=`<option value="${esc(c.id)}">S. ${c.pg} · ${esc((c.pas?'° ':'')+c.en)}</option>`});return h+'</optgroup>'}
 function renderHw(){const o=hwOptions();$('#hwf').innerHTML=o;$('#hwt').innerHTML=o;$('#hwf').value=S.hw&&S.hw.f||'';$('#hwt').value=S.hw&&S.hw.t||'';
 $('#hwinfo').innerHTML=''}
-function logHw(){const l=hwList();if(!l.length)return;const e={d:today,lab:hwLabel(l),n:l.length};S.hwlog=(S.hwlog||[]).filter(x=>x.d!==today).concat([e]).slice(-80)}
+function extUnl(){const l=hwList();if(!l.length)return;const all=[...C].sort(bookOrdG);const last=l[l.length-1];const cur=S.unl?all.findIndex(c=>c.id===S.unl):-1;if(!S.unl||all.indexOf(last)>cur)S.unl=last.id;calcUnl()}
+function logHw(){extUnl();const l=hwList();if(!l.length)return;S.scope='hw';const e={d:today,lab:hwLabel(l),n:l.length};S.hwlog=(S.hwlog||[]).filter(x=>x.d!==today).concat([e]).slice(-80)}
 function renderPat(){const pt=S.pat;$('#patsec').hidden=!(pt&&pt.n);if(!pt||!pt.n)return;
 const sum=o=>Object.values(o).reduce((x,y)=>x+y,0);const rows=[['Buchstabe fehlt',sum(pt.mis),'#ffe07a'],['falscher Buchstabe',sum(pt.sub),'#f6b8b0'],['Buchstabe zu viel',sum(pt.ins),'#f6b8b0'],['vertauscht',pt.swap,'#ffc794'],['Groß-/Kleinschreibung',pt.cas,'#c5d9ff']];const mx=Math.max(1,...rows.map(r=>r[1]));
 const top=(o,f)=>Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,6).map(([k,v])=>`<div>${f(k)} <span class="hint">${v}×</span></div>`).join('')||'<span class="hint">–</span>';
@@ -1032,22 +1052,23 @@ $('#pat').innerHTML=`<p class="hint">${pt.n} Wörter falsch geschrieben (erster 
 <h3 style="margin:18px 0 4px">Die letzten Fehler</h3>${(S.errs||[]).slice(0,8).map(e=>diffHTML(align(prep(e.t),prep(e.g)))).join('')}`}
 function renderCustom(){$('#cth').innerHTML=THEMES.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join('');
 $('#clist').innerHTML=(S.custom||[]).map((cu,i)=>`<div class="row" style="margin-top:10px"><span class="chip" style="cursor:default">S. ${cu.pg} · ${esc(THEMES.find(t=>t.id===cu.th).n)} · ${cu.rows.length} Vokabeln</span><button class="chip" data-cdel="${i}">Entfernen</button></div>`).join('')}
-function renderList(){const q=norm($('#q').value||'');let h='';
+function renderList(){const q=norm($('#q').value||'');const nU=C.filter(isUnl).length;let h=UNL?`<p class="hint" style="margin-top:14px"><b>${nU} von ${C.length}</b> Einträgen sind freigeschaltet. Neue Wörter werden freigeschaltet, sobald sie als Hausaufgabe gewählt sind.</p>`:'';
 THEMES.forEach(t=>{const cs=C.filter(c=>c.th===t.id&&(!q||norm(c.en+' '+c.de+' '+c.ex).includes(q))).sort((a,b)=>a.pg-b.pg||a.o-b.o);const ss=SAY.filter(s=>s.th===t.id&&(!q||norm(s.de+' '+s.en.join(' ')).includes(q)));if(!cs.length&&!ss.length)return;
 h+=`<h3 class="wl-th" data-th="${t.id}">${esc(t.n)}</h3>`;if(!q)h+=TIPS[t.id].map(x=>`<div class="tip">${esc(x)}</div>`).join('');let pg=0;
 cs.forEach(c=>{if(c.pg!==pg){pg=c.pg;h+=`<div class="wl-pg">Seite ${pg}${c.cu?' · selbst eingetragen':''}</div>`}const b=rec(c).b;
-h+=`<div class="wr"><div><span class="e">${c.pas?'° ':''}${esc(c.en)}</span>${c.k==='en'?'':`<span class="bx">${[1,2,3,4,5].map(i=>`<i class="${b>=i?'on':''}"></i>`).join('')}</span>`}</div><div>${c.k==='w'?esc(c.de):c.k==='en'?'<span class="n">steht nur als Bild/Liste im Buch</span>':face(c,'de',1)}</div><div class="x">${c.ex?sent(c.ex):''}${c.no?`<div class="n">${esc(c.no)}</div>`:''}</div><div>${spk(clean(c.en))}</div></div>`});
+h+=`<div class="wr${isUnl(c)?'':' lock'}"><div><span class="e">${c.pas?'° ':''}${esc(c.en)}</span>${isUnl(c)?'':'<span class="lk">noch gesperrt</span>'}${c.k==='en'?'':`<span class="bx">${[1,2,3,4,5].map(i=>`<i class="${b>=i?'on':''}"></i>`).join('')}</span>`}</div><div>${c.k==='w'?esc(c.de):c.k==='en'?'<span class="n">steht nur als Bild/Liste im Buch</span>':face(c,'de',1)}</div><div class="x">${c.ex?sent(c.ex):''}${c.no?`<div class="n">${esc(c.no)}</div>`:''}</div><div>${spk(clean(c.en))}</div></div>`});
 if(ss.length)h+=`<div class="say"><b>Say it in English – ${esc(t.n.split(':')[0])} · So kannst du ...</b>${ss.map(s=>`<div><span>${esc(s.de)}</span><span>${s.en.map(e=>sent(e)).join('<br>')}</span></div>`).join('')}</div>`});
 $('#wl').innerHTML=h||'<p class="hint">Nichts gefunden.</p>'}
 
 /* ===== Ereignisse ===== */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved],[data-go],[data-view],[data-pron],[data-rule]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-say],[data-slow],[data-tw],[data-th],[data-nw],[data-dir],[data-g],[data-cdel],[data-task],[data-tst],[data-rvok],[data-rved],[data-go],[data-view],[data-pron],[data-rule],[data-scope]');if(!t)return;
 if(t.dataset.say!==undefined)speak(t.dataset.say);else if(t.dataset.slow!==undefined)speak(t.dataset.slow,1);
 else if(t.dataset.tw){const w=t.dataset.tw;toast(w+' = '+DICT[w.toLowerCase().replace(/’/g,"'")]);speak(w)}
 else if(t.dataset.th){const id=t.dataset.th,s=S.set.th;S.set.th=s.includes(id)?s.filter(x=>x!==id):THEMES.map(x=>x.id).filter(x=>s.includes(x)||x===id);if(!S.set.th.length)S.set.th=[id];save();render()}
 else if(t.dataset.nw){S.set.nw=+t.dataset.nw;save();render()}
 else if(t.dataset.dir){S.set.dir=t.dataset.dir;save();render()}
 else if(t.dataset.cdel!==undefined){const i=+t.dataset.cdel,cu=S.custom[i];const ids=new Set(cu.rows.map(r=>cu.th+'|'+cu.pg+'|'+r[0].replace(/^°/,'')+'|w'));for(let k=C.length-1;k>=0;k--)if(C[k].cu&&ids.has(C[k].id.replace(/#\d+$/,'')))C.splice(k,1);S.custom.splice(i,1);save();render();toast('Seite entfernt')}
+else if(t.dataset.scope){S.scope=t.dataset.scope;save();render()}
 else if(t.dataset.pron){gramRun(t.dataset.pron)}
 else if(t.dataset.rule!==undefined){showRule()}
 else if(t.dataset.go){t.dataset.go==='hw'?hwRun():startMission()}
@@ -1058,6 +1079,7 @@ else if(t.dataset.rved){editCard(t.dataset.rved)}
 else if(t.dataset.task){t.dataset.task==='day'?runDaily():runWeek()}
 else if(t.dataset.g){const g=GAMES[+t.dataset.g];const n=learnable().length;if(!n)return toast('Wähle oben ein Theme aus.');g.run()}});
 $('#mix').onclick=()=>{S.set.mix=!S.set.mix;save();render()};
+$('#unlall').onclick=()=>{S.unlAll=!S.unlAll;calcUnl();save();render()};
 $('#hwmix').onclick=()=>{S.hwmix=!S.hwmix;save();render()};
 $('#hwf').onchange=()=>{const f=$('#hwf').value;S.hw={f,t:(S.hw&&S.hw.t)||f};if(!f)S.hw=null;logHw();save();render()};
 $('#hwt').onchange=()=>{const t=$('#hwt').value;S.hw={f:(S.hw&&S.hw.f)||t,t};logHw();if(!t&&!(S.hw&&S.hw.f))S.hw=null;save();render()};
@@ -1084,6 +1106,7 @@ $('#probgo').onclick=()=>{const pr=learnable().filter(c=>rec(c).w>0).sort((x,y)=
 $('#q').oninput=renderList;
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#modal').hidden)closeModal();else if(!$('#play').hidden)closePlay();else if(!$('#par').hidden)closePar()});
 if(canSpeak){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
+if(S.hw&&!S.unl)extUnl();if(S.scope==null)S.scope=S.hw?'hw':'all';calcUnl();
 save();render();setView(location.hash.slice(1));window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(()=>{})}catch(e){}}
