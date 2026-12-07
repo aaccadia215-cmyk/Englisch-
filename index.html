@@ -326,6 +326,11 @@ body{background:var(--bg)}
 .scope .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .wr.lock{opacity:.5}.lk{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;background:var(--line);border-radius:6px;padding:1px 6px;color:var(--mut)}
 .scope>div:first-child{display:grid;gap:2px}
+.hwsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin-top:10px}
+.hwsteps .b{min-height:52px}
+.lc.copy{justify-content:flex-start!important;text-align:center}
+.cde{font-family:var(--fh);font-size:clamp(22px,5vw,28px);font-weight:600;margin:4px 0 2px}
+.lc.copy{padding-top:52px!important}
 
 </style>
 </head>
@@ -348,11 +353,12 @@ body{background:var(--bg)}
 <h2 class="lab">Dein Weg heute</h2>
 <ol class="path" id="path"></ol>
 <details class="fold" id="hwfold"><summary>Hausaufgabe <span id="hwcount"></span></summary>
+<p class="hint">So lernst du sie: <b>1 Einprägen</b> (ansehen, anhören, abschreiben, so oft du willst) → <b>2 Lernen</b> (aus dem Kopf, mit Tipps) → <b>3 Testen</b> (Tagesaufgabe für Punkte).</p>
 <p class="hint">Wähle die erste und die letzte Vokabel, die du lernen sollst. Sie kommen in der Tagesmission zuerst dran. Für Punkte in der Tagesaufgabe braucht die Hausaufgabe mindestens 5 Vokabeln.</p>
 <div class="two"><label>Von<select class="sel" id="hwf"></select></label><label>Bis<select class="sel" id="hwt"></select></label></div>
 <div id="hwinfo"></div><div id="hwkid"></div>
 <div class="row"><button class="chip" id="hwmix" aria-pressed="false">Reihenfolge mischen</button><button class="chip" id="hwdel">Hausaufgabe löschen</button></div>
-<button class="b b1" id="hwgo">Hausaufgabe abfragen</button></details>
+<div class="hwsteps" id="hwsteps"><button class="b b1" data-go="copy">1 Einprägen</button><button class="b b2" data-go="hw">2 Lernen</button><button class="b b2" data-task="day">3 Testen</button></div></details>
 <details class="fold"><summary>Karteikasten <span id="kcount"></span></summary><div class="kasten" id="kasten" aria-label="Karteikasten mit Fächern"></div><p class="hint" id="mp"></p><button class="b b2" id="go">Tagesmission starten</button></details>
 <section id="probsec" hidden class="fold-open"><h2 class="lab">Problemwörter</h2><div class="row" id="probs"></div><button class="b b2" id="probgo">Problemwörter üben</button></section>
 <div class="foot"><button class="chip" id="sndtest">Ton testen</button><span class="hint" id="sndinfo">Kein Ton? Lautlos-Modus aus, Lautstärke hoch, unter Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen eine englische UK-Stimme laden.</span><button class="chip" id="paropen">Elternbereich</button></div>
@@ -667,18 +673,18 @@ const next=()=>{if(i>=items.length)return end();const it=items[i];prog(i,items.l
 const fin=(r,typed,meta)=>{if(r)ok++;if(opt.track&&C.includes(it.c)){S.asked=S.asked||{};S.asked[it.c.id]=today}if(r&&!(meta&&meta.h)){run++;if(run%5===0)toast(pick1(RUN)+' ('+run+' richtig am Stück)')}else run=0;if(!r&&!wrong.includes(it.c))wrong.push(it.c);
 if(it.re!==undefined){log[it.re].second=r}else log.push({it,r,typed,h:meta&&meta.h});
 if(opt.mission&&C.includes(it.c)){if(!seen.has(it.c.id)){grade(it.c,r);seen.add(it.c.id)}if(!r&&!again.has(it.c.id)){again.add(it.c.id);items.push({c:it.c,m:'flip',dir:'ed',tag:'Nochmal',re:log.length-1})}}
-else if(!r)bump(it.c);
+else if(!r&&!opt.nobump)bump(it.c);
 i++;save();next()};
 st.dataset.th=(it.c&&it.c.th)||'';R[it.m](it.c,it.dir,fin,it.tag)};
-const end=()=>{prog(1,1);finishDay();const n=log.length,okF=log.filter(x=>x.r).length,q=n?okF/n:0,s=q>.85?3:q>.6?2:1;const perfect=n>0&&log.every(x=>x.r&&!x.h);if(opt.mission&&!opt.score)S.lt=today;const aw=opt.score?award(opt.score,perfect):null;save();
+const end=()=>{prog(1,1);finishDay();const n=log.length,okF=log.filter(x=>x.r).length,q=n?okF/n:0,s=q>.85?3:q>.6?2:1;const perfect=n>0&&log.every(x=>x.r&&!x.h);if(opt.mission&&!opt.score)S.lt=today;if(opt.copy){S.ct=today;S.cr={d:today,n:(S.cr&&S.cr.d===today?S.cr.n:0)+1}}const aw=opt.score?award(opt.score,perfect):null;save();
 const head=perfect?pick1(PERF):q>=.8?pick1(GOOD):pick1(LOW);
 const rows=log.map((x,k)=>{const[a,b]=lbl(x.it);return{k:k+1,a,b,m:MODE[x.it.m]+(x.it.tag&&x.it.tag!=='Neu'?' ('+x.it.tag+')':''),r:x.r,t:x.typed,s:x.second}});
 const txt=title+'\n'+rows.map(r=>`${r.k}. ${r.a} – ${r.b} – ${r.m}: ${r.r?'richtig':'falsch'+(r.t?' („'+r.t+'“)':'')+(r.s?', beim 2. Mal gewusst':'')}`).join('\n');
 st.innerHTML=`<div class="lc end"><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><h2>${esc(head)}</h2><p>${okF} von ${n} beim ersten Versuch richtig${log.some(x=>x.r&&x.h)?' (davon '+log.filter(x=>x.r&&x.h).length+' mit Tipp)':''}</p>${aw?`<div class="award ${aw.gained?'win':''}">${aw.gained?`<b>+${aw.gained} Punkte</b>`:''}${aw.msgs.map(m=>`<p>${esc(m)}</p>`).join('')}</div>`:opt.mission||opt.score?'':'<p class="hint">Übungsrunde: hier gibt es keine Belohnungspunkte, nur Training.</p>'}
 ${opt.sections?`<h3 style="text-align:left;margin-top:18px">Auswertung nach Teilen</h3><div class="secres">${[...new Set(log.map(x=>x.it.sec))].map(sc=>{const l=log.filter(x=>x.it.sec===sc),k=l.filter(x=>x.r).length;return `<div><span>${esc(sc)}: ${k} von ${l.length}</span><b>${Math.round(k/l.length*100)} %</b><i style="grid-column:1/3"><b style="width:${k/l.length*100}%"></b></i></div>`}).join('')}</div>`:''}<h3 style="text-align:left;margin-top:18px">Alle abgefragten Aufgaben</h3><table class="res"><thead><tr><th>Nr.</th><th>Vokabel</th><th>Deutsch</th><th>Abfrage</th><th>Ergebnis</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.k}</td><td><b>${esc(r.a)}</b></td><td>${esc(r.b)}</td><td>${esc(r.m)}</td><td>${r.r?'<span class="y">✓ richtig</span>':`<span class="n">✗ falsch</span>${r.t?`<br><span class="hint">geschrieben/gewählt: ${esc(r.t)}</span>`:''}${r.s?'<br><span class="hint">beim 2. Mal gewusst</span>':''}`}</td></tr>`).join('')}</tbody></table>
-<div class="acts"><button class="b b2" id="cp">Liste kopieren</button>${wrong.length&&!opt.noRetry?'<button class="b b2" id="rt">Fehler üben</button>':''}<button class="b b1" id="bk2">Zurück</button></div></div>`;
+<div class="acts"><button class="b b2" id="cp">Liste kopieren</button>${wrong.length&&!opt.noRetry?'<button class="b b2" id="rt">Fehler üben</button>':''}${opt.again?'<button class="b b2" id="ag2">Noch eine Runde</button>':''}<button class="b b1" id="bk2">${opt.next?esc(opt.next[0]):'Zurück'}</button></div></div>`;
 $('#cp').onclick=()=>{try{navigator.clipboard.writeText(txt).then(()=>toast('Liste kopiert'),()=>toast('Kopieren ging nicht'))}catch(e){toast('Kopieren ging nicht')}};
-$('#bk2').onclick=closePlay;const rt=$('#rt');if(rt)rt.onclick=()=>seq('Fehler üben',wrong.filter(c=>C.includes(c)).map(c=>({c,m:canType(c)?'type':'flip',dir:'ed'})))};
+$('#bk2').onclick=opt.next?()=>{closePlay();opt.next[1]()}:closePlay;const ag=$('#ag2');if(ag)ag.onclick=opt.again;const rt=$('#rt');if(rt)rt.onclick=()=>seq('Fehler üben',wrong.filter(c=>C.includes(c)).map(c=>({c,m:canType(c)?'type':'flip',dir:'ed'})))};
 next()}
 
 /* ===== Abfrage-Formen ===== */
@@ -775,6 +781,16 @@ const bookOrd=(a,b)=>a.pg-b.pg||a.o-b.o;
 function hwList(){const h=S.hw;if(!h||!h.f)return[];const all=[...C].sort(bookOrd);let i=all.findIndex(c=>c.id===h.f),j=all.findIndex(c=>c.id===(h.t||h.f));if(i<0||j<0)return[];if(i>j)[i,j]=[j,i];return all.slice(i,j+1)}
 function hwMode(c){if(c.k==='en')return{m:canSpeak?'hear':'salat'};if(c.pas)return{m:'quiz',dir:'ed'};if(!canType(c))return{m:'quiz',dir:'de'};return{m:'type'}}
 function hwLabel(l){return l.length?`S. ${l[0].pg} „${l[0].en}“ bis S. ${l[l.length-1].pg} „${l[l.length-1].en}“`:''}
+R.copy=(c,dir,done,tag)=>{const t=c.k==='en'?c.en.replace(/\s*\(pl\)/,''):target(c);let first=null;
+st.innerHTML=`<div class="lc copy"><span class="tag">Einprägen · abschreiben</span>${c.pas?'<span class="tag" style="left:auto;right:14px">° nur verstehen</span>':''}<div class="front"><span class="big en">${esc(c.en)}</span>${spk(clean(c.en))}</div><div class="cde">${c.k==='w'?esc(c.de):c.k==='en'?`<span class="hint">${esc(c.no.replace(/ \(.*\)$/,''))}</span>`:face(c,'de')}</div>${exHTML(c)}<p class="hint" style="margin:14px 0 6px">Schreib das englische Wort ab:</p><input class="in" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t)}" aria-label="Abschreiben"><div class="fb" id="fb"></div></div><div class="acts"><button class="b b1" id="ck">Weiter</button></div>`;
+speak(clean(c.en));const ti=$('#ti');ti.focus();
+const ck=()=>{const raw=ti.value;if(!prep(raw))return;const a=align(prep(raw),prep(t));
+if(a.cost===0){ti.disabled=true;$('#fb').className='fb r';$('#fb').textContent=first===null?'Richtig abgeschrieben!':'Jetzt stimmt es!';setTimeout(()=>done(first===null,first===null?raw:first),650);return}
+if(first===null)first=raw;$('#fb').className='fb f';$('#fb').innerHTML='Schau genau hin und schreib es nochmal:'+diffHTML(a);ti.value='';ti.focus()};
+$('#ck').onclick=ck;ti.onkeydown=e=>{if(e.key==='Enter')ck()}};
+function copyRun(){const l=hwList();if(!l.length)return toast('Bitte zuerst die Hausaufgabe auswählen.');const n=(S.cr&&S.cr.d===today?S.cr.n:0)+1;const its=(S.hwmix?shuf(l):l).map(c=>({c,m:'copy'}));
+seq('Einprägen · Runde '+n,its,{nobump:1,copy:1,noRetry:1,again:()=>{closePlay();copyRun()},next:['Weiter zu Schritt 2: Lernen',()=>hwRun()]})}
+
 function hwRun(){const l=hwList();if(!l.length)return toast('Bitte erst „Von“ und „Bis“ wählen.');let a=l.map(c=>Object.assign({c},hwMode(c)));let g=l.filter(gapOk).map(c=>({c,m:'gap',tag:'Runde 2: Satz'}));if(S.hwmix){a=shuf(a);g=shuf(g)}
 seq('Hausaufgabe ('+l.length+' Vokabeln)',a.concat(g),{mission:1})}
 
@@ -1017,17 +1033,20 @@ $('#datewarn').hidden=!dateLock;$('#datewarn').textContent=dateLock?'Das Datum a
 renderHw();renderCustom();renderHwKid();renderToday();renderGroups();renderTests();
 const pr=a.filter(c=>rec(c).w>0).sort((x,y)=>rec(y).w-rec(x).w).slice(0,12);$('#probsec').hidden=!pr.length;$('#probs').innerHTML=pr.map(c=>`<span class="chip" style="cursor:default">${esc(c.en)} – ${esc(c.de||'Bild')}</span>`).join('');
 renderPts();renderPat();renderList();if(!$('#par').hidden)renderPar()}
-function renderHwKid(){const l=hwList();$('#hwcount').textContent=l.length?l.length+' Vokabeln':'keine';$('#hwkid').innerHTML=l.length?`<p class="hint">${esc(hwLabel(l))}, abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span data-th="${c.th}">${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe ausgewählt. Wähle oben die erste und die letzte Vokabel.</p>';$('#hwgo').hidden=!l.length}
-function renderToday(){const hl=hwList(),ds=dailySet(),ws=weekSet();const learned=S.lt===today;const dayP=S.hist&&S.hist[today]==='p',dayDone=ds&&S.daily.scored;const wkWon=S.pts&&S.pts.some(x=>x.k==='woche'&&weekStart(x.d)===ws.w);const left=6-((new Date(today*864e5).getUTCDay()+6)%7);
-const st1={t:'Lernen',s:learned?'Heute schon gelernt.':(hl.length?'Die Hausaufgabe üben: '+hl.length+' Vokabeln.':'Wiederholungen und neue Wörter aus dem Karteikasten.'),ok:learned,btn:hl.length?'data-go="hw"':'data-go="mis"'};
-const st2={t:'Tagesaufgabe',s:!ds?'Erst die Hausaufgabe auswählen (unten bei „Hausaufgabe“).':dayDone?(dayP?'Geschafft: +'+PTS.tag+' Punkte.':'Gemacht, diesmal ohne Punkte.'):ds.ids.length+' Tagesvokabeln + '+ds.rv.length+' Rückblick-Wörter · '+PTS.tag+' Punkte möglich',ok:dayDone,btn:'data-task="day"',dis:!ds};
-const st3={t:'Wochenbonus',s:ws.scored?(wkWon?'Diese Woche geschafft: +'+PTS.woche+' Punkte.':'Diese Woche gemacht, ohne Punkte.'):ws.ids.length+' Wörter aus der Vergangenheit · '+PTS.woche+' Punkte · '+(left?'noch '+left+' Tag'+(left===1?'':'e'):'heute letzter Tag'),ok:ws.scored,btn:'data-task="week"',dis:!ws.ids.length};
-const steps=[st1,st2,st3];const nowI=steps.findIndex(x=>!x.ok&&!x.dis);
+function renderHwKid(){const l=hwList();$('#hwcount').textContent=l.length?l.length+' Vokabeln':'keine';$('#hwkid').innerHTML=l.length?`<p class="hint">${esc(hwLabel(l))}, abgefragt in dieser Reihenfolge:</p><div class="hwl">${l.map((c,i)=>`<span data-th="${c.th}">${i+1}. ${esc(c.en)}</span>`).join('')}</div>`:'<p class="hint">Noch keine Hausaufgabe ausgewählt. Wähle oben die erste und die letzte Vokabel.</p>';$('#hwsteps').hidden=!l.length}
+function renderToday(){const hl=hwList(),ds=dailySet(),ws=weekSet();const learned=S.lt===today,copied=S.ct===today;const rounds=S.cr&&S.cr.d===today?S.cr.n:0;const dayP=S.hist&&S.hist[today]==='p',dayDone=ds&&S.daily.scored;const wkWon=S.pts&&S.pts.some(x=>x.k==='woche'&&weekStart(x.d)===ws.w);const left=6-((new Date(today*864e5).getUTCDay()+6)%7);
+const test={key:'test',t:'Testen',s:!ds?'Erst die Hausaufgabe auswählen (unten bei „Hausaufgabe“).':dayDone?(dayP?'Geschafft: +'+PTS.tag+' Punkte.':'Gemacht, diesmal ohne Punkte.'):'Tagesaufgabe: '+ds.ids.length+' Hausaufgaben-Wörter + '+ds.rv.length+' Rückblick-Wörter · '+PTS.tag+' Punkte möglich',ok:dayDone,btn:'data-task="day"',dis:!ds};
+const steps=hl.length?[{key:'copy',t:'Einprägen',s:copied?`Heute ${rounds} Runde${rounds===1?'':'n'} abgeschrieben. Weitere Runden gehen jederzeit.`:'Alle '+hl.length+' Wörter ansehen, anhören und einmal abschreiben, so oft du willst.',ok:copied,btn:'data-go="copy"'},{key:'learn',t:'Lernen',s:learned?'Heute schon geübt.':'Aus dem Kopf: Deutsch sehen, Englisch schreiben, mit Hilfen.',ok:learned,btn:'data-go="hw"'},test]
+:[{key:'mis',t:'Lernen',s:learned?'Heute schon gelernt.':'Tagesmission: Wiederholungen und neue Wörter aus dem Karteikasten.',ok:learned,btn:'data-go="mis"'},test];
+steps.push({key:'week',t:'Wochenbonus',s:ws.scored?(wkWon?'Diese Woche geschafft: +'+PTS.woche+' Punkte.':'Diese Woche gemacht, ohne Punkte.'):ws.ids.length+' Wörter aus der Vergangenheit · '+PTS.woche+' Punkte · '+(left?'noch '+left+' Tag'+(left===1?'':'e'):'heute letzter Tag'),ok:ws.scored,btn:'data-task="week"',dis:!ws.ids.length});
+const nowI=steps.findIndex(x=>!x.ok&&!x.dis);
 $('#path').innerHTML=steps.map((x,i)=>`<li class="${x.ok?'ok':i===nowI?'now':''}"><span class="dotp" aria-hidden="true">${x.ok?'✓':i+1}</span><div class="pc"><b>${x.t}</b>${x.dis?'':`<button class="chip" ${x.btn}>${x.ok?'Nochmal':'Start'}</button>`}<span>${esc(x.s)}</span></div></li>`).join('');
-let n;if(nowI===0)n={k:'Schritt 1 von 3',h:hl.length?'Hausaufgabe lernen':'Tagesmission',p:st1.s,b:'Los geht’s',a:st1.btn};else if(nowI===1)n={k:'Schritt 2 von 3',h:'Tagesaufgabe',p:'Jetzt zeigen, was du kannst. Fehlerfrei gibt es '+PTS.tag+' Punkte.',b:'Tagesaufgabe starten',a:st2.btn};else if(nowI===2)n={k:'Schritt 3 von 3',h:'Wochenbonus',p:'20 Wörter aus der Vergangenheit, fehlerfrei gibt es '+PTS.woche+' Punkte.',b:'Wochenbonus starten',a:st3.btn};
-$('#next').className='next'+(n?'':' done');$('#next').innerHTML=n?`<span class="k">${esc(n.k)}</span><h2>${esc(n.h)}</h2><p>${esc(n.p)}</p><button class="b" ${n.a}>${esc(n.b)}</button>`:`<span class="k">Alles erledigt</span><h2>${dayP?pick1(PERF):'Für heute geschafft!'}</h2><p>Wenn du magst, übe noch ein bisschen unter „Üben“.</p><button class="b" data-view="ueben">Zum Üben</button>`}
+const TX={copy:['Hausaufgabe einprägen','Sieh dir jedes Wort an, hör es dir an und schreib es einmal ab. Mach so viele Runden, wie du willst.','Einprägen starten'],learn:['Hausaufgabe lernen','Jetzt aus dem Kopf: Deutsch sehen, Englisch schreiben. Tipps sind erlaubt.','Lernen starten'],mis:['Tagesmission','Wiederholungen und neue Wörter aus dem Karteikasten.','Los geht’s'],test:['Testen: Tagesaufgabe','Jetzt zeigen, was du kannst. Fehlerfrei gibt es '+PTS.tag+' Punkte.','Test starten'],week:['Wochenbonus','20 Wörter aus der Vergangenheit, fehlerfrei gibt es '+PTS.woche+' Punkte.','Wochenbonus starten']};
+const n=nowI>=0?steps[nowI]:null;
+$('#next').className='next'+(n?'':' done');$('#next').innerHTML=n?`<span class="k">Schritt ${nowI+1} von ${steps.length}</span><h2>${esc(TX[n.key][0])}</h2><p>${esc(TX[n.key][1])}</p><button class="b" ${n.btn}>${esc(TX[n.key][2])}</button>`:`<span class="k">Alles erledigt</span><h2>${dayP?pick1(PERF):'Für heute geschafft!'}</h2><p>Wenn du magst, übe noch ein bisschen unter „Üben“.</p><button class="b" data-view="ueben">Zum Üben</button>`}
+
 function renderScope(){const l=hwList();const nA=active().filter(c=>c.k!=='en').length;
-$('#scope').innerHTML=l.length?`<div class="scope"><div><b>Deine Hausaufgabe</b><span>${l.length} Vokabeln · ${esc(hwLabel(l))}</span></div><div class="row" style="margin:8px 0 0"><button class="chip" data-scope="hw" aria-pressed="${S.scope==='hw'}">Nur Hausaufgabe (${l.length})</button><button class="chip" data-scope="all" aria-pressed="${S.scope!=='hw'}">Alles Freigeschaltete (${nA})</button></div><p class="hint" style="margin:8px 0 0">${S.scope==='hw'?'Alle Spiele unten fragen nur die Hausaufgaben-Wörter ab.':'Die Spiele mischen alle freigeschalteten Wörter, die Hausaufgabe kommt bevorzugt dran.'}</p><button class="b b1" data-go="hw" style="margin-top:10px">Hausaufgabe abfragen</button></div>`:`<div class="scope"><b>Keine Hausaufgabe gewählt</b><span>Geübt wird alles Freigeschaltete (${nA} Wörter). Die Hausaufgabe wählst du unter „Heute“.</span></div>`}
+$('#scope').innerHTML=l.length?`<div class="scope"><div><b>Deine Hausaufgabe</b><span>${l.length} Vokabeln · ${esc(hwLabel(l))}</span></div><div class="row" style="margin:8px 0 0"><button class="chip" data-scope="hw" aria-pressed="${S.scope==='hw'}">Nur Hausaufgabe (${l.length})</button><button class="chip" data-scope="all" aria-pressed="${S.scope!=='hw'}">Alles Freigeschaltete (${nA})</button></div><p class="hint" style="margin:8px 0 0">${S.scope==='hw'?'Alle Spiele unten fragen nur die Hausaufgaben-Wörter ab.':'Die Spiele mischen alle freigeschalteten Wörter, die Hausaufgabe kommt bevorzugt dran.'}</p><div class="hwsteps"><button class="b b1" data-go="copy">1 Einprägen</button><button class="b b2" data-go="hw">2 Lernen</button></div></div>`:`<div class="scope"><b>Keine Hausaufgabe gewählt</b><span>Geübt wird alles Freigeschaltete (${nA} Wörter). Die Hausaufgabe wählst du unter „Heute“.</span></div>`}
 function renderGroups(){renderScope();$('#groups').innerHTML=`<section class="grp" style="--gc:#0b6a73"><h2><i><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.5"/><circle cx="16" cy="7" r="3.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7zM12 20c.5-3 2-6 4-6 3 0 6 3 6 6z"/></svg></i>Grammatik mit Bildern</h2><p>Personalpronomen und „He, she, it – das s muss mit“</p><div class="gtiles"><button class="gt" data-rule><b>Merkkarte</b><span>Alle Pronomen mit Bild und die s-Regel · ca. 2 Min.</span></button>${['pp','pd','pe','ss'].map(k=>`<button class="gt" data-pron="${k}"><b>${esc(GT[k].replace('Personalpronomen: ',''))}</b><span>${GR.filter(g=>g.t===k).length} Aufgaben · ca. 4 Min.</span></button>`).join('')}</div></section>`+GROUPS2.map(g=>`<section class="grp" style="--gc:${g.c}"><h2><i>${ICON[g.k]}</i>${esc(g.t)}</h2><p>${esc(g.d)}</p><div class="gtiles">${g.g.map(t=>{const i=gIdx(t);return i<0?'':`<button class="gt" data-g="${i}"><b>${esc(t)}</b><span>${esc(GAMES[i].d)} · ${MIN[t]||''}</span></button>`}).join('')}</div></section>`).join('')}
 function renderTests(){const mt=gIdx('Mini-Test');$('#tests').innerHTML=`<div class="hero"><h2>Probe-Klassenarbeit</h2><p class="hint">25 Aufgaben in 5 Teilen, ca. 20 Minuten, mit Auswertung je Teil:</p><ol><li>Wortschatz Deutsch → Englisch</li><li>Wortschatz Englisch → Deutsch</li><li>Lückensätze</li><li>Grammatik</li><li>Satzbau</li></ol><button class="b b1" data-tst="0">Probe-Klassenarbeit starten</button></div>
 <div class="gtiles" style="margin-top:14px;--gc:var(--teal)"><button class="gt" data-g="${mt}"><b>Mini-Test</b><span>10 Aufgaben · ca. 8 Min.</span></button><button class="gt" data-tst="1"><b>Grammatik gemischt</b><span>15 Aufgaben aus allen Themen</span></button></div>
@@ -1071,7 +1090,7 @@ else if(t.dataset.cdel!==undefined){const i=+t.dataset.cdel,cu=S.custom[i];const
 else if(t.dataset.scope){S.scope=t.dataset.scope;save();render()}
 else if(t.dataset.pron){gramRun(t.dataset.pron)}
 else if(t.dataset.rule!==undefined){showRule()}
-else if(t.dataset.go){t.dataset.go==='hw'?hwRun():startMission()}
+else if(t.dataset.go){t.dataset.go==='hw'?hwRun():t.dataset.go==='copy'?copyRun():startMission()}
 else if(t.dataset.view){location.hash=t.dataset.view}
 else if(t.dataset.tst!==undefined){TESTS[+t.dataset.tst].run()}
 else if(t.dataset.rvok){S.ok=Object.assign({},S.ok);if(S.ok[t.dataset.rvok])delete S.ok[t.dataset.rvok];else S.ok[t.dataset.rvok]=1;save();renderReview()}
@@ -1084,7 +1103,7 @@ $('#hwmix').onclick=()=>{S.hwmix=!S.hwmix;save();render()};
 $('#hwf').onchange=()=>{const f=$('#hwf').value;S.hw={f,t:(S.hw&&S.hw.t)||f};if(!f)S.hw=null;logHw();save();render()};
 $('#hwt').onchange=()=>{const t=$('#hwt').value;S.hw={f:(S.hw&&S.hw.f)||t,t};logHw();if(!t&&!(S.hw&&S.hw.f))S.hw=null;save();render()};
 $('#hwdel').onclick=()=>{S.hw=null;save();render();toast('Hausaufgabe gelöscht')};
-$('#hwgo').onclick=hwRun;
+
 $('#patreset').onclick=()=>{S.pat=null;S.errs=[];save();render()};
 $('#cadd').onclick=()=>{const pg=parseInt($('#cpg').value,10),th=$('#cth').value;const rows=$('#ctx').value.split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(r=>r[0]&&r[1]).map(r=>[r[0],r[1],r[2]||'',r[3]||'']);
 if(!pg||!rows.length)return toast('Bitte Seite und mindestens eine Zeile „englisch ; deutsch“ eintragen.');
